@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-native">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参考图库 · 分组素材模板</title>
+  <link rel="stylesheet" href="native.css">
+  <script src="../shared/theme.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-head">
+      <div><h1>参考图库</h1><p>打开封面查看同组素材</p></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☼</span></button>
+    </header>
+    <div class="toolbar" role="group" aria-label="素材用途">
+      <button type="button" data-role="portrait" aria-pressed="true">人脸</button>
+      <button type="button" data-role="pose" aria-pressed="false">姿势</button>
+      <button type="button" data-role="outfit" aria-pressed="false">穿搭</button>
+      <button type="button" id="favorites" aria-pressed="false">仅收藏</button>
+    </div>
+    <div class="toolbar" id="sections" role="group" aria-label="二级分类"></div>
+    <p class="empty" role="status" hidden>当前筛选下没有素材。</p>
+    <div class="gallery">
+      <details class="panel group" data-group="portrait" data-section="室内" style="--scene:#d5b996;--subject:#f3deba;--shadow:#956d55">
+        <summary><span class="group-title">窗边人像</span><span aria-hidden="true" class="cover"></span></summary>
+        <div class="group-actions"><button type="button" data-angle="正脸" aria-pressed="true">正脸</button><button type="button" data-angle="侧脸" aria-pressed="false">侧脸</button><button type="button" class="favorite" aria-pressed="false">收藏</button></div>
+      </details>
+      <details class="panel group" data-group="portrait" data-section="室外" style="--scene:#9ba58a;--subject:#dfe1ad;--shadow:#51684d">
+        <summary><span class="group-title">树荫人像</span><span aria-hidden="true" class="cover"></span></summary>
+        <div class="group-actions"><button type="button" data-angle="正脸" aria-pressed="true">正脸</button><button type="button" data-angle="半侧脸" aria-pressed="false">半侧脸</button><button type="button" class="favorite" aria-pressed="false">收藏</button></div>
+      </details>
+      <details class="panel group" data-group="pose" data-section="站姿" style="--scene:#b2a9c2;--subject:#e5dcea;--shadow:#716581" hidden>
+        <summary><span class="group-title">靠墙站姿</span><span aria-hidden="true" class="cover"></span></summary>
+        <div class="group-actions"><button type="button" data-angle="正面" aria-pressed="true">正面</button><button type="button" data-angle="侧面" aria-pressed="false">侧面</button><button type="button" class="favorite" aria-pressed="false">收藏</button></div>
+      </details>
+      <details class="panel group" data-group="outfit" data-section="通勤" style="--scene:#7f9cae;--subject:#cbdee8;--shadow:#496977" hidden>
+        <summary><span class="group-title">蓝灰通勤</span><span aria-hidden="true" class="cover"></span></summary>
+        <div class="group-actions"><button type="button" data-angle="正面" aria-pressed="true">正面</button><button type="button" data-angle="背面" aria-pressed="false">背面</button><button type="button" class="favorite" aria-pressed="false">收藏</button></div>
+      </details>
+    </div>
+    <footer class="app-footer"><a href="utility.html">返回工具界面模板</a></footer>
+  </main>
+</body>
+</html>

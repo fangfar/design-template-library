@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-native">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用量概览 · 原生工具界面模板</title>
+  <link rel="stylesheet" href="native.css">
+  <script src="../shared/theme.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-head">
+      <div><h1>用量概览</h1><p>当前设备 · 演示数据</p></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☼</span></button>
+    </header>
+    <div class="toolbar" role="group" aria-label="统计范围">
+      <button type="button" aria-pressed="true" data-period="today">今天</button>
+      <button type="button" aria-pressed="false" data-period="week">最近 7 天</button>
+    </div>
+    <section class="panel numbers" aria-label="汇总" aria-live="polite">
+      <div><p>累计用量</p><p class="number" id="total">1.64 GB</p></div>
+      <div><p>整机实时网速</p><p class="number">840 KB/s</p></div>
+    </section>
+    <section class="panel" aria-labelledby="apps-title">
+      <h2 id="apps-title">应用用量</h2>
+      <p class="hint">按累计用量从高到低显示</p>
+      <ul class="app-list" aria-live="polite">
+        <li class="columns" aria-hidden="true"><span>应用</span><span>类别</span><span>用量</span></li>
+        <li><span>网页浏览器</span><span class="hint">浏览</span><span data-usage>920 MB</span></li>
+        <li><span>媒体播放器</span><span class="hint">媒体</span><span data-usage>460 MB</span></li>
+        <li><span>文件同步</span><span class="hint">工具</span><span data-usage>260 MB</span></li>
+      </ul>
+    </section>
+    <footer class="app-footer"><a href="gallery.html">查看分组图库模板</a></footer>
+  </main>
+  <script>
+    const periods = {
+      today: ["1.64 GB", "920 MB", "460 MB", "260 MB"],
+      week: ["8.76 GB", "4.21 GB", "3.45 GB", "1.10 GB"]
+    };
+    const periodButtons = document.querySelectorAll("[data-period]");
+    const totals = document.querySelectorAll("#total, [data-usage]");
+
+    for (const button of periodButtons) {
+      button.addEventListener("click", () => {
+        for (const item of periodButtons) item.setAttribute("aria-pressed", item === button);
+        totals.forEach((item, index) => {
+          item.textContent = periods[button.dataset.period][index];
+        });
+      });
+    }
+  </script>
+</body>
+</html>
