@@ -34,10 +34,10 @@ if (embedded) {
     theme = event.data.theme;
     applyTheme();
   });
+  window.parent.postMessage({ type: "library-preview-ready", path: location.pathname, search: location.search }, parentOrigin);
 }
 document.addEventListener("DOMContentLoaded", () => {
   applyTheme();
-  if (embedded) window.parent.postMessage({ type: "library-preview-ready", path: location.pathname, search: location.search }, parentOrigin);
   document.querySelector("[data-theme-toggle]").addEventListener("click", () => {
     theme = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme();

@@ -89,6 +89,10 @@ def check_catalog(page, url):
     expect(search).to_have_value(" Swiss Grid ")
 
     page.goto(url + "#personal")
+    expect(frame.get_by_role("heading", name="纸间", exact=True)).to_be_visible()
+    if url.startswith("http"):
+        # An in-frame link can be clicked before the current demo reports ready.
+        page.evaluate("pendingDemo = true")
     frame.get_by_role("link", name="查看作品").click()
     expect(page.locator("#detail-title")).to_have_text("暖纸编辑 · 软件官网")
     frame.get_by_role("checkbox", name="整理实验笔记").check()

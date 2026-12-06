@@ -231,15 +231,27 @@ function route() {
   }
 }
 
+function isLoadedDemo(key) {
+  if (origin === "null") return !pendingDemo;
+  try {
+    const { pathname, search } = frame.contentWindow.location;
+    return demoKey(pathname, search) === key;
+  } catch {
+    return false;
+  }
+}
+
 window.addEventListener("message", event => {
   if (!current || event.source !== frame.contentWindow || event.origin !== origin) return;
   const message = event.data;
   if (message?.type === "library-preview-ready") {
-    const linked = demosByLocation.get(demoKey(message.path, message.search));
+    const key = demoKey(message.path, message.search);
+    const linked = demosByLocation.get(key);
     if (linked?.example === currentExample) {
       pendingDemo = false;
       updateTheme();
-    } else if (linked && !pendingDemo) {
+    } else if (linked && isLoadedDemo(key)) {
+      pendingDemo = false;
       history.replaceState(null, "", exampleHash(linked.style, linked.example));
       if (linked.style === current) selectExample(linked.example, false);
       else showDetail(linked.style, linked.example, false);
