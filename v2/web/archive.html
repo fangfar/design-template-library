@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-paper-v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计项目索引 · 个人主页模板</title>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="examples.css">
+  <script src="../shared/theme.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="examples.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#home">山形工作室</a>
+      <nav aria-label="主导航"><a href="#home">简介</a><a href="#projects">项目</a></nav>
+      <button type="button" class="theme-toggle example-theme" data-theme-toggle aria-label="切换主题">主题</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" class="intro archive-intro" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">设计项目索引</h1>
+        <p class="lede">选录日常出版、数字产品与展览中的小型设计练习。</p>
+      </div>
+      <p class="archive-period"><span>选录年份</span><span>2024–2026</span></p>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="edition-controls">
+        <h2 id="projects-title">项目目录</h2>
+        <label class="filter-label" for="project-filter">项目类别
+          <select id="project-filter" data-filter-control>
+            <option value="all">全部类别</option>
+            <option value="publication">平面出版</option>
+            <option value="digital">数字产品</option>
+            <option value="exhibition">展览</option>
+          </select>
+        </label>
+      </div>
+      <div class="project-index" data-example-list>
+        <details data-group="publication">
+          <summary><span class="project-name">群山通信</span><span class="project-meta">平面出版 <time datetime="2026">2026</time></span></summary>
+          <p>一份记录步行路线的季刊。每篇开头放路线、距离和补给点，正文保留连续的阅读节奏。</p>
+        </details>
+        <details data-group="digital">
+          <summary><span class="project-name">拾页读书会</span><span class="project-meta">数字产品 <time datetime="2025">2025</time></span></summary>
+          <p>为小型读书会设计报名和回看页面。活动结束后，首页的主操作从报名更新为阅读笔记。</p>
+        </details>
+        <details data-group="exhibition">
+          <summary><span class="project-name">街角标本</span><span class="project-meta">展览 <time datetime="2025">2025</time></span></summary>
+          <p>围绕旧街的店招与门牌设计展览导视。借用门牌编号为展品分区，编号也用于对应的展签。</p>
+        </details>
+        <details data-group="publication">
+          <summary><span class="project-name">一页食事</span><span class="project-meta">平面出版 <time datetime="2024">2024</time></span></summary>
+          <p>一组家庭菜谱的折页，每栏记录一种做法。折叠后，食材清单留在封面内侧。</p>
+        </details>
+      </div>
+      <p class="result-count" data-result-count role="status">共 4 个项目</p>
+    </section>
+    <footer>山形工作室 · 项目为示例</footer>
+  </main>
+</body>
+</html>

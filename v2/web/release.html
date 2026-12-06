@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-paper-v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知更 · 软件官网模板</title>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="examples.css">
+  <script src="../shared/theme.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="examples.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#home">知更</a>
+      <nav aria-label="主导航"><a href="#home">首页</a><a href="#releases">发布记录</a></nav>
+      <button type="button" class="theme-toggle example-theme" data-theme-toggle aria-label="切换主题">主题</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" class="intro release-intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">知更发布记录</h1>
+      <div>
+        <p class="lede">一份用于软件官网的更新档案。按版本查功能上线、改进和问题修复。</p>
+        <a class="soft-link" href="#releases">查看版本</a>
+      </div>
+    </section>
+    <section id="releases" class="release-body" aria-labelledby="releases-title">
+      <div class="edition-controls">
+        <h2 id="releases-title">版本历史</h2>
+        <label class="filter-label" for="release-filter">更新类型
+          <select id="release-filter" data-filter-control>
+            <option value="all">全部类型</option>
+            <option value="feature">新增功能</option>
+            <option value="improvement">体验改进</option>
+            <option value="fix">问题修复</option>
+          </select>
+        </label>
+      </div>
+      <ol class="release-list" data-example-list>
+        <li data-group="feature">
+          <div class="release-stamp"><span class="release-version">v1.4</span><time datetime="2026-10-14">2026-10-14</time></div>
+          <article><p class="release-type">新增功能</p><h3>保存当前筛选条件</h3><p>可以把常用的版本和类型筛选保存为视图，下次打开时直接恢复。</p></article>
+        </li>
+        <li data-group="improvement">
+          <div class="release-stamp"><span class="release-version">v1.3</span><time datetime="2026-09-18">2026-09-18</time></div>
+          <article><p class="release-type">体验改进</p><h3>增加窄屏阅读视图</h3><p>窄屏现在按版本从上到下排列，在每条更新前保留发布日期。</p></article>
+        </li>
+        <li data-group="fix">
+          <div class="release-stamp"><span class="release-version">v1.2.1</span><time datetime="2026-08-21">2026-08-21</time></div>
+          <article><p class="release-type">问题修复</p><h3>多行版本说明完整显示</h3><p>修复长链接导致发布说明超出阅读区的问题，并保持复制时的原内容。</p></article>
+        </li>
+      </ol>
+      <p class="result-count" data-result-count role="status">共 3 个版本</p>
+    </section>
+    <footer>知更 · 版本数据为示例</footer>
+  </main>
+</body>
+</html>

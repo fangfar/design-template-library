@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-paper-v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纸间 · 个人主页模板</title>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="refinement.css">
+  <script src="../shared/theme.js"></script>
+  <script defer src="paper.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#home">纸间</a>
+      <nav aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#work">作品</a>
+        <a href="#reading">收藏</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☼</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="personal-lead">
+      <section id="home" class="intro personal-intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">纸间</h1>
+        <p class="lede">小工具、读书笔记，还有一些舍不得关掉的网页。</p>
+        <a class="soft-link" href="#reading">浏览收藏 <span aria-hidden="true">↓</span></a>
+      </section>
+      <section id="work" class="featured-work" aria-labelledby="work-title">
+        <h2 id="work-title">精选作品</h2>
+        <article>
+          <div class="work-cover" aria-hidden="true">
+            <div class="week-cover">
+              <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span>
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="work-row">
+            <div><h3>周记清单</h3><p class="muted">在同一页安排课程、任务与临时笔记。</p></div>
+            <a class="soft-link" href="product.html">查看作品 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </section>
+    </div>
+    <section id="reading" class="content-section" aria-labelledby="reading-title">
+      <h2 id="reading-title">收藏</h2>
+      <ul class="entries">
+        <li><details><summary>中文排版笔记</summary><p class="muted">先用几段真实文字测试行宽，再调整标点、字号与段落间距。正文和注释各自需要稳定的阅读节奏。</p></details></li>
+        <li><details><summary>静态站点的组织方式</summary><p class="muted">标题改动时保留旧地址。把旧文章归入长期维护的专题，避免只靠发布日期找资料。</p></details></li>
+        <li><details><summary>界面设计札记</summary><p class="muted">在输入为空、操作完成和需要恢复时各检查一次。先让用户明白发生了什么，再让界面提示下一步。</p></details></li>
+        <li><details><summary>纸上书单</summary><p class="muted">把想读的书和正在读的书分开，每读完一章记下一条能用于当前项目的内容。</p></details></li>
+      </ul>
+    </section>
+    <footer>个人主页示例</footer>
+  </main>
+</body>
+</html>

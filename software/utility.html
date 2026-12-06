@@ -46,9 +46,16 @@
         for (const item of periodButtons) item.setAttribute("aria-pressed", item === button);
         totals.forEach((item, index) => {
           item.textContent = periods[button.dataset.period][index];
+          item.classList.remove("num-anim");
+          void item.offsetWidth;
+          item.classList.add("num-anim");
         });
       });
     }
   </script>
+  <style>
+    @keyframes num-fade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .num-anim { animation: num-fade .2s ease; }
+  </style>
 </body>
 </html>

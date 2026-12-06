@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-native-v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同步任务 · 原生工具界面模板</title>
+  <link rel="stylesheet" href="native.css">
+  <link rel="stylesheet" href="refinement.css">
+  <link rel="stylesheet" href="examples.css">
+  <script src="../shared/theme.js"></script>
+  <script defer src="tasks.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-head">
+      <div><h1>同步任务</h1><p>当前设备 · 演示队列</p></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☼</span></button>
+    </header>
+    <section class="panel queue-panel" aria-labelledby="queue-title">
+      <div class="queue-head">
+        <div><h2 id="queue-title">文件队列</h2><p class="hint" id="queue-summary" role="status"></p></div>
+        <div class="toolbar queue-filters" role="group" aria-label="按状态筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="active" aria-pressed="false">进行中</button>
+          <button type="button" data-filter="attention" aria-pressed="false">待处理</button>
+          <button type="button" data-filter="done" aria-pressed="false">已完成</button>
+        </div>
+      </div>
+      <ul class="task-list">
+        <li class="task-row" data-task="active">
+          <div class="task-name"><strong id="notes-task">课程笔记</strong><small>上传至个人云端</small></div>
+          <div class="task-detail">
+            <div class="task-status"><span>同步中</span><span>64%</span></div>
+            <progress aria-label="课程笔记同步进度" value="64" max="100"></progress>
+          </div>
+          <button class="quiet-button" type="button" aria-describedby="notes-task">暂停</button>
+        </li>
+        <li class="task-row" data-task="failed">
+          <div class="task-name"><strong id="reference-task">视觉参考</strong><small>从项目空间下载</small></div>
+          <div class="task-detail">
+            <div class="task-status"><span>同步失败</span><span>32%</span></div>
+            <progress aria-label="视觉参考同步进度" value="32" max="100"></progress>
+          </div>
+          <button class="quiet-button" type="button" aria-describedby="reference-task">重试</button>
+        </li>
+        <li class="task-row" data-task="paused">
+          <div class="task-name"><strong id="photos-task">周末照片</strong><small>上传至家庭共享</small></div>
+          <div class="task-detail">
+            <div class="task-status"><span>已暂停</span><span>18%</span></div>
+            <progress aria-label="周末照片同步进度" value="18" max="100"></progress>
+          </div>
+          <button class="quiet-button" type="button" aria-describedby="photos-task">继续</button>
+        </li>
+        <li class="task-row" data-task="done">
+          <div class="task-name"><strong>旧项目归档</strong><small>上传至项目空间</small></div>
+          <div class="task-detail">
+            <div class="task-status"><span>同步完成</span><span>100%</span></div>
+            <progress aria-label="旧项目归档同步进度" value="100" max="100"></progress>
+          </div>
+        </li>
+      </ul>
+      <p id="queue-empty" class="notice-empty" hidden>当前状态没有任务。选择「全部」查看完整队列。</p>
+    </section>
+  </main>
+</body>
+</html>

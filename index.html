@@ -3,70 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="在同一页体验个人网站、软件官网、原生工具和分组图库的界面模板。">
+  <meta name="description" content="浏览网页与软件设计风格，体验互动模板，查阅配色、设计规则和参考来源。">
   <title>风格模板库</title>
-  <link rel="stylesheet" href="preview.css">
-  <script defer src="preview.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="styles-data.js"></script>
+  <script defer src="catalog.js"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <h1>风格模板库</h1>
-      <p>比较网页与软件的布局、配色和交互。</p>
+  <a class="skip-link" href="#styles">跳到风格列表</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>风格模板库</a>
+      <nav aria-label="主导航">
+        <a class="nav-current" href="#styles">风格库</a>
+        <a href="v2/index.html">模板对照</a>
+      </nav>
     </div>
   </header>
-  <main class="workspace">
-    <aside class="sidebar">
-      <nav aria-label="模板目录">
-        <div class="template-group">
-          <h2>网页</h2>
-          <a href="#personal" aria-current="true">
-            <span>个人主页</span><small>暖纸编辑</small>
-          </a>
-          <a href="#product">
-            <span>软件官网</span><small>暖纸编辑</small>
-          </a>
+  <main class="wrap">
+    <div id="catalog">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">网页与软件<br>设计风格</h1>
+          <p>比较同一种风格在不同场景里的布局和交互。</p>
+          <a class="primary" href="#styles">浏览风格 <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="template-group">
-          <h2>软件</h2>
-          <a href="#utility">
-            <span>原生工具</span><small>Morrow 式界面</small>
-          </a>
-          <a href="#gallery">
-            <span>分组图库</span><small>素材浏览</small>
-          </a>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sheet hero-sheet-back"><img src="previews/styles/bento.webp" alt="" width="810" height="450"></div>
+          <div class="hero-sheet hero-sheet-main"><img src="previews/styles/editorial.webp" alt="" width="810" height="450"></div>
+          <div class="hero-colors"><i></i><i></i><i></i><i></i></div>
         </div>
-      </nav>
-    </aside>
-    <section class="preview" aria-labelledby="preview-title">
-      <div class="preview-intro">
+      </section>
+      <section class="catalog-section" id="styles" aria-labelledby="catalog-title">
+        <div class="section-top">
+          <h2 id="catalog-title">浏览风格</h2>
+          <div class="search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="search" type="search" aria-label="搜索风格" placeholder="搜风格、场景或关键词">
+          </div>
+        </div>
+        <div class="catalog-toolbar">
+          <div class="filters" role="group" aria-label="按模板类型筛选">
+            <button type="button" data-category="all" aria-pressed="true">全部</button>
+            <button type="button" data-category="web" aria-pressed="false">网页</button>
+            <button type="button" data-category="software" aria-pressed="false">软件</button>
+          </div>
+          <p id="results" role="status"></p>
+        </div>
+        <div id="cards" class="cards"></div>
+        <div id="empty" class="empty" hidden>
+          <p>没有符合条件的风格。</p>
+          <button type="button" id="clear">清除搜索和筛选</button>
+        </div>
+        <noscript>启用 JavaScript 后即可浏览风格和交互预览。也可以<a href="preview.html">打开原有模板页面</a>查看入口。</noscript>
+      </section>
+    </div>
+    <article id="detail" class="detail" aria-labelledby="detail-title" hidden>
+      <a class="back" href="#styles"><span aria-hidden="true">←</span> 返回风格库</a>
+      <div class="detail-intro">
         <div>
-          <h2 id="preview-title">个人主页</h2>
-          <p id="preview-description">暖纸配色和衬线标题，适合个人介绍、作品和收藏。</p>
+          <h1 id="detail-title" tabindex="-1"></h1>
+          <p id="detail-english" class="english"></p>
+          <p id="detail-description"></p>
+          <ul id="detail-tags" class="tags" aria-label="适用场景"></ul>
         </div>
-        <ul class="palette" id="preview-palette" aria-label="当前配色"></ul>
+        <div class="detail-actions">
+          <a id="open-preview" class="primary" target="_blank" rel="noopener">独立打开演示 <span aria-hidden="true">↗</span></a>
+          <button type="button" id="copy">复制设计规范</button>
+          <p id="copy-status" role="status"></p>
+        </div>
       </div>
-      <div class="preview-window">
-        <div class="toolbar">
-          <div class="switches">
-            <div class="choice" role="group" aria-label="预览尺寸">
+      <section class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">场景演示</h2>
+        <div id="examples-list" class="examples-list"></div>
+      </section>
+      <section class="preview-window" aria-label="交互预览">
+        <div class="preview-toolbar">
+          <div class="preview-caption" aria-live="polite">
+            <strong id="example-title"></strong>
+            <p id="example-description"></p>
+          </div>
+          <div class="preview-options">
+            <div class="filters" role="group" aria-label="预览尺寸">
               <button type="button" data-device="desktop" aria-pressed="true">桌面</button>
               <button type="button" data-device="mobile" aria-pressed="false">手机</button>
             </div>
-            <div class="choice" role="group" aria-label="预览主题">
+            <div class="filters" role="group" aria-label="预览主题">
               <button type="button" data-theme="light" aria-pressed="true">浅色</button>
               <button type="button" data-theme="dark" aria-pressed="false">深色</button>
             </div>
           </div>
-          <a id="open-preview" href="web/personal.html" target="_blank" rel="noopener">在新标签页打开</a>
         </div>
-        <div class="stage">
-          <div class="frame-size" id="frame-size">
-            <iframe id="demo" src="web/personal.html" title="个人主页交互预览"></iframe>
-          </div>
+        <div id="stage" class="stage">
+          <div id="frame-size" class="frame-size"><iframe id="demo" title="模板交互演示"></iframe></div>
         </div>
+      </section>
+      <div class="design-notes">
+        <section aria-labelledby="palette-title">
+          <h2 id="palette-title">参考色板</h2>
+          <ul class="detail-palette" id="detail-palette"></ul>
+        </section>
+        <section aria-labelledby="rules-title">
+          <h2 id="rules-title">设计规则</h2>
+          <ul id="detail-rules"></ul>
+        </section>
+        <section aria-labelledby="sources-title">
+          <h2 id="sources-title">参考来源</h2>
+          <ul id="detail-sources"></ul>
+        </section>
       </div>
-    </section>
+      <label id="copy-fallback" hidden>手动复制设计规范<textarea readonly rows="9"></textarea></label>
+    </article>
   </main>
+  <footer class="wrap site-footer">
+    <span>风格模板库</span>
+    <a href="v2/references.html">原有模板的设计来源 <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,7 @@
+.edition { color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 2px; white-space: nowrap; font-size: .88rem; }
+.design-note { margin-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .9rem; }
+.design-note a { color: var(--accent); }
+.toolbar { row-gap: 10px; }
+.choice button { min-height: 41px; }
+@media (max-width: 760px) { .masthead h1 { display: inline-block; margin-inline-end: 8px; } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-theme-key="style-library-native-v2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用量概览 · 原生工具界面模板</title>
+  <link rel="stylesheet" href="native.css">
+  <link rel="stylesheet" href="refinement.css">
+  <script src="../shared/theme.js"></script>
+</head>
+<body class="utility-page">
+  <main class="app">
+    <header class="app-head">
+      <div><h1>用量概览</h1><p>当前设备 · 演示数据</p></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换主题"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☼</span></button>
+    </header>
+    <section class="overview" aria-label="汇总">
+      <div class="panel usage-summary">
+        <div class="metric-head">
+          <h2>累计用量</h2>
+          <div class="toolbar" role="group" aria-label="统计范围">
+            <button type="button" aria-pressed="true" data-period="today">今天</button>
+            <button type="button" aria-pressed="false" data-period="week">最近 7 天</button>
+          </div>
+        </div>
+        <p class="number is-primary" id="total" aria-live="polite">1.64 GB</p>
+        <div class="live-speed"><p>整机实时网速</p><p class="number">840 KB/s</p></div>
+      </div>
+      <div class="panel share">
+        <h2>应用用量构成</h2>
+        <div class="share-track" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ul class="share-key">
+          <li><span>网页浏览器</span><strong data-share>56%</strong></li>
+          <li><span>媒体播放器</span><strong data-share>28%</strong></li>
+          <li><span>文件同步</span><strong data-share>16%</strong></li>
+        </ul>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="apps-title">
+      <div class="metric-head"><h2 id="apps-title">应用用量</h2><p class="hint">按累计用量排序</p></div>
+      <ul class="app-list" aria-live="polite">
+        <li class="columns" aria-hidden="true"><span>应用</span><span>类别</span><span>用量</span></li>
+        <li><span class="app-name"><span class="app-mark browser-mark" aria-hidden="true"></span>网页浏览器</span><span class="hint app-category">浏览</span><span class="row-value"><span data-usage>920 MB</span><meter max="100" value="56" aria-hidden="true"></meter></span></li>
+        <li><span class="app-name"><span class="app-mark player-mark" aria-hidden="true"></span>媒体播放器</span><span class="hint app-category">媒体</span><span class="row-value"><span data-usage>460 MB</span><meter max="100" value="28" aria-hidden="true"></meter></span></li>
+        <li><span class="app-name"><span class="app-mark sync-mark" aria-hidden="true"></span>文件同步</span><span class="hint app-category">工具</span><span class="row-value"><span data-usage>260 MB</span><meter max="100" value="16" aria-hidden="true"></meter></span></li>
+      </ul>
+    </section>
+    <footer class="app-footer"><a href="gallery.html">查看分组图库模板</a></footer>
+  </main>
+  <script>
+    const periods = {
+      today: ["1.64 GB", "920 MB", "460 MB", "260 MB"],
+      week: ["8.76 GB", "4.21 GB", "3.45 GB", "1.10 GB"]
+    };
+    const shares = { today: [56, 28, 16], week: [48, 39, 13] };
+    const segments = document.querySelectorAll(".share-track i");
+    const shareLabels = document.querySelectorAll("[data-share]");
+    const meters = document.querySelectorAll(".app-list meter");
+    function drawShare(period) {
+      shares[period].forEach((value, index) => {
+        segments[index].style.setProperty("--share", value);
+        shareLabels[index].textContent = value + "%";
+        meters[index].value = value;
+      });
+    }
+    drawShare("today");
+    const periodButtons = document.querySelectorAll("[data-period]");
+    const totals = document.querySelectorAll("#total, [data-usage]");
+
+    for (const button of periodButtons) {
+      button.addEventListener("click", () => {
+        for (const item of periodButtons) item.setAttribute("aria-pressed", item === button);
+        drawShare(button.dataset.period);
+        totals.forEach((item, index) => {
+          item.textContent = periods[button.dataset.period][index];
+        });
+      });
+    }
+  </script>
+</body>
+</html>
