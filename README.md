@@ -1,6 +1,10 @@
 # UI 风格模板库
 
-打开 [index.html](index.html) 进入风格库。可按场景、视觉风格或布局模式、标签筛选，也可进入模板、动效和全部公开素材。
+一个可以实际操作的网页与 UI 风格库，汇集 StyleKit 的开源风格、模板和动效、Liquid Glass 的交互组件，以及自制样站。你可以按场景或布局筛选，对照桌面和手机预览，再查看组件代码、下载模板或前往上游仓库。
+
+[在线体验](https://design.xvyan.cn/) · [Liquid Glass](https://design.xvyan.cn/liquid-glass/) · [设计资源库](https://design.xvyan.cn/resources/)
+
+本地预览可直接打开 [index.html](index.html)。第三方素材的来源、署名与许可见对应栏目。
 
 ## StyleKit 公开素材
 
