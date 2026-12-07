@@ -6,14 +6,8 @@
   <meta name="description" content="浏览网页与软件风格模板、Liquid Glass 交互和可复用的设计资源。">
   <title>UI 风格模板库</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="specimens.css">
   <link rel="stylesheet" href="stylekit/catalog.css">
-  <script defer src="styles-data.js"></script>
-  <script defer src="reading-samples.js"></script>
-  <script defer src="layout-samples.js"></script>
-  <script defer src="specimens.js"></script>
   <script defer src="motion.js"></script>
-  <script defer src="library.js"></script>
   <script defer src="stylekit/assets/public-catalog.js"></script>
   <script defer src="stylekit/assets/offline-showcases.js"></script>
   <script defer src="stylekit/catalog.js"></script>
@@ -28,7 +22,6 @@
         <a href="#library/animation">动效</a>
         <a href="liquid-glass/index.html">Liquid Glass</a>
         <a href="resources/index.html">资源库</a>
-        <a href="#catalog">我的样站</a>
       </nav>
       <button class="theme-switch" type="button" id="appearance" aria-pressed="false">深色</button>
     </div>
@@ -52,78 +45,12 @@
         <button type="button" id="public-more" hidden>加载更多</button>
       </section>
       <article id="public-detail" class="public-detail" hidden></article>
-      <section id="catalog" aria-labelledby="catalog-title" hidden>
-        <div class="section-head">
-          <h1 id="catalog-title">我的网站样站</h1>
-          <input type="search" id="search" aria-label="搜索风格" placeholder="搜索风格或视觉特征">
-        </div>
-        <div class="filters">
-          <div class="choices" role="group" aria-label="视觉方向">
-            <button type="button" data-category="all" aria-pressed="true">全部</button>
-            <button type="button" data-category="type" aria-pressed="false">排版主导</button>
-            <button type="button" data-category="structure" aria-pressed="false">结构主导</button>
-            <button type="button" data-category="material" aria-pressed="false">材质主导</button>
-          </div>
-          <button type="button" id="saved-filter" aria-pressed="false">只看收藏</button>
-        </div>
-        <p id="results" role="status"></p>
-        <div class="style-grid" id="cards"></div>
-        <p id="empty" hidden>没有符合条件的风格。</p>
-      </section>
       <footer class="catalog-footer" aria-label="相关目录">
         <a href="resources/index.html?tab=open-source-designs">开源设计</a>
         <a href="https://github.com/AnxForever/stylekit">StyleKit GitHub</a><a href="stylekit/assets/licenses.txt">许可与署名</a>
       </footer>
     </div>
-    <article id="detail" hidden aria-labelledby="detail-title">
-      <a class="back" href="#catalog">← 网站模板</a>
-      <div class="detail-head">
-        <div>
-          <h1 id="detail-title" tabindex="-1"></h1>
-          <p id="detail-summary"></p>
-        </div>
-        <div class="detail-actions">
-          <a class="demo-entry" id="demo-link">独立打开</a>
-          <a class="back" id="liquid-glass-link" href="liquid-glass/index.html" hidden>试用 Liquid Glass</a>
-          <button type="button" id="save-detail" aria-pressed="false">收藏</button>
-        </div>
-      </div>
-      <div class="detail-grid">
-        <section class="preview" aria-label="交互样张">
-          <div class="preview-bar">
-            <nav class="choices" id="modes" aria-label="样张">
-              <a data-mode="demo">网站演示</a>
-              <a data-mode="typography">内容排版</a>
-              <a data-mode="components">组件状态</a>
-              <a data-mode="layout">布局</a>
-            </nav>
-            <div class="choices" role="group" aria-label="预览宽度">
-              <button type="button" data-size="desktop" aria-pressed="true">桌面</button>
-              <button type="button" data-size="mobile" aria-pressed="false">手机</button>
-            </div>
-          </div>
-          <div id="sample-stage" data-size="desktop"></div>
-        </section>
-        <aside class="guide" aria-label="风格规范">
-          <h2>配色用途</h2>
-          <dl id="palette"></dl>
-          <div class="export">
-            <button type="button" id="copy-css">复制色板 CSS</button>
-            <button type="button" id="download-css">下载色板 CSS</button>
-          </div>
-          <p id="copy-status" role="status"></p>
-          <label id="copy-fallback" hidden>手动复制色板 CSS<textarea readonly rows="6"></textarea></label>
-          <h2>字体与间距</h2>
-          <p id="font"></p>
-          <p id="space"></p>
-          <h2>组件形态</h2>
-          <p id="treatment"></p>
-          <h2>外部参考</h2>
-          <a id="source" target="_blank" rel="noopener noreferrer"></a>
-        </aside>
-      </div>
-    </article>
-    <noscript>启用 JavaScript 后即可浏览样张与切换状态。</noscript>
+    <noscript>启用 JavaScript 后即可浏览风格与试用交互。</noscript>
   </main>
 </body>
 </html>

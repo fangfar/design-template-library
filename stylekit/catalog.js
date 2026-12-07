@@ -26,6 +26,8 @@
   const grid = get('public-cards');
   const sort = get('public-sort');
   const more = get('public-more');
+  const appearance = get('appearance');
+  const themeKey = 'ui-style-tone';
   const lookup = new Map(assets.map(asset => [`${asset.kind}/${asset.id}`, asset]));
   const offlineShowcases = new Set(window.STYLEKIT_OFFLINE_SHOWCASES || []);
   const detailFiles = new Map();
@@ -33,6 +35,8 @@
   const storageKey = 'stylekit-public-favorites';
   let saved = new Set();
   try { saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
+  let tone = 'light';
+  try { if (localStorage.getItem(themeKey) === 'dark') tone = 'dark'; } catch {}
   let state;
   let routeVersion = 0;
 
@@ -372,30 +376,29 @@
   function route() {
     const version = ++routeVersion;
     const [section, requested, id] = location.hash.slice(1).split('?')[0].split('/');
-    const local = section === 'catalog' || section === 'style';
-    const kind = Object.hasOwn(names, requested) ? requested : 'style';
-    const active = local ? '#catalog' : `#library/${['template', 'animation'].includes(kind) ? kind : 'style'}`;
+    const kind = section === 'library' && Object.hasOwn(names, requested) ? requested : 'style';
+    const active = `#library/${['template', 'animation'].includes(kind) ? kind : 'style'}`;
     for (const item of document.querySelectorAll('.library-top nav a')) {
       if (item.getAttribute('href') === active) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     }
-    if (local) {
-      library.hidden = detail.hidden = true;
-      if (section === 'catalog') {
-        window.scrollTo(0, 0);
-        window.revealLibraryView(get('catalog'));
-      } else {
-        window.revealLibraryView(get('detail'));
-      }
-      return;
-    }
-    const asset = lookup.get(`${kind}/${id}`);
+    const asset = section === 'library' ? lookup.get(`${kind}/${id}`) : undefined;
     if (asset) showDetail(asset, version);
     else showList(kind);
     window.scrollTo(0, 0);
     window.revealLibraryView(asset ? detail : library);
   }
 
+  function applyTone() {
+    document.documentElement.dataset.tone = tone;
+    appearance.setAttribute('aria-pressed', tone === 'dark');
+  }
+  applyTone();
+  appearance.onclick = () => {
+    tone = tone === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(themeKey, tone); } catch {}
+    applyTone();
+  };
   search.oninput = () => renderCards(true);
   sort.onchange = () => {
     renderCards(true);

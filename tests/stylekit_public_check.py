@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
 
-from library_check import QuietHandler, ROOT
+from liquid_glass_check import QuietHandler, ROOT
 
 
 def check(browser, url, width):
@@ -26,8 +26,19 @@ def check(browser, url, width):
     ''')
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.goto(url)
+    page.goto(f'{url}#catalog')
     expect(page.get_by_role('heading', name='网页与 UI 设计风格')).to_be_visible()
+    nav = page.get_by_role('navigation', name='全站')
+    expect(nav.get_by_role('link')).to_have_text(['风格库', '模板', '动效', 'Liquid Glass', '资源库'])
+    page.evaluate("location.hash = '#style/glass/demo'")
+    expect(page.locator('#public-library')).to_be_visible()
+    expect(nav.get_by_role('link', name='风格库')).to_have_attribute('aria-current', 'page')
+    theme = page.get_by_role('button', name='深色', exact=True)
+    theme.click()
+    expect(page.locator('html')).to_have_attribute('data-tone', 'dark')
+    page.reload()
+    expect(theme).to_have_attribute('aria-pressed', 'true')
+    theme.click()
     catalog = page.evaluate('window.STYLEKIT_PUBLIC_CATALOG')
     assert Counter(row['kind'] for row in catalog['assets']) == catalog['counts']
     assert len({(row['kind'], row['id']) for row in catalog['assets']}) == catalog['count'] == 700
@@ -79,7 +90,6 @@ def check(browser, url, width):
     expect(full_page.locator('h1').first).to_be_visible()
     assert full_page.locator('h1').first.evaluate('heading => parseFloat(getComputedStyle(heading).fontSize) > 32')
 
-    nav = page.get_by_role('navigation', name='全站')
     nav.get_by_role('link', name='模板', exact=True).click()
     expect(page.locator('#public-count')).to_have_text('已显示 24 / 42 项')
     page.goto(f'{url}#library/template/brutal-landing')

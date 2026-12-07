@@ -3,9 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { DEMO_IMAGES, SHADER_CATALOG, SHADER_CATEGORIES, PARAM_RANGES, getInitialParams, getVisibleParamKeys } from './upstream/components/shaders/shader-catalog.ts'
 import wabi from './images/wabi-sabi.jpg'
 import scandinavian from './images/scandinavian.jpg'
-import studio from './images/gallery-desktop-light.webp'
 
-const images = Object.fromEntries(DEMO_IMAGES.map(({ url }, index) => [url, [wabi, scandinavian, studio][index]]))
+const images = { '/styles/wabi-sabi.jpg': wabi, '/styles/scandinavian.jpg': scandinavian }
+const demoImages = DEMO_IMAGES.filter(({ url }) => Object.hasOwn(images, url))
 
 function Copy({ text, copyButton, children }) {
   const host = useRef(null)
@@ -105,7 +105,7 @@ function ShaderLab({ copyButton }) {
         {entry.presets.map((item, index) => <option key={index} value={index}>{item.name}</option>)}
       </select></label>
       {entry.defaultImage && <label>源图像<select value={params.image} onChange={event => change('image', event.target.value)}>
-        {DEMO_IMAGES.map(item => <option key={item.url} value={item.url}>{item.nameZh}</option>)}
+        {demoImages.map(item => <option key={item.url} value={item.url}>{item.nameZh}</option>)}
       </select></label>}
     </div>
     <div className="shader-panel">

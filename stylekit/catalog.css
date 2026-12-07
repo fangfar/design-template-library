@@ -1,5 +1,5 @@
 .catalog-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px; padding: clamp(30px, 5.5vw, 68px) 0 30px; border-bottom: 1px solid var(--line); }
-.catalog-heading h1, .public-detail h1, #catalog-title { font: 400 clamp(2rem, 4vw, 3rem)/1.23 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; letter-spacing: -.035em; }
+.catalog-heading h1, .public-detail h1 { font: 400 clamp(2rem, 4vw, 3rem)/1.23 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; letter-spacing: -.035em; }
 .catalog-heading p, .catalog-detail-description { color: var(--muted); max-width: 46rem; margin-top: 10px; }
 .catalog-totals { display: flex; border: 1px solid var(--line); margin: 0; font-size: .78rem; text-align: center; }
 .catalog-totals div { min-width: clamp(82px, 8vw, 112px); padding: 7px 8px; }
@@ -55,7 +55,6 @@
 .catalog-snippet { border: 1px solid var(--line); margin: 8px 0; padding: 8px 12px; background: var(--panel); }
 .catalog-snippet summary { cursor: pointer; font-weight: 600; min-height: 28px; }
 .catalog-snippet pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 330px; overflow: auto; font-size: .8rem; }
-#catalog { padding-top: 25px; }
 @media (max-width: 760px) {
   .catalog-heading { grid-template-columns: minmax(0, 1fr); }
   .catalog-totals { justify-self: start; }

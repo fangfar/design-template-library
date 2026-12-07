@@ -5,7 +5,7 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
-from library_check import QuietHandler, ROOT
+from liquid_glass_check import QuietHandler, ROOT
 
 
 COUNTS = {'typography': 41, 'gradients': 65, 'shadows': 42, 'backgrounds': 32, 'open-source-designs': 6}
@@ -21,6 +21,9 @@ def check(browser, home, width):
     page.goto(home)
     page.get_by_role('link', name='资源库', exact=True).click()
     expect(page.get_by_role('heading', name='设计资源库')).to_be_visible()
+    expect(page.get_by_role('navigation', name='全站').get_by_role('link')).to_have_text(
+        ['风格库', '模板', '动效', 'Liquid Glass', '资源库']
+    )
     expect(page.get_by_role('link', name='StyleKit 开源仓库')).to_have_attribute('href', 'https://github.com/AnxForever/stylekit')
     tabs = page.locator('.resource-tabs')
     cards = page.locator('.resource-card')
@@ -68,6 +71,11 @@ def check(browser, home, width):
         for value in options:
             shader.select_option(value)
             expect(page.locator('.shader-stage canvas')).to_be_visible()
+    shader.select_option('image-dithering')
+    images = page.get_by_role('combobox', name='源图像')
+    expect(images.locator('option')).to_have_text(['侘寂', '北欧'])
+    images.select_option('/styles/scandinavian.jpg')
+    expect(page.locator('.shader-stage canvas')).to_be_visible()
     shader.select_option('mesh-gradient')
     speed = page.get_by_role('slider', name='speed', exact=True)
     speed.press('End')

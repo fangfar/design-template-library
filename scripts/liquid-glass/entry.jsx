@@ -185,7 +185,6 @@ function Reference() {
         <a href="../index.html#library/animation">动效</a>
         <a href="index.html" aria-current="page">Liquid Glass</a>
         <a href="../resources/index.html">资源库</a>
-        <a href="../index.html#catalog">我的样站</a>
       </nav>
       <button className="theme-switch" type="button" aria-pressed={tone === 'dark'} onClick={() => setTone(tone === 'dark' ? 'light' : 'dark')}>深色</button>
     </div></header>

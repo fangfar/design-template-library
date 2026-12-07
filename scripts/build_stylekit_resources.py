@@ -39,7 +39,6 @@ def build(workspace):
     images = workspace / 'images'
     for name in ('wabi-sabi.jpg', 'scandinavian.jpg'):
         export(source, f'public/styles/{name}', images / name)
-    copy2(ROOT / 'previews/websites/gallery-desktop-light.webp', images)
     for name in PROJECTS:
         path = f'open-source/{name}.webp'
         export(source, f'public/{path}', workspace / path)
