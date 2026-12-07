@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-demo="swiss">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>构成档案 · 形式的秩序</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../styles-data.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">构成档案</a>
+      <nav aria-label="主导航"><a href="#exhibits">作品索引</a><a href="#rules">网格说明</a></nav>
+      <button type="button" class="theme-button" data-theme aria-label="深色主题" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="swiss-lead" aria-labelledby="title">
+      <div class="swiss-title">
+        <p class="issue">平面构成档案</p>
+        <h1 id="title">形式的<br>秩序</h1>
+        <p class="intro">用一条基线组织不同重量的信息。这里收录三件原创的网格与版式习作。</p>
+        <a class="solid" href="#exhibits">浏览作品</a>
+      </div>
+      <div class="swiss-poster" role="img" aria-label="红底黑字的几何海报，数字一被竖向切分">
+        <span>01</span><i></i><b></b>
+      </div>
+    </section>
+    <section id="exhibits" class="swiss-exhibits" aria-labelledby="index-title">
+      <header class="section-title"><h2 id="index-title">作品索引</h2>
+        <div class="options" role="group" aria-label="作品类别">
+          <button data-filter="all" aria-pressed="true">全部</button><button data-filter="poster" aria-pressed="false">海报</button><button data-filter="type" aria-pressed="false">版式</button>
+        </div>
+      </header>
+      <div class="poster-index">
+        <article data-kind="poster"><div class="print print-lines" aria-hidden="true"></div><h3>序列 01</h3><p>海报 / 竖向分割</p></article>
+        <article data-kind="type"><div class="print print-type" aria-hidden="true">Aa</div><h3>字级 02</h3><p>版式 / 大小与重量</p></article>
+        <article data-kind="poster"><div class="print print-block" aria-hidden="true"></div><h3>平衡 03</h3><p>海报 / 不对称留白</p></article>
+      </div>
+      <p id="result-count" class="subtle" role="status">3 件作品</p>
+    </section>
+    <section class="swiss-rules" id="rules"><h2>网格说明</h2><p>标题和正文从同一列线起排。长文向右跨栏，短说明沿边缘停下。红色保留给主视觉与当前筛选。</p></section>
+  </main>
+  <footer class="wrap demo-footer"><a href="../index.html#style/swiss/typography">返回风格库</a><span>原创网站演示</span></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+@import "tailwindcss" source(none);
+@source "./lib/animations";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--line);
+}
+:root { --paper: #fff; --ink: #202126; --line: #e4e5e9; --muted: #626876; --accent: #2d4ccc; }
+:root[data-theme="dark"] { color-scheme: dark; --paper: #23242b; --ink: #f5f5fa; --line: #3b3d46; --muted: #bfc3ce; --accent: #aab9ff; }
+body { min-width: 0; background: var(--paper); color: var(--ink); }
+button { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

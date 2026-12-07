@@ -1,44 +1,35 @@
-# 我的风格模板库
+# UI 风格模板库
 
-打开 [在线风格库](https://fangfar.github.io/design-template-library-site/) 或 [本地首页](index.html)，即可按名称、场景和关键词搜索。10 种风格各有 3 个可切换的场景演示。每个条目提供桌面和手机尺寸、浅深色、参考色板、设计规则和来源。复制地址栏中的链接即可分享选中的演示。
+打开 [index.html](index.html) 进入风格库。可按场景、视觉风格或布局模式、标签筛选，也可进入模板、动效和全部公开素材。
 
-[原版与优化版对照](v2/index.html) 可以切换核对四套原有模板的改动。[原有预览](preview.html)
+## StyleKit 公开素材
 
-## 网页
+本地收录来自 [StyleKit 开源目录](https://github.com/AnxForever/stylekit/tree/d5c1139f3ed72115594ccc2bc8f78993e08b6512) 的 700 条公开记录，包括 151 套风格、42 套模板、60 个动效，以及配色、提示词与组件模式。另保留了 12 个主题合集的入口。37 套模板可下载原版项目 ZIP，5 套独立模板提供原仓库链接。体验包按来源许可证展示公开信息。风格详情包括原站整页导出的站内预览、设计规则、令牌、组件代码和原版交互链接。
 
-两份暖纸示例共用底色、字体层级、悬浮导航和浅深主题，分别服务阅读和产品介绍。
+可用 Python、Git 和 Node.js 运行 `python -B scripts/build_stylekit_library.py` 重建公开素材，再运行 `python -B scripts/build_stylekit_showcases.py` 同步原站整页导出。两个脚本保留共用样式与许可证。
 
-| 模板 | 适合 | 打开 |
-| --- | --- | --- |
-| 暖纸编辑 · 个人主页 | 个人站、文章索引、作品与收藏目录 | [示例](v2/web/personal.html) · [设计说明](web/README.md#个人主页) |
-| 暖纸编辑 · 软件官网 | 软件介绍、界面展示、获取入口 | [示例](v2/web/product.html) · [设计说明](web/README.md#软件官网) |
+## 我的样站
 
-![暖纸风格预览，左侧是桌面个人主页，右侧是手机软件官网](previews/web.webp)
+打开 [我的样站](index.html#catalog)，按排版、结构和材质浏览 10 套自制样站。点击卡片即可在站内试用，并切换桌面和手机宽度，预览里的「独立打开」可查看单独的网站。点「风格说明」查看内容排版、组件状态和布局样张。
 
-## 软件
+组件对照包含按钮、表单、列表、导航、卡片的常态、选中、禁用，能试用悬停、键盘焦点和操作反馈。布局页为每种风格展示一份带内容的构图，打开「显示分区」即可看到各区的职责。每套详情还解释色彩用途、字体与间距，并附外部案例来源。
 
-| 模板 | 适合 | 打开 |
-| --- | --- | --- |
-| Morrow 式原生工具界面 | Android 工具、Windows 仪表盘、设置与数据列表 | [示例](v2/software/utility.html) · [设计说明](software/README.md#原生工具界面) |
-| 分组素材图库 | 人像、姿势、穿搭和其他需要按组浏览的素材 | [示例](v2/software/gallery.html) · [设计说明](software/README.md#分组素材图库) |
+## Liquid Glass 专题
 
-你曾指定流量监控参考 Morrow 的原生体验，并确认过绘图组合的分组封面和二级分类。图库示例沿用了原生工具模板的配色，方便在同一个软件里使用。
+[打开 Liquid Glass 专题](liquid-glass/index.html)可试用 20 项组件与动效和 53 份官方交互示例，切换手机与桌面预览、深浅主题，查看原始 TSX、安装命令和参数。专题以独立预览页运行 React/WebGL2，支持直接打开本地 HTML。
 
-![原生软件风格预览，左侧是浅色用量总览，右侧是深色手机图库](previews/software.webp)
+[资料包](liquid-glass/upstream.zip)包含原项目的组件与示例源码、英土双语 Markdown、更新日志、`llms.txt`、shadcn 注册表和 Agent 技能。项目快照对应 [Liquid Glass UI v3.1.5 的源码提交](https://github.com/bilalgursen/liquid-glass/tree/6dedc5d0e7f54b04740bf250d82dab23f9f0a72e)，附有 [MIT 许可](liquid-glass/LICENSE.txt)。用 Node.js 24、pnpm 和 Git 运行 `python scripts/build_liquid_glass.py` 可重建静态文件。
 
-## 跨平台补充
+## 设计资源库
 
-网页新增瑞士网格、新野兽派和便当盒网格。软件新增终端工作台、安静笔记和雾面玻璃。每个条目的参考来源可以从风格详情打开。四套原有模板的具体改法见 [参考案例与取舍](v2/references.html)。
+[打开设计资源库](resources/index.html)，可浏览 StyleKit 的字体配对、渐变、阴影、背景纹理、WebGL2 着色器和开源设计项目。预览支持筛选和代码复制，开源项目提供各自的演示、GitHub 和许可证。该目录固定到 [StyleKit 源码版本](https://github.com/AnxForever/stylekit/tree/d5c1139f3ed72115594ccc2bc8f78993e08b6512)，可用 Node.js、npm 和 Git 运行 `python scripts/build_stylekit_resources.py` 重建。
 
-## 复用与更新
+## 样式复用
 
-- GitHub 仓库首页可直接查看上面的截图。克隆或下载仓库后，打开相应的 HTML 文件体验交互。
-- 复用暖纸网页时，保留 `v2/web` 和 `v2/shared` 的相对位置。复用新增示例时，`style-demo/` 与 `styles-data.js`、`shared/` 位于同一级。替换示例文字、链接和数据即可。
-- 原生软件按 [软件设计说明](software/README.md) 选用颜色、间距和交互。浏览器示例方便比对布局和状态。
-- 新模板沿用同样的条目格式，记录来源、适用场景、视觉参数和关键交互，再附一个独立示例。来源和确认依据见 [设计来源](sources.md)。
+- 详情页可下载包含两种主题的色板 CSS，以 `.style-风格标识` 为作用域，深色使用 `data-theme="dark"`。
+- [specimens.css](specimens.css) 提供通用结构和各风格的版式、边界与交互状态。检查对应的 `data-style` 规则，即可选取需要的拓扑与组件处理。
+- [specimens.js](specimens.js) 负责生成样张，[reading-samples.js](reading-samples.js) 和 [layout-samples.js](layout-samples.js) 保存各风格的排版与构图内容，[styles-data.js](styles-data.js) 保留风格角色与参考链接。
 
-## 生成网站文件
+## 本地检查
 
-- 更新真实演示缩略图运行 `python scripts/capture_previews.py`，需要 Chrome、Playwright 与 Pillow。
-- 运行 `python tests/preview_check.py` 检查目录和全部演示路由，运行 `python v2/tests/preview_check.py` 检查原版和优化版对照。
-- `python scripts/build_pages.py <空目录>` 生成 GitHub Pages 使用的静态站点文件。网站从 [发布仓库](https://github.com/fangfar/design-template-library-site) 的 `main` 根目录部署，域名可在其 [Pages 设置](https://github.com/fangfar/design-template-library-site/settings/pages) 中管理。
+运行 `python -B tests/stylekit_public_check.py` 检查公开素材、整页预览、动效和模板下载。`tests/library_check.py`、`tests/showcase_check.py`、`tests/liquid_glass_check.py` 和 `tests/resources_check.py` 检查自制样站、Liquid Glass 和设计资源库。这些检查需要 Chrome 和 Playwright。更新自制样站的首屏图片可运行 `python scripts/capture_previews.py`，另需 Pillow。

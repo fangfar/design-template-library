@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="预览和复制字体配对、渐变、阴影、背景纹理和着色器，浏览开源设计项目。">
+  <title>设计资源库 · UI 风格模板库</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="resources.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="../motion.js"></script>
+  <script defer src="resources.js"></script>
+</head>
+<body>
+  <header class="top library-top"><div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
+    <nav aria-label="全站">
+      <a href="../index.html#library/style">风格库</a>
+      <a href="../index.html#library/template">模板</a>
+      <a href="../index.html#library/animation">动效</a>
+      <a href="../liquid-glass/index.html">Liquid Glass</a>
+      <a href="index.html" aria-current="page">资源库</a>
+      <a href="../index.html#catalog">我的样站</a>
+    </nav>
+    <button class="theme-switch" id="appearance" type="button" aria-pressed="false">深色</button>
+  </div></header>
+  <main class="wrap resources-page">
+    <header class="resources-intro">
+      <h1>设计资源库</h1>
+      <p>比较字体和材质、调试动态背景，直接复制代码或打开开源项目。</p>
+      <div class="resource-links"><a href="../index.html#library/all">全部公开素材</a><a href="https://www.stylekit.top/zh/resources">StyleKit 原资源页</a><a href="https://github.com/AnxForever/stylekit">StyleKit 开源仓库</a></div>
+    </header>
+    <nav class="choices resource-tabs" aria-label="资源分类">
+      <a href="?tab=typography" data-section="typography">字体配对</a>
+      <a href="?tab=gradients" data-section="gradients">渐变</a>
+      <a href="?tab=shadows" data-section="shadows">阴影</a>
+      <a href="?tab=backgrounds" data-section="backgrounds">背景纹理</a>
+      <a href="?tab=shaders" data-section="shaders">着色器</a>
+      <a href="?tab=open-source-designs" data-section="open-source-designs">开源设计</a>
+    </nav>
+    <section class="resource-section" aria-labelledby="section-title">
+      <div class="section-head"><h2 id="section-title"></h2><a id="section-source" target="_blank" rel="noopener noreferrer" hidden>在 GitHub 查看数据</a></div>
+      <div id="resource-controls" class="resource-controls"></div>
+      <p id="resource-count" role="status"></p>
+      <div id="resource-results"></div>
+      <noscript>启用 JavaScript 后即可浏览预览。<a href="https://www.stylekit.top/zh/resources">打开 StyleKit 资源页</a></noscript>
+    </section>
+    <footer class="resource-credit">
+      按 StyleKit 开源目录整理 · <a href="https://github.com/AnxForever/stylekit/tree/d5c1139f3ed72115594ccc2bc8f78993e08b6512">来源版本</a> · <a href="assets/licenses.txt">许可与署名</a>
+    </footer>
+  </main>
+</body>
+</html>

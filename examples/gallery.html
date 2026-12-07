@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-demo="gallery">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>形与材 · 三种触感</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../styles-data.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">形与材</a>
+      <nav aria-label="主导航"><a href="#exhibit">展品</a><a href="#curation">策展说明</a></nav>
+      <button type="button" class="theme-button" data-theme aria-label="深色主题" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap gallery-wrap">
+    <header class="gallery-title"><h1>三种触感</h1><p>一组材质构成实验。点选展品，观察光线在不同表面上留下的边界。</p></header>
+    <section id="exhibit" class="gallery-exhibit" aria-label="材质展品">
+      <div class="gallery-stage">
+        <figure data-material-panel="paper"><div class="material-art art-paper" role="img" aria-label="几张错位叠放的纸面"><i></i><b></b><em></em></div><figcaption><h2>纸</h2><p>重叠部分加深，同一块浅色能读出几层厚度。</p></figcaption></figure>
+        <figure data-material-panel="stone" hidden><div class="material-art art-stone" role="img" aria-label="带颗粒感的两块灰石构成"><i></i><b></b><em></em></div><figcaption><h2>石</h2><p>粗粒保留暗部，阴影沿不规则边界缩成一条线。</p></figcaption></figure>
+        <figure data-material-panel="metal" hidden><div class="material-art art-metal" role="img" aria-label="两片带窄反光的金属平面"><i></i><b></b><em></em></div><figcaption><h2>金属</h2><p>光停在角度合适的一条窄带上，边缘格外清楚。</p></figcaption></figure>
+      </div>
+      <div class="gallery-options" role="group" aria-label="选择展品">
+        <button data-material="paper" aria-pressed="true"><span class="material-chip paper"></span>纸</button>
+        <button data-material="stone" aria-pressed="false"><span class="material-chip stone"></span>石</button>
+        <button data-material="metal" aria-pressed="false"><span class="material-chip metal"></span>金属</button>
+      </div>
+    </section>
+    <section class="gallery-curation" id="curation"><h2>策展说明</h2><p>三组图形使用原创 CSS 构成。展签与画面分别占据稳定的位置，切换后也能快速找到当前展品的说明。</p></section>
+  </main>
+  <footer class="wrap demo-footer"><a href="../index.html#style/gallery/typography">返回风格库</a><span>原创网站演示</span></footer>
+</body>
+</html>

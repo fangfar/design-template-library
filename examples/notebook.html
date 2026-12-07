@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-demo="notebook">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页间 · 阅读摘录</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../styles-data.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">页间</a>
+      <nav aria-label="主导航"><a href="#entries">阅读摘录</a><a href="#notes">编记</a></nav>
+      <button type="button" class="theme-button" data-theme aria-label="深色主题" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap notebook-wrap">
+    <header class="notebook-header"><h1>页边的停顿</h1><p>阅读时记下来的三个问题。打开一条，回到当时停住的位置。</p></header>
+    <div class="notebook-desk" id="entries">
+      <nav class="notebook-index" aria-label="摘录目录">
+        <h2>摘录目录</h2>
+        <button type="button" data-entry="fold" aria-current="true"><strong>折角的位置</strong><span>把疑问留到重读</span></button>
+        <button type="button" data-entry="margin"><strong>另一种页边</strong><span>为批注留一个位置</span></button>
+        <button type="button" data-entry="repeat"><strong>重新提问</strong><span>第二次阅读后的变化</span></button>
+      </nav>
+      <div class="notebook-paper" id="entries-view">
+        <article data-note="fold"><h2>折角的位置</h2><p>第一次读到这里，我在段落末尾停了一下。眼睛已经移到下一行，想法还停在上一句。</p><p>这一次只在页边记下一个问题。等重读时，先找回停顿的原因，再决定要不要摘录原句。</p><blockquote>折痕先记住位置，批注再记住当时的疑问。</blockquote></article>
+        <article data-note="margin" hidden><h2>另一种页边</h2><p>页边窄一点的时候，只写得下一两个词。那些短词像路标，能让我在重读的时候找到自己。</p><p>留出宽一些的空白，就能接上第二次的意见。两种批注分开写，才看得见这段阅读后来发生了什么。</p><blockquote>空白能留给下一次阅读。</blockquote></article>
+        <article data-note="repeat" hidden><h2>重新提问</h2><p>第二遍读到同一句时，我发现第一次问错了问题。保留旧问法，才能辨认后来多看见的地方。</p><p>把两次问题并排放着，下次翻到这一页时，可以沿着它们之间那一步回想。</p><blockquote>把问题留下来，阅读就还能从这里继续。</blockquote></article>
+      </div>
+    </div>
+    <section class="notebook-notes" id="notes"><h2>编记</h2><p>每条摘录只放一则短文与一句旁注。桌面把目录放在纸面旁，窄屏则先选目录，再阅读正文。</p></section>
+  </main>
+  <footer class="wrap demo-footer"><a href="../index.html#style/notebook/typography">返回风格库</a><span>原创网站演示</span></footer>
+</body>
+</html>

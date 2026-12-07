@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-demo="utility">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组件检索台</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../styles-data.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">组件检索台</a>
+      <nav aria-label="主导航"><a href="#catalog">组件索引</a><a href="#help">使用说明</a></nav>
+      <button type="button" class="theme-button" data-theme aria-label="深色主题" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap utility-wrap">
+    <aside class="utility-side" aria-label="类别"><h2>分类</h2><div role="group" aria-label="选择组件类别"><button data-category="all" aria-pressed="true">全部组件</button><button data-category="input" aria-pressed="false">输入</button><button data-category="nav" aria-pressed="false">导航</button><button data-category="feedback" aria-pressed="false">反馈</button></div></aside>
+    <div class="utility-main">
+      <section id="catalog">
+        <header class="utility-title"><h1>组件索引</h1><p>查找常用界面组件，或把要比较的条目加进暂存列表。</p></header>
+        <div class="utility-toolbar"><input id="component-search" type="search" aria-label="搜索组件" placeholder="搜名称、类别或用途"><button id="only-pinned" aria-pressed="false">只看暂存</button></div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">组件</th><th scope="col">类别</th><th scope="col">用途</th><th scope="col">暂存</th></tr></thead><tbody>
+          <tr data-row="input"><th scope="row">文本框</th><td>输入</td><td>输入单行短文本</td><td><button data-pin aria-pressed="false" aria-label="暂存文本框">暂存</button></td></tr>
+          <tr data-row="input"><th scope="row">选择框</th><td>输入</td><td>从固定选项中选择</td><td><button data-pin aria-pressed="false" aria-label="暂存选择框">暂存</button></td></tr>
+          <tr data-row="nav"><th scope="row">分段控件</th><td>导航</td><td>切换同一区域内的视图</td><td><button data-pin aria-pressed="false" aria-label="暂存分段控件">暂存</button></td></tr>
+          <tr data-row="nav"><th scope="row">面包屑</th><td>导航</td><td>显示当前位置与上级</td><td><button data-pin aria-pressed="false" aria-label="暂存面包屑">暂存</button></td></tr>
+          <tr data-row="feedback"><th scope="row">状态标签</th><td>反馈</td><td>标记当前进度或状态</td><td><button data-pin aria-pressed="false" aria-label="暂存状态标签">暂存</button></td></tr>
+        </tbody></table></div>
+        <p class="subtle" id="matches" role="status">5 个组件</p><p id="no-matches" hidden>没有符合当前筛选的组件。</p>
+      </section>
+      <section id="help" class="utility-help"><h2>使用说明</h2><p>搜索会同时匹配组件名称、类别和用途。暂存用于临时比对，刷新后可重新选择。</p></section>
+    </div>
+  </main>
+  <footer class="wrap demo-footer"><a href="../index.html#style/utility/typography">返回风格库</a><span>原创网站演示</span></footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" data-demo="glass">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>天光观测</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../styles-data.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">天光观测</a>
+      <nav aria-label="主导航"><a href="#sky">观测面板</a><a href="#method">观测说明</a></nav>
+      <button type="button" class="theme-button" data-theme aria-label="深色主题" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="sky-site" id="sky" data-sky="dawn" aria-labelledby="sky-title">
+      <div class="sky-backdrop" aria-hidden="true"><i></i><b></b><em></em></div>
+      <div class="sky-body">
+        <header><h1 id="sky-title">一片天空的两种光</h1><p>从雾晨切到蓝调时刻，观察相同地平线上的亮度和色温。</p></header>
+        <article class="sky-glass" aria-labelledby="scene-title">
+          <div class="options" role="group" aria-label="观测时段"><button data-scene="dawn" aria-pressed="true">雾晨</button><button data-scene="blue" aria-pressed="false">蓝调</button></div>
+          <h2 id="scene-title">浅雾中的地平线</h2><p id="scene-note" role="status">雾把远处的边缘放轻，低角度的暖光先从左侧进入。</p>
+          <dl><div><dt>亮度分布</dt><dd id="sky-light">左侧较亮</dd></div><div><dt>前景轮廓</dt><dd id="sky-edge">轻而柔和</dd></div></dl>
+        </article>
+      </div>
+    </section>
+    <section id="method" class="sky-method"><h2>观测说明</h2><p>这是两个光线场景的示意。正文放在稳定的浮层上，背景变化只用来呈现环境。</p><p><a href="../liquid-glass/index.html">试用 Liquid Glass 折射组件</a></p></section>
+  </main>
+  <footer class="wrap demo-footer"><a href="../index.html#style/glass/typography">返回风格库</a><span>原创网站演示</span></footer>
+</body>
+</html>

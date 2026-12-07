@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head><style data-stylekit-showcase-download>[style*="opacity:0"][style*="translateY("],[style*="opacity: 0"][style*="translateY("]{opacity:1!important;transform:translateY(0)!important;transition:none!important}</style><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover"/><link rel="stylesheet" href="shared/78c1a62b4f5fe9ef.css"><link rel="stylesheet" href="shared/6d6b046c6a649874.css"><title>Sketch Style Showcase - StyleKit | StyleKit</title><meta name="description" content="Live demonstration of Sketch/Hand-drawn design style with pencil textures and organic lines."/><meta name="author" content="StyleKit Team"/><meta name="keywords" content="UI design prompts,web design prompts,website design prompts,AI UI prompt library,design system,UI components,Tailwind CSS,Neo-Brutalist,Glassmorphism,Neumorphism,AI coding,AI coding assistants,design tokens,React components,shadcn/ui,web design"/><meta name="creator" content="StyleKit"/><meta name="publisher" content="StyleKit"/><meta name="category" content="technology"/><meta name="format-detection" content="telephone=no, email=no"/><meta name="google-site-verification" content="2f16e5aff2dd3b60"/><meta name="baidu-site-verification" content="codeva-xNgse5Obek"/><meta property="og:title" content="StyleKit - UI Design Prompts, Visual Styles &amp; AI-Friendly Design System"/><meta property="og:description" content="An open-source visual style library for AI-generated web interfaces: 151 curated styles, design tokens, component recipes, and AI prompts."/><meta property="og:site_name" content="StyleKit"/><meta property="og:locale" content="en_US"/><meta property="og:image" content="https://www.stylekit.top/brand/v3/social-preview.png"/><meta property="og:image:type" content="image/png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="StyleKit — visual styles, design tokens, components, and AI prompts"/><meta property="og:locale:alternate" content="zh_CN"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:creator" content="@Justice66890051"/><meta name="twitter:title" content="StyleKit - UI Design Prompts, Visual Styles &amp; AI-Friendly Design System"/><meta name="twitter:description" content="An open-source visual style library for AI-generated web interfaces: 151 curated styles, design tokens, component recipes, and AI prompts."/><meta name="twitter:image" content="https://www.stylekit.top/brand/v3/social-preview.png"/><meta name="twitter:image:alt" content="StyleKit — visual styles, design tokens, components, and AI prompts"/><meta name="twitter:image:width" content="1200"/><meta name="twitter:image:height" content="630"/><meta name="next-size-adjust" content=""/><!--$--><!--/$--></head><body class="zl0S6q_variable leUF5q_variable swVvSa_variable antialiased pb-16 md:pb-0"><div hidden=""><!--$--><!--/$--></div><!--$!--><template data-dgst=""></template><!--/$--><div role="banner" data-site-announcement="true" class="sticky top-0 z-50 flex items-center justify-center gap-3 px-4 py-2.5 text-sm font-medium bg-foreground text-background"><span class="hidden sm:inline text-xs tracking-widest uppercase opacity-60">Changelog</span><span class="truncate max-w-md">v0.18.0 — Kit Builder — collect styles, animations &amp; fonts, export one design kit</span><span class="hidden max-w-xl truncate text-xs font-normal opacity-70 md:inline" title="Add to Kit buttons on style, animation and font pairing cards — collect assets across the whole library while you browse; My Kit workbench at /kit: grouped list with per-item notes, plus a header entry with a live item count; One-click Design Kit export: a ZIP with one merged AI prompt (multiple styles blend as base + accents), a unified design spec, per-style Figma tokens, Tailwind presets, animation code and font loading snippets; Copy merged prompt directly from the workbench for Cursor / v0 / Claude workflows; Global stylesheet trimmed 31% (2.3MB to 1.6MB per page) by route-scoping snippet utilities — faster first paint on every page">Add to Kit buttons on style, animation and font pairing cards — collect assets across the whole library while you browse; My Kit workbench at /kit: grouped list with per-item notes, plus a header entry with a live item count; One-click Design Kit export: a ZIP with one merged AI prompt (multiple styles blend as base + accents), a unified design spec, per-style Figma tokens, Tailwind presets, animation code and font loading snippets; Copy merged prompt directly from the workbench for Cursor / v0 / Claude workflows; Global stylesheet trimmed 31% (2.3MB to 1.6MB per page) by route-scoping snippet utilities — faster first paint on every page</span><a class="shrink-0 underline underline-offset-2 opacity-80 hover:opacity-100 transition-opacity" href="https://www.stylekit.top/en/changelog">View details</a><button type="button" class="shrink-0 ml-2 opacity-60 hover:opacity-100 transition-opacity" aria-label="Dismiss announcement"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"></path></svg></button></div><!--$--><div class="min-h-screen text-[#2c2c2c] overflow-x-hidden" style="background-color:#f5f0e8;background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><style>
+        @keyframes sketch-float {
+          0%, 100% { transform: translateY(0px) rotate(-1deg); }
+          50% { transform: translateY(-6px) rotate(0.5deg); }
+        }
+        @keyframes sketch-wobble {
+          0%, 100% { transform: rotate(-1deg); }
+          50% { transform: rotate(1deg); }
+        }
+        .sketch-float-anim {
+          animation: sketch-float 5s ease-in-out infinite;
+        }
+        .sketch-wobble-anim {
+          animation: sketch-wobble 3s ease-in-out infinite;
+        }
+      </style><header class="fixed top-0 left-0 right-0 z-50 border-b-2 border-dashed border-[#2c2c2c]" style="background-color:#f5f0e8;background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="max-w-6xl mx-auto px-5 md:px-10 flex items-center justify-between h-14"><a data-back-navigation="true" class="flex items-center gap-2 font-serif italic text-[#2c2c2c] hover:text-[#e74c3c] transition-colors duration-150" href="https://www.stylekit.top/styles/sketch-style"><span class="text-lg">←</span><span class="text-sm font-bold tracking-wide">StyleKit</span></a><div class="hidden md:flex items-center gap-3"><svg class="text-[#2c2c2c] opacity-40" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><span class="font-serif italic text-sm text-[#2c2c2c] opacity-60 tracking-wider">Sketch Style / 鋺竟手绘风</span><svg class="text-[#2c2c2c] opacity-40" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div><a class="
+
+              px-4 py-1.5
+
+              font-serif italic text-sm text-[#2c2c2c]
+
+              border-2 border-dashed border-[#2c2c2c]
+
+              rounded-sm
+
+              shadow-[3px_3px_0_rgba(44,44,44,0.15)]
+
+              hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+
+              hover:-translate-y-0.5
+
+              active:translate-y-[2px] active:shadow-none
+
+              transition-all duration-150
+
+              rotate-[-0.3deg]
+
+            " href="https://www.stylekit.top/styles">Explore Styles</a></div></header><section class="relative pt-28 md:pt-36 pb-24 px-5 md:px-10 overflow-hidden"><div class="absolute top-20 right-10 text-[#2c2c2c] pointer-events-none hidden md:block opacity-20 sketch-float-anim"><svg class="w-8 h-20" width="32" height="80" viewBox="0 0 32 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="4" width="12" height="56" rx="1"></rect><path d="M10 60 L16 76 L22 60 Z"></path><line x1="10" y1="12" x2="22" y2="12"></line><line x1="10" y1="16" x2="22" y2="16"></line><rect x="10" y="4" width="12" height="8" rx="1" fill="currentColor" opacity="0.15"></rect></svg></div><div class="absolute top-32 left-8 text-[#2c2c2c] pointer-events-none hidden md:block opacity-15"><svg class="sketch-wobble-anim" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div><div class="absolute bottom-20 right-1/4 text-[#2c2c2c] pointer-events-none hidden md:block opacity-20 sketch-float-anim"><svg class="" width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 1 L12 7 L18 7 L13.5 11 L15.5 17 L10 13.5 L4.5 17 L6.5 11 L2 7 L8 7 Z"></path></svg></div><div class="absolute bottom-16 left-16 text-[#2c2c2c] pointer-events-none hidden md:block opacity-15"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div><div class="max-w-4xl mx-auto text-center relative"><div style="opacity:0;transform:translateY(16px);transition:opacity 0.55s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.55s cubic-bezier(0.16,1,0.3,1) 0s"><div class="inline-flex items-center gap-3 mb-8"><svg class="text-[#2c2c2c] opacity-50" width="48" height="12" viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q6 2 12 6 Q18 10 24 6 Q30 2 36 6 Q42 10 48 6"></path></svg><span class="font-serif italic text-sm text-[#2c2c2c] opacity-60 tracking-[0.2em] uppercase">鋺竟手绘风 — Sketch Style</span><svg class="text-[#2c2c2c] opacity-50" width="48" height="12" viewBox="0 0 48 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q6 2 12 6 Q18 10 24 6 Q30 2 36 6 Q42 10 48 6"></path></svg></div></div><div style="opacity:0;transform:translateY(28px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s"><h1 class="text-5xl md:text-7xl font-serif italic font-bold text-[#2c2c2c] leading-tight mb-2" style="transform:rotate(-1.2deg)">Every line</h1><h1 class="text-5xl md:text-7xl font-serif italic font-bold text-[#2c2c2c] leading-tight mb-8" style="transform:rotate(0.4deg)">tells a<!-- --> <span class="relative inline-block">story<svg class="absolute -bottom-3 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none" fill="none" stroke="#e74c3c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M0 4 Q25 1 50 4 Q75 7 100 4"></path></svg></span></h1></div><p class="text-lg font-serif text-[#555] mb-4 max-w-xl mx-auto" style="opacity:0;transform:translateY(20px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s">Pencil-drawn borders, paper textures, hand-written feel. Imperfect lines that carry warmth and intention.</p><div class="flex justify-center mb-10" style="opacity:0;transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.25s"><svg class="text-[#2c2c2c] opacity-30" width="120" height="12" viewBox="0 0 120 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q15 2 30 6 Q45 10 60 6 Q75 2 90 6 Q105 10 120 6"></path></svg></div><div class="flex flex-col sm:flex-row gap-4 justify-center mb-16" style="opacity:0;transform:translateY(16px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s"><button class="
+
+                px-8 py-3
+
+                bg-[#2c2c2c] text-[#f5f0e8]
+
+                font-serif italic font-bold text-lg
+
+                border-2 border-[#2c2c2c]
+
+                rounded-sm
+
+                shadow-[5px_5px_0_rgba(44,44,44,0.2)]
+
+                hover:bg-transparent hover:text-[#2c2c2c]
+
+                hover:-translate-y-0.5
+
+                active:translate-y-[4px] active:translate-x-[4px] active:shadow-none active:rotate-[-1deg]
+
+                transition-all duration-150
+
+                rotate-[-0.5deg]
+
+              ">Open Sketchbook</button><button class="
+
+                px-8 py-3
+
+                bg-transparent text-[#2c2c2c]
+
+                font-serif italic text-lg
+
+                border-2 border-dashed border-[#2c2c2c]
+
+                rounded-sm
+
+                shadow-[4px_4px_0_rgba(44,44,44,0.12)]
+
+                hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+
+                hover:rotate-1
+
+                active:translate-y-[3px] active:shadow-none
+
+                transition-all duration-150
+
+                rotate-[0.3deg]
+
+              ">View the Rules</button></div><div class="max-w-2xl mx-auto border-2 border-[#2c2c2c] rounded-sm p-6 relative" style="opacity:0;transform:translateY(20px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.4s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.4s;box-shadow:6px 6px 0 rgba(44,44,44,0.1);background-color:#faf9f5"><svg class="absolute -top-3 -left-3 text-[#2c2c2c] bg-[#f5f0e8] p-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><svg class="absolute -top-3 -right-3 text-[#2c2c2c] bg-[#f5f0e8] p-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><svg class="absolute -bottom-3 -left-3 text-[#2c2c2c] bg-[#f5f0e8] p-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><svg class="absolute -bottom-3 -right-3 text-[#2c2c2c] bg-[#f5f0e8] p-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><div class="grid grid-cols-3 gap-4 text-center"><div class="py-2"><div class="text-3xl font-serif italic font-bold" style="color:#e74c3c">4</div><div class="text-xs font-serif text-[#666] mt-1 leading-tight">Interaction Patterns</div></div><div class="py-2"><div class="text-3xl font-serif italic font-bold" style="color:#3498db">7+</div><div class="text-xs font-serif text-[#666] mt-1 leading-tight">Component Types</div></div><div class="py-2"><div class="text-3xl font-serif italic font-bold" style="color:#27ae60">1</div><div class="text-xs font-serif text-[#666] mt-1 leading-tight">Design Language</div></div></div></div></div></section><section class="py-20 md:py-28 px-5 md:px-10"><div class="max-w-6xl mx-auto"><div class="mb-4" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0s"><div class="flex items-center gap-3 mb-3"><svg class="text-[#2c2c2c] opacity-40" width="40" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q5 2 10 6 Q15 10 20 6 Q25 2 30 6 Q35 10 40 6"></path></svg><span class="font-serif italic text-xs text-[#2c2c2c] opacity-50 tracking-[0.2em] uppercase">Live Demo</span></div><h2 class="text-4xl md:text-5xl font-serif italic font-bold text-[#2c2c2c] leading-tight" style="transform:rotate(-0.5deg)">The Sketchbook</h2></div><div class="mb-10" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s"><p class="font-serif text-[#555] text-lg max-w-lg leading-relaxed" style="transform:rotate(0.2deg)">An interactive sketchbook showing the style in context. Click on items, shuffle doodles, explore the anatomy.</p></div><div class="mb-0" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s"><div class="flex gap-1 border-b-2 border-dashed border-[#2c2c2c]"><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 border-b-0 rounded-t-sm
+                    transition-all duration-150
+                    bg-[#2c2c2c] text-[#f5f0e8] border-[#2c2c2c] -translate-y-0.5
+                  ">sketchbook</button><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 border-b-0 rounded-t-sm
+                    transition-all duration-150
+                    bg-transparent text-[#2c2c2c] border-dashed border-[#2c2c2c] hover:bg-[#2c2c2c]/10
+                  ">anatomy</button><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 border-b-0 rounded-t-sm
+                    transition-all duration-150
+                    bg-transparent text-[#2c2c2c] border-dashed border-[#2c2c2c] hover:bg-[#2c2c2c]/10
+                  ">palette</button></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s"><div class="border-2 border-t-0 border-[#2c2c2c] rounded-b-sm p-8 md:p-12 relative" style="background-color:#faf9f5;background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;);box-shadow:8px 8px 0 rgba(44,44,44,0.08)"><div class="absolute top-0 right-0 w-10 h-10 pointer-events-none" style="background:linear-gradient(225deg, #f5f0e8 50%, transparent 50%);border-bottom:1px solid rgba(44,44,44,0.15);border-left:1px solid rgba(44,44,44,0.15)"></div><div><div class="flex items-center justify-between mb-8"><h3 class="text-2xl font-serif italic font-bold text-[#2c2c2c]" style="transform:rotate(-0.8deg)">Daily Sketchnotes</h3><button class="
+
+                        px-4 py-1.5 text-sm font-serif italic
+
+                        border border-dashed border-[#2c2c2c]
+
+                        rounded-sm text-[#2c2c2c]
+
+                        hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+
+                        transition-all duration-150
+
+                        shadow-[2px_2px_0_rgba(44,44,44,0.1)]
+
+                      ">Shuffle Doodles</button></div><div class="space-y-5"><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:30%;background-color:#e74c3c;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(-0.4deg)">Idea: Paper texture system</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#2c2c2c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 5 L4 7.5 L8.5 2"></path></svg></button></div><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:55%;background-color:#3498db;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(0deg)">Note: Dashed borders everywhere</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "></button></div><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:42%;background-color:#27ae60;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(0.4deg)">Todo: Cross-hatch shadow effect</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#2c2c2c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 5 L4 7.5 L8.5 2"></path></svg></button></div><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:70%;background-color:#f39c12;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(-0.4deg)">Ref: Ink sketch with rough edges</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "></button></div><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:20%;background-color:#2c2c2c;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(0deg)">Design: Pencil-fill hover states</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "></button></div><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:60%;background-color:#e74c3c;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(0.4deg)">Question: How rough is too rough?</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "></button></div><div class="flex items-center gap-4"><div class="h-4 rounded-sm flex-shrink-0 transition-all duration-500" style="width:35%;background-color:#27ae60;opacity:0.7;max-width:80px"></div><div class="flex-1 border-b border-dashed border-[#2c2c2c]/20 relative pb-4"><span class="absolute -top-3 left-0 font-serif italic text-sm text-[#444]" style="transform:rotate(-0.4deg)">Done: Wavy underline on links</span></div><button class="
+
+                            w-5 h-5 border-2 border-[#2c2c2c] rounded-sm flex-shrink-0
+
+                            flex items-center justify-center
+
+                            hover:bg-[#2c2c2c]/10
+
+                            transition-all duration-150
+
+                            rotate-[-1deg]
+
+                          "></button></div></div><div class="mt-10 flex items-center justify-between"><div class="flex items-center gap-2 text-[#2c2c2c] opacity-30"><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><svg class="" width="60" height="12" viewBox="0 0 60 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q7.5 2 15 6 Q22.5 10 30 6 Q37.5 2 45 6 Q52.5 10 60 6"></path></svg><svg class="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div><span class="font-serif italic text-xs text-[#999]">pg. 01 / sketchbook</span></div></div></div></div></div></section><section class="py-20 md:py-28 px-5 md:px-10"><div class="max-w-6xl mx-auto"><div class="mb-4" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0s"><div class="flex items-center gap-3 mb-3"><svg class="text-[#2c2c2c] opacity-40" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><span class="font-serif italic text-xs text-[#2c2c2c] opacity-50 tracking-[0.2em] uppercase">Style DNA</span></div><h2 class="text-4xl md:text-5xl font-serif italic font-bold text-[#2c2c2c] leading-tight" style="transform:rotate(-0.4deg)">What makes it Sketch?</h2></div><div class="mb-14" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s"><p class="font-serif text-[#555] text-lg max-w-lg leading-relaxed" style="transform:rotate(0.2deg)">Four foundational qualities that define the pencil-sketch aesthetic. Each element reinforces the hand-crafted feel.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0s"><div class="p-8 relative" style="border:2px solid #2c2c2c;border-radius:2px;transform:rotate(-1deg);background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.12);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><span class="absolute -top-4 -right-2 font-serif italic font-bold text-4xl" style="color:#e74c3c;opacity:0.3">01</span><h3 class="text-xl font-serif italic font-bold mb-3" style="color:#e74c3c">Paper Background</h3><p class="font-serif text-sm text-[#555] leading-relaxed mb-5">Never white. Always the warm cream #f5f0e8 with SVG diagonal noise at 3% opacity to simulate sketchbook paper grain.</p><div class="h-12 rounded-sm flex items-center px-4 border-2 border-dashed border-[#2c2c2c]" style="background-color:#f5f0e8;box-shadow:none"><span class="font-serif italic text-xs text-[#666]">Demo — paper background</span></div><div class="absolute bottom-3 right-3 opacity-15"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.08s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.08s"><div class="p-8 relative" style="border:2px solid #2c2c2c;border-radius:2px;transform:rotate(0.8deg);background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.12);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><span class="absolute -top-4 -right-2 font-serif italic font-bold text-4xl" style="color:#3498db;opacity:0.3">02</span><h3 class="text-xl font-serif italic font-bold mb-3" style="color:#3498db">Pencil Borders</h3><p class="font-serif text-sm text-[#555] leading-relaxed mb-5">border-dashed is the default. Solid borders get a slight rotation (+-0.5deg) to appear hand-drawn. No perfect lines.</p><div class="h-12 rounded-sm flex items-center px-4 border-2 border-dotted border-[#2c2c2c]" style="background-color:#f5f0e8;box-shadow:none"><span class="font-serif italic text-xs text-[#666]">Demo — pencil borders</span></div><div class="absolute bottom-3 right-3 opacity-15"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.16s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.16s"><div class="p-8 relative" style="border:2px solid #2c2c2c;border-radius:2px;transform:rotate(-0.5deg);background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.12);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><span class="absolute -top-4 -right-2 font-serif italic font-bold text-4xl" style="color:#27ae60;opacity:0.3">03</span><h3 class="text-xl font-serif italic font-bold mb-3" style="color:#27ae60">Serif Italic Type</h3><p class="font-serif text-sm text-[#555] leading-relaxed mb-5">Georgia, serif, italic. The slight slant of italic text mimics handwriting. Bold for headings, regular for body.</p><div class="h-12 rounded-sm flex items-center px-4 border border-[#2c2c2c]/30" style="background-color:#f5f0e8;box-shadow:none"><span class="font-serif italic text-xs text-[#666]">This is serif italic text</span></div><div class="absolute bottom-3 right-3 opacity-15"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.24s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.24s"><div class="p-8 relative" style="border:2px solid #2c2c2c;border-radius:2px;transform:rotate(0.6deg);background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.12);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><span class="absolute -top-4 -right-2 font-serif italic font-bold text-4xl" style="color:#f39c12;opacity:0.3">04</span><h3 class="text-xl font-serif italic font-bold mb-3" style="color:#f39c12">Sketch Shadows</h3><p class="font-serif text-sm text-[#555] leading-relaxed mb-5">Hard-offset box shadows (4px 4px 0) with no blur, at 15-25% opacity. Simulates pencil shading rather than CSS drop shadow.</p><div class="h-12 rounded-sm flex items-center px-4 border-2 border-[#2c2c2c]" style="background-color:#f5f0e8;box-shadow:4px 4px 0 rgba(44,44,44,0.15)"><span class="font-serif italic text-xs text-[#666]">Demo — sketch shadows</span></div><div class="absolute bottom-3 right-3 opacity-15"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div></div></div></div></div></section><section class="py-20 md:py-28 px-5 md:px-10"><div class="max-w-6xl mx-auto"><div class="mb-4" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0s"><div class="flex items-center gap-3 mb-3"><svg class="text-[#2c2c2c] opacity-40" width="40" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q5 2 10 6 Q15 10 20 6 Q25 2 30 6 Q35 10 40 6"></path></svg><span class="font-serif italic text-xs text-[#2c2c2c] opacity-50 tracking-[0.2em] uppercase">Components</span></div><h2 class="text-4xl md:text-5xl font-serif italic font-bold text-[#2c2c2c] leading-tight" style="transform:rotate(-0.5deg)">Sketch Building Blocks</h2></div><div class="mb-8" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s"><p class="font-serif text-[#555] text-lg max-w-lg leading-relaxed">Every component carries the hand-drawn character. Interact with each tab.</p></div><div class="mb-8" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s"><div class="flex flex-wrap gap-2"><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 rounded-sm
+                    transition-all duration-150
+                    bg-[#2c2c2c] text-[#f5f0e8] border-[#2c2c2c] shadow-[3px_3px_0_rgba(44,44,44,0.2)]
+                  ">buttons</button><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 rounded-sm
+                    transition-all duration-150
+                    bg-transparent text-[#2c2c2c] border-dashed border-[#2c2c2c] hover:bg-[#2c2c2c]/10
+                  ">cards</button><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 rounded-sm
+                    transition-all duration-150
+                    bg-transparent text-[#2c2c2c] border-dashed border-[#2c2c2c] hover:bg-[#2c2c2c]/10
+                  ">links</button><button class="
+                    px-5 py-2 font-serif italic text-sm capitalize
+                    border-2 rounded-sm
+                    transition-all duration-150
+                    bg-transparent text-[#2c2c2c] border-dashed border-[#2c2c2c] hover:bg-[#2c2c2c]/10
+                  ">forms</button></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s"><div class="border-2 border-[#2c2c2c] rounded-sm p-8 md:p-12" style="background-color:#faf9f5;box-shadow:8px 8px 0 rgba(44,44,44,0.08);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="space-y-10"><div><p class="font-serif italic text-xs text-[#666] mb-5 tracking-[0.15em] uppercase">Primary — Pencil Fill (hover to shade)</p><div class="flex flex-wrap gap-4 items-center"><button class="
+
+                          px-8 py-3
+
+                          bg-transparent text-[#2c2c2c]
+
+                          font-serif italic font-bold tracking-widest
+
+                          border-2 border-dashed border-[#2c2c2c]
+
+                          rounded-sm
+
+                          shadow-[4px_4px_0_rgba(44,44,44,0.15)]
+
+                          hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+
+                          hover:shadow-[6px_6px_0_rgba(44,44,44,0.25)]
+
+                          hover:-translate-y-1 hover:rotate-1
+
+                          active:translate-y-[4px] active:translate-x-[4px]
+
+                          active:rotate-[-2deg] active:shadow-none
+
+                          transition-all duration-200
+
+                        ">Sketch It</button><button class="
+
+                          px-8 py-3
+
+                          bg-[#2c2c2c] text-[#f5f0e8]
+
+                          font-serif italic font-bold
+
+                          border-2 border-[#2c2c2c]
+
+                          rounded-sm
+
+                          shadow-[4px_4px_0_rgba(44,44,44,0.2)]
+
+                          hover:bg-transparent hover:text-[#2c2c2c]
+
+                          hover:-translate-y-0.5
+
+                          active:translate-y-[4px] active:shadow-none
+
+                          transition-all duration-150
+
+                          rotate-[0.3deg]
+
+                        ">Filled</button><button class="
+
+                          px-8 py-3
+
+                          bg-transparent text-[#e74c3c]
+
+                          font-serif italic
+
+                          border-2 border-dashed border-[#e74c3c]
+
+                          rounded-sm
+
+                          shadow-[3px_3px_0_rgba(231,76,60,0.2)]
+
+                          hover:bg-[#e74c3c] hover:text-[#f5f0e8]
+
+                          hover:rotate-1
+
+                          active:translate-y-[3px] active:shadow-none
+
+                          transition-all duration-200
+
+                          rotate-[-0.5deg]
+
+                        ">Accent</button></div></div><div><p class="font-serif italic text-xs text-[#666] mb-5 tracking-[0.15em] uppercase">Icon buttons — sketch feel</p><div class="flex flex-wrap gap-4 items-center"><button class="
+
+                            flex items-center gap-2
+
+                            px-5 py-2.5
+
+                            font-serif italic text-sm
+
+                            border-2 border-dashed rounded-sm
+
+                            shadow-[3px_3px_0_rgba(44,44,44,0.1)]
+
+                            hover:-translate-y-0.5
+
+                            hover:shadow-[4px_4px_0_rgba(44,44,44,0.15)]
+
+                            active:translate-y-[2px] active:shadow-none
+
+                            transition-all duration-150
+
+                          " style="color:#2c2c2c;border-color:#2c2c2c;transform:rotate(-0.5deg)"><svg class="" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg>Draw</button><button class="
+
+                            flex items-center gap-2
+
+                            px-5 py-2.5
+
+                            font-serif italic text-sm
+
+                            border-2 border-dashed rounded-sm
+
+                            shadow-[3px_3px_0_rgba(44,44,44,0.1)]
+
+                            hover:-translate-y-0.5
+
+                            hover:shadow-[4px_4px_0_rgba(44,44,44,0.15)]
+
+                            active:translate-y-[2px] active:shadow-none
+
+                            transition-all duration-150
+
+                          " style="color:#3498db;border-color:#3498db;transform:rotate(0.5deg)"><svg class="" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg>Erase</button><button class="
+
+                            flex items-center gap-2
+
+                            px-5 py-2.5
+
+                            font-serif italic text-sm
+
+                            border-2 border-dashed rounded-sm
+
+                            shadow-[3px_3px_0_rgba(44,44,44,0.1)]
+
+                            hover:-translate-y-0.5
+
+                            hover:shadow-[4px_4px_0_rgba(44,44,44,0.15)]
+
+                            active:translate-y-[2px] active:shadow-none
+
+                            transition-all duration-150
+
+                          " style="color:#27ae60;border-color:#27ae60;transform:rotate(-0.5deg)"><svg class="" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg>Shade</button><button class="
+
+                            flex items-center gap-2
+
+                            px-5 py-2.5
+
+                            font-serif italic text-sm
+
+                            border-2 border-dashed rounded-sm
+
+                            shadow-[3px_3px_0_rgba(44,44,44,0.1)]
+
+                            hover:-translate-y-0.5
+
+                            hover:shadow-[4px_4px_0_rgba(44,44,44,0.15)]
+
+                            active:translate-y-[2px] active:shadow-none
+
+                            transition-all duration-150
+
+                          " style="color:#f39c12;border-color:#f39c12;transform:rotate(0.5deg)"><svg class="" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg>Outline</button></div></div><div><p class="font-serif italic text-xs text-[#666] mb-5 tracking-[0.15em] uppercase">Size variants</p><div class="flex flex-wrap gap-4 items-end"><button class="
+                            px-4 py-1.5 text-xs
+                            font-serif italic
+                            text-[#2c2c2c]
+                            border-2 border-dashed border-[#2c2c2c]
+                            rounded-sm
+                            shadow-[3px_3px_0_rgba(44,44,44,0.12)]
+                            hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+                            transition-all duration-150
+                          ">SM</button><button class="
+                            px-6 py-2.5 text-sm
+                            font-serif italic
+                            text-[#2c2c2c]
+                            border-2 border-dashed border-[#2c2c2c]
+                            rounded-sm
+                            shadow-[3px_3px_0_rgba(44,44,44,0.12)]
+                            hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+                            transition-all duration-150
+                          ">MD</button><button class="
+                            px-9 py-3.5 text-base
+                            font-serif italic
+                            text-[#2c2c2c]
+                            border-2 border-dashed border-[#2c2c2c]
+                            rounded-sm
+                            shadow-[3px_3px_0_rgba(44,44,44,0.12)]
+                            hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+                            transition-all duration-150
+                          ">LG</button></div></div></div></div></div></div></section><section class="py-20 md:py-28 px-5 md:px-10"><div class="max-w-6xl mx-auto"><div class="mb-4" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0s"><div class="flex items-center gap-3 mb-3"><svg class="text-[#2c2c2c] opacity-40" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><span class="font-serif italic text-xs text-[#2c2c2c] opacity-50 tracking-[0.2em] uppercase">Interactions</span></div><h2 class="text-4xl md:text-5xl font-serif italic font-bold text-[#2c2c2c] leading-tight" style="transform:rotate(-0.5deg)">Animation &amp; Interaction Rules</h2></div><div class="mb-12" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s"><p class="font-serif text-[#555] text-lg max-w-lg leading-relaxed">Four named patterns that define how sketch-style elements respond to interaction. Hover and click each demo to feel the pencil-drawn physicality.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-6"><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.08s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.08s"><div class="p-8 relative h-full" style="border:2px solid #2c2c2c;border-radius:2px;background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.1);transform:rotate(-0.8deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="flex items-center gap-2 mb-2"><span class="px-3 py-1 font-serif italic text-xs text-[#2c2c2c] border border-dashed border-[#2c2c2c] rounded-sm" style="transform:rotate(0.5deg)">Pencil Shading</span></div><p class="font-mono text-[10px] text-[#999] mb-6 leading-relaxed">hover:bg-[#2c2c2c] hover:text-[#f5f0e8]<br/>transition-all duration-200</p><div class="flex items-center justify-center py-6"><button class="
+
+                      px-8 py-3
+
+                      bg-transparent text-[#2c2c2c]
+
+                      font-serif italic font-bold tracking-widest
+
+                      border-2 border-dashed border-[#2c2c2c]
+
+                      rounded-sm
+
+                      shadow-[4px_4px_0_rgba(44,44,44,0.15)]
+
+                      hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+
+                      hover:shadow-[6px_6px_0_rgba(44,44,44,0.25)]
+
+                      transition-all duration-200
+
+                    ">Hover to shade</button></div><p class="font-serif italic text-xs text-[#999] text-center">Hover to simulate pencil shading into the border</p><p class="font-serif text-xs text-[#666] mt-4 leading-relaxed">Transparent background fills to pencil gray on hover, reversing text color. Fast 200ms — pencil moves quickly.</p><div class="absolute top-3 right-3 opacity-15"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.12s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.12s"><div class="p-8 relative h-full" style="border:2px dashed #2c2c2c;border-radius:2px;background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.1);transform:rotate(0.6deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="flex items-center gap-2 mb-2"><span class="px-3 py-1 font-serif italic text-xs text-[#3498db] border border-dashed border-[#3498db] rounded-sm" style="transform:rotate(-0.5deg)">Stroke Jitter</span></div><p class="font-mono text-[10px] text-[#999] mb-6 leading-relaxed">hover:-translate-x-0.5 hover:-translate-y-0.5<br/>hover:rotate-[0.5deg] transition-all duration-200</p><div class="flex items-center justify-center py-4"><div class="
+
+                      p-5 border-2 border-[#2c2c2c] rounded-sm cursor-pointer
+
+                      hover:-translate-x-0.5 hover:-translate-y-0.5 hover:rotate-[0.5deg]
+
+                      transition-all duration-200
+
+                    " style="background-color:#f5f0e8;box-shadow:4px 4px 0 rgba(44,44,44,0.12)"><p class="font-serif italic text-sm text-[#2c2c2c] text-center">Hover this card</p><div class="mt-2 flex justify-center"><svg class="text-[#2c2c2c] opacity-30" width="60" height="12" viewBox="0 0 60 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q7.5 2 15 6 Q22.5 10 30 6 Q37.5 2 45 6 Q52.5 10 60 6"></path></svg></div></div></div><p class="font-serif italic text-xs text-[#999] text-center">Hover the card for jitter shift</p><p class="font-serif text-xs text-[#666] mt-4 leading-relaxed">Slight translate + rotate on hover simulates the natural instability of hand-drawn elements. Subtle but essential.</p></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.16s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.16s"><div class="p-8 relative h-full" style="border:2px solid #2c2c2c;border-radius:2px;background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.1);transform:rotate(-0.4deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="flex items-center gap-2 mb-2"><span class="px-3 py-1 font-serif italic text-xs text-[#27ae60] border border-dashed border-[#27ae60] rounded-sm" style="transform:rotate(0.8deg)">Scribble Reveal</span></div><p class="font-mono text-[10px] text-[#999] mb-6 leading-relaxed">underline decoration-dashed underline-offset-4<br/>hover: decoration-wavy (scribble emphasis)</p><div class="py-4 space-y-4"><p class="font-serif text-base text-[#2c2c2c]">Regular paragraph with<!-- --> <a href="#" class="underline decoration-dashed underline-offset-4 hover:decoration-wavy hover:text-[#e74c3c] transition-all duration-150">a dashed link inside it</a> <!-- -->that goes wavy on hover.</p><h4 class="text-xl font-serif italic font-bold text-[#2c2c2c] cursor-pointer underline decoration-dashed underline-offset-[6px] hover:decoration-wavy hover:text-[#27ae60] transition-all duration-150">Heading with scribble</h4></div><p class="font-serif italic text-xs text-[#999] text-center mt-2">Hover links or heading for wavy reveal</p><p class="font-serif text-xs text-[#666] mt-4 leading-relaxed">Dashed underline is the resting state. Wavy on hover intensifies the emphasis — like scribbling under key words.</p></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s"><div class="p-8 relative h-full" style="border:2px dashed #2c2c2c;border-radius:2px;background-color:#faf9f5;box-shadow:5px 5px 0 rgba(44,44,44,0.1);transform:rotate(0.7deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="flex items-center gap-2 mb-2"><span class="px-3 py-1 font-serif italic text-xs text-[#f39c12] border border-dashed border-[#f39c12] rounded-sm" style="transform:rotate(-0.5deg)">Paper Press</span></div><p class="font-mono text-[10px] text-[#999] mb-6 leading-relaxed">active:translate-y-[4px] active:translate-x-[4px]<br/>active:shadow-none active:rotate-[-2deg] duration-150</p><div class="flex items-center justify-center py-6"><button class="
+
+                      px-8 py-4
+
+                      bg-transparent text-[#2c2c2c]
+
+                      font-serif italic font-bold text-lg
+
+                      border-2 border-[#2c2c2c]
+
+                      rounded-sm
+
+                      shadow-[6px_6px_0_rgba(44,44,44,0.2)]
+
+                      hover:shadow-[8px_8px_0_rgba(44,44,44,0.25)]
+
+                      hover:-translate-y-1
+
+                      active:translate-y-[4px] active:translate-x-[4px]
+
+                      active:shadow-none active:rotate-[-2deg]
+
+                      transition-all duration-150
+
+                    ">Press me hard</button></div><p class="font-serif italic text-xs text-[#999] text-center">Click and hold to feel the paper press</p><p class="font-serif text-xs text-[#666] mt-4 leading-relaxed">Active state: translate matches the shadow offset, shadow disappears, element tilts. Simulates pressing pencil tip to paper.</p><div class="absolute bottom-3 right-3 opacity-20 text-[#2c2c2c]"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div></div></div></div></div></section><section class="py-20 md:py-28 px-5 md:px-10"><div class="max-w-6xl mx-auto"><div class="mb-4" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0s"><div class="flex items-center gap-3 mb-3"><svg class="text-[#2c2c2c] opacity-40" width="40" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q5 2 10 6 Q15 10 20 6 Q25 2 30 6 Q35 10 40 6"></path></svg><span class="font-serif italic text-xs text-[#2c2c2c] opacity-50 tracking-[0.2em] uppercase">Constraints</span></div><h2 class="text-4xl md:text-5xl font-serif italic font-bold text-[#2c2c2c] leading-tight" style="transform:rotate(-0.5deg)">Sketch Design Rules</h2></div><div class="mb-14" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.05s"><p class="font-serif text-[#555] text-lg max-w-lg leading-relaxed">These are the lines you must not cross — and the ones you must always draw. Hand-drawn design demands discipline in its imperfection.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-6"><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s"><div class="p-8 relative" style="border:2px solid #27ae60;border-radius:2px;background-color:#faf9f5;box-shadow:5px 5px 0 rgba(39,174,96,0.15);transform:rotate(-0.5deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="flex items-center gap-3 mb-7"><div class="w-9 h-9 border-2 border-[#27ae60] rounded-sm flex items-center justify-center" style="transform:rotate(-1deg)"><svg class="w-4 h-4 text-[#27ae60]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg></div><h3 class="text-xl font-serif italic font-bold text-[#27ae60]" style="transform:rotate(0.5deg)">Always Draw</h3><div class="ml-auto opacity-20 text-[#27ae60]"><svg class="" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 1 L12 7 L18 7 L13.5 11 L15.5 17 L10 13.5 L4.5 17 L6.5 11 L2 7 L8 7 Z"></path></svg></div></div><ul class="space-y-3"><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>bg-[#f5f0e8] — paper color background, never white</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>border-dashed or rotated borders for hand-drawn feel</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>font-serif italic — the slant mimics handwriting</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>Slight element rotations ±0.5deg to ±1.5deg</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>#2c2c2c pencil gray as the primary tone</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>Hard-offset shadows: 4px 4px 0 rgba(44,44,44,0.15)</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>hover: pencil fill — transparent to filled, fast 150-200ms</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>active: translate to shadow offset + rotate, shadow-none</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>Dashed or wavy underlines for links and emphasis</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#27ae60] rounded-sm flex-shrink-0"></span>Inline SVG doodles for decorative accents</li></ul><div class="mt-6 opacity-20"><svg class="text-[#27ae60]" width="100" height="12" viewBox="0 0 100 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q12.5 2 25 6 Q37.5 10 50 6 Q62.5 2 75 6 Q87.5 10 100 6"></path></svg></div></div></div><div class="" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s"><div class="p-8 relative" style="border:2px solid #e74c3c;border-radius:2px;background-color:#faf9f5;box-shadow:5px 5px 0 rgba(231,76,60,0.12);transform:rotate(0.6deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="flex items-center gap-3 mb-7"><div class="w-9 h-9 border-2 border-[#e74c3c] rounded-sm flex items-center justify-center" style="transform:rotate(1deg)"><svg class="w-4 h-4 text-[#e74c3c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></div><h3 class="text-xl font-serif italic font-bold text-[#e74c3c]" style="transform:rotate(-0.5deg)">Never Sketch</h3><div class="ml-auto opacity-20 text-[#e74c3c]"><svg class="" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div></div><ul class="space-y-3"><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>bg-white — pure white breaks the paper illusion</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>bg-gradient-* — gradients contradict pencil flatness</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>rounded-xl or rounded-2xl — too smooth, too digital</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>backdrop-blur or glass effects — sketch is opaque</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>Long, smooth animations — hand-drawn is direct, fast</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>Perfectly centered, perfectly aligned elements</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>Neon or highly saturated colors</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>border-solid without any rotation compensation</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>Drop shadows with large blur radii</li><li class="flex items-start gap-3 font-serif text-sm text-[#444] leading-relaxed" style="transform:rotate(-0.2deg)"><span class="mt-1.5 w-2 h-2 border border-dashed border-[#e74c3c] rounded-sm flex-shrink-0"></span>System sans-serif fonts without italic treatment</li></ul><div class="mt-6 opacity-15"><svg class="text-[#e74c3c]" width="100" height="12" viewBox="0 0 100 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q12.5 2 25 6 Q37.5 10 50 6 Q62.5 2 75 6 Q87.5 10 100 6"></path></svg></div></div></div></div><div class="mt-6" style="opacity:0;transform:translateY(32px);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1) 0.22s, transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.22s"><div class="p-8 text-center relative" style="border:2px dashed #2c2c2c;border-radius:2px;background-color:#faf9f5;box-shadow:4px 4px 0 rgba(44,44,44,0.08);transform:rotate(-0.3deg);background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><svg class="absolute -top-5 left-1/2 -translate-x-1/2 text-[#2c2c2c] opacity-10 w-20 h-14" width="60" height="40" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M30 4 C42 2 56 10 57 20 C58 30 48 38 30 37 C12 36 2 28 3 18 C4 8 18 6 30 4 Z"></path></svg><p class="font-serif italic text-xl text-[#2c2c2c] max-w-2xl mx-auto leading-relaxed" style="transform:rotate(0.3deg)">“Perfection is the enemy of the hand-drawn line. The wobble, the dent, the slight misalignment — these are features, not bugs.”</p><div class="flex justify-center mt-4 gap-2 opacity-30"><svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><svg class="" width="60" height="12" viewBox="0 0 60 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q7.5 2 15 6 Q22.5 10 30 6 Q37.5 2 45 6 Q52.5 10 60 6"></path></svg><svg class="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div></div></div></div></section><footer class="relative border-t-2 border-dashed border-[#2c2c2c] overflow-hidden" style="background-color:#f5f0e8;background-image:url(&quot;data:image/svg+xml,%3Csvg width=&#x27;6&#x27; height=&#x27;6&#x27; viewBox=&#x27;0 0 6 6&#x27; xmlns=&#x27;http://www.w3.org/2000/svg&#x27;%3E%3Cg fill=&#x27;%232c2c2c&#x27; fill-opacity=&#x27;0.03&#x27; fill-rule=&#x27;evenodd&#x27;%3E%3Cpath d=&#x27;M5 0h1L0 6V5zM6 5v1H5z&#x27;/%3E%3C/g%3E%3C/svg%3E&quot;)"><div class="absolute top-6 left-8 text-[#2c2c2c] opacity-10 pointer-events-none"><svg class="" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div><div class="absolute top-10 right-12 text-[#2c2c2c] opacity-10 pointer-events-none"><svg class="" width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 1 L12 7 L18 7 L13.5 11 L15.5 17 L10 13.5 L4.5 17 L6.5 11 L2 7 L8 7 Z"></path></svg></div><div class="absolute bottom-12 left-1/4 text-[#2c2c2c] opacity-10 pointer-events-none"><svg class="" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.35" aria-hidden="true"><line x1="0" y1="12" x2="12" y2="0"></line><line x1="0" y1="24" x2="24" y2="0"></line><line x1="0" y1="36" x2="36" y2="0"></line><line x1="0" y1="48" x2="48" y2="0"></line><line x1="12" y1="48" x2="48" y2="12"></line><line x1="24" y1="48" x2="48" y2="24"></line><line x1="36" y1="48" x2="48" y2="36"></line></svg></div><div class="absolute top-1/2 right-8 text-[#2c2c2c] opacity-8 pointer-events-none"><svg class="w-6 h-16" width="32" height="80" viewBox="0 0 32 80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="4" width="12" height="56" rx="1"></rect><path d="M10 60 L16 76 L22 60 Z"></path><line x1="10" y1="12" x2="22" y2="12"></line><line x1="10" y1="16" x2="22" y2="16"></line><rect x="10" y="4" width="12" height="8" rx="1" fill="currentColor" opacity="0.15"></rect></svg></div><div class="absolute bottom-8 right-1/3 text-[#2c2c2c] opacity-10 pointer-events-none"><svg class="" width="80" height="12" viewBox="0 0 80 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q10 2 20 6 Q30 10 40 6 Q50 2 60 6 Q70 10 80 6"></path></svg></div><div class="max-w-6xl mx-auto px-5 md:px-10 pt-16 pb-12"><div class="flex flex-col md:flex-row items-start justify-between gap-10 mb-12"><div class="flex flex-col gap-5 max-w-xs"><div class="flex items-center gap-3" style="transform:rotate(-0.5deg)"><div class="w-10 h-10 border-2 border-dashed border-[#2c2c2c] rounded-sm flex items-center justify-center" style="transform:rotate(1deg)"><svg class="text-[#2c2c2c]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg></div><span class="text-xl font-serif italic font-bold text-[#2c2c2c] tracking-wide">Sketch Style</span></div><p class="font-serif italic text-sm text-[#666] leading-relaxed">Pencil-drawn borders, paper textures, hand-written type. Imperfect lines that carry warmth and human intention.</p><div class="flex gap-2"><div class="w-6 h-6 border border-[#2c2c2c]/30 rounded-sm hover:-translate-y-0.5 transition-transform duration-150 cursor-default" style="background-color:#2c2c2c;box-shadow:2px 2px 0 rgba(44,44,44,0.1)"></div><div class="w-6 h-6 border border-[#2c2c2c]/30 rounded-sm hover:-translate-y-0.5 transition-transform duration-150 cursor-default" style="background-color:#e74c3c;box-shadow:2px 2px 0 rgba(44,44,44,0.1)"></div><div class="w-6 h-6 border border-[#2c2c2c]/30 rounded-sm hover:-translate-y-0.5 transition-transform duration-150 cursor-default" style="background-color:#3498db;box-shadow:2px 2px 0 rgba(44,44,44,0.1)"></div><div class="w-6 h-6 border border-[#2c2c2c]/30 rounded-sm hover:-translate-y-0.5 transition-transform duration-150 cursor-default" style="background-color:#27ae60;box-shadow:2px 2px 0 rgba(44,44,44,0.1)"></div><div class="w-6 h-6 border border-[#2c2c2c]/30 rounded-sm hover:-translate-y-0.5 transition-transform duration-150 cursor-default" style="background-color:#f39c12;box-shadow:2px 2px 0 rgba(44,44,44,0.1)"></div></div></div><div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-sm"><div class="flex flex-col gap-3"><span class="font-serif italic text-xs tracking-[0.15em] uppercase text-[#999]">Style</span><a class="font-serif italic text-[#555] hover:text-[#e74c3c] underline decoration-dashed underline-offset-3 transition-colors duration-150" href="https://www.stylekit.top/styles/sketch-style">Documentation</a><a class="font-serif italic text-[#555] hover:text-[#e74c3c] underline decoration-dashed underline-offset-3 transition-colors duration-150" href="https://www.stylekit.top/styles/sketch-style/showcase">Showcase</a><a class="font-serif italic text-[#555] hover:text-[#e74c3c] underline decoration-dashed underline-offset-3 transition-colors duration-150" href="https://www.stylekit.top/styles/sketch-style/cover">Cover</a></div><div class="flex flex-col gap-3"><span class="font-serif italic text-xs tracking-[0.15em] uppercase text-[#999]">StyleKit</span><a class="font-serif italic text-[#555] hover:text-[#e74c3c] underline decoration-dashed underline-offset-3 transition-colors duration-150" href="https://www.stylekit.top/">Home</a><a class="font-serif italic text-[#555] hover:text-[#e74c3c] underline decoration-dashed underline-offset-3 transition-colors duration-150" href="https://www.stylekit.top/styles">All Styles</a></div><div class="flex flex-col gap-3"><span class="font-serif italic text-xs tracking-[0.15em] uppercase text-[#999]">Palette</span><span class="flex items-center gap-2 font-serif italic text-[#555] text-xs"><span class="w-3 h-3 rounded-sm inline-block border border-[#2c2c2c]/20 flex-shrink-0" style="background-color:#2c2c2c"></span>Pencil Gray</span><span class="flex items-center gap-2 font-serif italic text-[#555] text-xs"><span class="w-3 h-3 rounded-sm inline-block border border-[#2c2c2c]/20 flex-shrink-0" style="background-color:#f5f0e8"></span>Paper Cream</span><span class="flex items-center gap-2 font-serif italic text-[#555] text-xs"><span class="w-3 h-3 rounded-sm inline-block border border-[#2c2c2c]/20 flex-shrink-0" style="background-color:#e74c3c"></span>Sketch Red</span><span class="flex items-center gap-2 font-serif italic text-[#555] text-xs"><span class="w-3 h-3 rounded-sm inline-block border border-[#2c2c2c]/20 flex-shrink-0" style="background-color:#3498db"></span>Ink Blue</span><span class="flex items-center gap-2 font-serif italic text-[#555] text-xs"><span class="w-3 h-3 rounded-sm inline-block border border-[#2c2c2c]/20 flex-shrink-0" style="background-color:#27ae60"></span>Leaf Green</span></div></div></div><div class="border-b-2 border-dashed border-[#2c2c2c] opacity-20 mb-8"></div><div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2 font-serif italic text-sm text-[#999]"><span>Sketched for</span><svg class="text-[#2c2c2c] opacity-40" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line></svg><span>StyleKit</span><svg class="text-[#2c2c2c] opacity-30" width="40" height="12" viewBox="0 0 40 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M0 6 Q5 2 10 6 Q15 10 20 6 Q25 2 30 6 Q35 10 40 6"></path></svg></div><a class="
+
+                flex items-center gap-2
+
+                px-5 py-2.5
+
+                font-serif italic text-sm text-[#2c2c2c]
+
+                border-2 border-dashed border-[#2c2c2c]
+
+                rounded-sm
+
+                shadow-[3px_3px_0_rgba(44,44,44,0.12)]
+
+                hover:bg-[#2c2c2c] hover:text-[#f5f0e8]
+
+                hover:-translate-y-0.5
+
+                active:translate-y-[3px] active:shadow-none
+
+                transition-all duration-150
+
+                rotate-[-0.3deg]
+
+              " href="https://www.stylekit.top/"><span>←</span>Back to StyleKit</a></div></div></footer></div><!--$--><!--/$--><!--/$--><nav aria-label="Showcase gallery navigation"><div class="fixed left-2 sm:left-3 top-1/2 z-40 -translate-y-1/2"><a aria-label="Previous style: Comic Style" title="Previous style: Comic Style" data-back-navigation="false" class="group pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-all duration-150 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.9))] hover:bg-black/60 hover:text-white hover:backdrop-blur-md hover:[filter:none] hover:shadow-lg focus:outline-none focus-visible:bg-black/60 focus-visible:text-white focus-visible:[filter:none] focus-visible:ring-2 focus-visible:ring-white/70 relative" href="https://www.stylekit.top/en/styles/comic-style/showcase"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left h-5 w-5" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg><span class="pointer-events-none absolute top-1/2 hidden max-w-[11rem] -translate-y-1/2 truncate whitespace-nowrap rounded-full bg-black/80 px-3 py-1.5 text-xs text-white opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block left-full ml-2">Comic Style</span></a></div><div class="fixed right-2 sm:right-3 top-1/2 z-40 -translate-y-1/2"><a aria-label="Next style: Watercolor Style" title="Next style: Watercolor Style" data-back-navigation="false" class="group pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition-all duration-150 [filter:drop-shadow(0_1px_3px_rgba(0,0,0,0.9))] hover:bg-black/60 hover:text-white hover:backdrop-blur-md hover:[filter:none] hover:shadow-lg focus:outline-none focus-visible:bg-black/60 focus-visible:text-white focus-visible:[filter:none] focus-visible:ring-2 focus-visible:ring-white/70 relative" href="https://www.stylekit.top/en/styles/watercolor-style/showcase"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-5 w-5" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span class="pointer-events-none absolute top-1/2 hidden max-w-[11rem] -translate-y-1/2 truncate whitespace-nowrap rounded-full bg-black/80 px-3 py-1.5 text-xs text-white opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block right-full mr-2">Watercolor Style</span></a></div></nav><nav class="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-border bg-background/95 supports-[backdrop-filter]:bg-background/75 backdrop-blur" aria-label="Mobile navigation"><div class="flex items-center justify-around h-14 pb-[env(safe-area-inset-bottom)]"><a class="flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-0.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent text-muted" href="https://www.stylekit.top/en"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house w-5 h-5" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Home</span></a><a aria-current="page" class="flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-0.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent text-foreground" href="https://www.stylekit.top/en/styles"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette w-5 h-5" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Styles</span></a><a class="flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-0.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent text-muted" href="https://www.stylekit.top/en/templates"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-template w-5 h-5" aria-hidden="true"><rect width="18" height="7" x="3" y="3" rx="1"></rect><rect width="9" height="7" x="3" y="14" rx="1"></rect><rect width="5" height="7" x="16" y="14" rx="1"></rect></svg><span>Templates</span></a><button type="button" class="flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-0.5 text-xs text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search w-5 h-5" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span>Search</span></button></div></nav><!--$--><!--/$--><!--$!--><template data-dgst=""></template><!--/$--></body></html>

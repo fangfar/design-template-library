@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-demo="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留白 · 排版试写</title>
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../styles-data.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="#top">留白</a>
+      <nav aria-label="主导航"><a href="#try">排版试写</a><a href="#principles">排版方式</a></nav>
+      <button type="button" class="theme-button" data-theme aria-label="深色主题" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="product-hero" aria-labelledby="title">
+      <h1 id="title">给文字<br>一点呼吸的空间</h1>
+      <p>同一段正文，比较紧凑与舒展的行宽。可以直接在下方写一段试试。</p>
+      <a class="solid" href="#try">打开排版试写</a>
+    </section>
+    <section id="try" class="draft-workbench" aria-labelledby="draft-title">
+      <header class="section-title"><h2 id="draft-title">排版试写</h2><div class="options" role="group" aria-label="正文行宽"><button data-measure="compact" aria-pressed="false">紧凑</button><button data-measure="reading" aria-pressed="true">舒展</button></div></header>
+      <div class="draft-grid">
+        <div class="draft-editor"><label for="draft">输入正文</label><textarea id="draft" rows="6" maxlength="500">从第一行开始，给一句话合适的长度。行太长时，视线回到下一行会慢一点。行太短时，原本连贯的句子会频繁停顿。
+
+找到适合的行宽后，再决定段落之间留多少空白。</textarea><p id="word-count" class="subtle" aria-live="polite"></p></div>
+        <article class="draft-paper" data-measure-shape="reading"><h3>阅读预览</h3><p id="draft-preview"></p></article>
+      </div>
+    </section>
+    <section class="product-principles" id="principles"><h2>排版方式</h2><ol><li><strong>先定行宽</strong><span>找到可以顺利回到下一行的长度。</span></li><li><strong>再留段距</strong><span>读者停下来理解，也需要一点空间。</span></li></ol></section>
+  </main>
+  <footer class="wrap demo-footer"><a href="../index.html#style/product/typography">返回风格库</a><span>原创网站演示</span></footer>
+</body>
+</html>
