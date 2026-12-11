@@ -156,8 +156,8 @@ def style_specs(data, payloads):
                      palette=palettes, previewUrl=f"preview/index.html?id=styles-{key}",
                      upstreamFiles=[upstream_file("原站 DESIGN.md", design_url, "Markdown", file)],
                      media=[{"kind": "image", "url": urljoin(SITE, f"styles/refs/{key}.jpg"),
-                             "label": "Stringers 原站参考图", "attribution": "Stringers · 用于选定风格的本机参考",
-                             "scope": "local"}])
+                             "label": f"{title} 风格参考图", "attribution": "参考图由 Stringers 提供。",
+                             "scope": "public"}])
 
 
 def brand_specs(data, repo, payloads):
@@ -195,6 +195,14 @@ def web_references(data):
             if video:
                 extra["previewUrl"] = urljoin(SITE, video)
         preview_label = "可交互" if motion.get("play") else "录屏参考"
+        media = []
+        if motion.get("play"):
+            media.append({"kind": "embed", "url": urljoin(SITE, motion["play"]),
+                          "label": "交互演示", "scope": "public"})
+        for label, stack in platforms:
+            if stack and stack.get("video"):
+                media.append({"kind": "video", "url": urljoin(SITE, stack["video"]),
+                              "label": f"{label} 录屏", "scope": "public"})
         extensions = {"SwiftUI": "swift", "Expo": "tsx"}
         sources = []
         for label, stack in variants:
@@ -205,7 +213,7 @@ def web_references(data):
         yield record("motion", key, motion["title"], f"en/motion/{key}/",
                      tags=(motion["category_zh"], preview_label, *(label for label, _ in variants)),
                      description=motion["en"], **extra,
-                     upstreamFiles=sources,
+                     upstreamFiles=sources, media=media,
                      files=[{"label": f"{label} 录屏", "url": urljoin(SITE, stack["video"])}
                             for label, stack in variants if stack.get("video") and urljoin(SITE, stack["video"]) != extra.get("previewUrl")])
 
@@ -350,7 +358,8 @@ def main():
         f"品牌规范和工具来自 [Stringers 开源仓库]({REPO}/tree/{REVISION})，MIT 许可见 `LICENSE.txt`。"
         "品牌研究为独立分析，商标归各自权利人。\n\n"
         f"UI 色板和分类取自 [Stringers UI 风格]({SITE}styles/)，布局提示由本站撰写。"
-        f"本站公开素材包不包含原站风格规范、动效源码、图片或视频。原站内容使用范围见 [Stringers 条款]({SITE}terms.html)。\n"
+        f"详情页按需加载 Stringers 提供的参考图、交互演示和录屏。公开素材包收录本站整理资料和开源文件。"
+        f"原站内容使用范围见 [Stringers 条款]({SITE}terms.html)。\n"
     ).encode("utf-8")
     for file, content in payloads.items():
         destination = OUTPUT / file

@@ -12,7 +12,9 @@
 
 详情页可直接查看风格的排版和组件参数、动效的技术栈和源文件信息，以及引导、商店页和推广视频的基础信息。每项素材保留原站入口。附来源与许可的[素材包](stringers/data/stringers-materials.zip)包含 613 份可公开下载的资料。素材来自 [Stringers 公开目录](https://stringers.io/styles/)及其[开源仓库](https://github.com/komako-workshop/stringers/tree/d0281cf308850d370acc0201feba179ba5cb7953)，详见[来源说明](stringers/data/%E6%9D%A5%E6%BA%90%E8%AF%B4%E6%98%8E.md)。
 
-本机素材库额外提供 301 份 Stringers 原始 `DESIGN.md` 和 197 份动效源码（100 份 SwiftUI、97 份 Expo）。本机可在详情中切换、阅读、复制和下载这些文件，也可以按需加载选中风格的原站参考图。源码缓存在 Git 忽略的 `stringers/data/local-source/`，供本机查阅。媒体播放仍通过原站，详见 [Stringers 服务条款](https://stringers.io/terms.html)与[风格使用文档](https://github.com/komako-workshop/stringers/blob/main/skills/stringers/references/design.md)。
+风格详情可按需查看 301 套参考图。100 个动效均可播放原站录屏，其中 66 个还提供交互演示。媒体由 Stringers 提供，详情页保留原站入口。[Stringers 服务条款](https://stringers.io/terms.html)
+
+本机素材库额外提供 301 份 Stringers 原始 `DESIGN.md` 和 197 份动效源码（100 份 SwiftUI、97 份 Expo）。本机可在详情中切换、阅读、复制和下载这些文件。源码缓存在 Git 忽略的 `stringers/data/local-source/`。
 
 更新目录时，将 Stringers 仓库检出到上述提交，运行 `python -B scripts/build_stringers_library.py <Stringers 仓库路径> --date YYYY-MM-DD`。用 `--local-sources` 同步本机原文件，也可用 `--snapshot` 重新导入已保存的上游索引。
 

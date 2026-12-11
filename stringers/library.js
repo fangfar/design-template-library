@@ -59,6 +59,7 @@
   let archiveManifest;
   let activeReader;
   let activeUpstream;
+  let closeMedia;
 
   function element(tag, classes, content) {
     const node = document.createElement(tag);
@@ -91,6 +92,19 @@
     } catch {
       return null;
     }
+  }
+
+  const mediaPaths = {
+    image: /^\/styles\/refs\/[a-z0-9_-]+\.jpg$/,
+    video: /^\/motion\/videos\/(swiftui|expo)\/[a-z0-9_-]+\.mp4$/,
+    embed: /^\/motion\/play\/[a-z0-9_-]+\.html$/,
+  };
+
+  function canShowMedia(item) {
+    const url = sourceUrl(item.url);
+    if (!url || !(item.scope === 'public' || (item.scope === 'local' && localArchive))) return false;
+    const source = new URL(url);
+    return source.origin === 'https://stringers.io' && mediaPaths[item.kind]?.test(source.pathname);
   }
 
   function archivePath(value) {
@@ -268,6 +282,7 @@
   function drawList(route, animate = true) {
     if (activeReader) activeReader.abort();
     if (activeUpstream) activeUpstream.abort();
+    closeMedia?.();
     detail.replaceChildren();
     detail.hidden = true;
     catalog.hidden = false;
@@ -511,38 +526,49 @@
   }
 
   function mediaSection(media, title) {
-    const [section, heading] = createSection('原站媒体预览');
-    const controls = element('div', 'stringers-inline-actions');
+    const label = media[0].kind === 'image' ? '风格参考图' : '动效预览';
+    const [section, heading] = createSection(label);
+    section.classList.add('stringers-media');
+    section.setAttribute('aria-label', label);
+    const controls = element('div', 'stringers-media-controls stringers-inline-actions');
     const viewport = element('div', 'stringers-media-viewport');
-    const status = element('p', 'stringers-source-status', media[0].attribution || '来源为 Stringers。');
+    const status = element('p', 'stringers-media-caption');
     status.setAttribute('role', 'status');
-    const external = link('在原站查看 ↗', media[0].url, 'stringers-action', true);
+    const external = link('', media[0].url, 'stringers-media-link', true);
+    const buttonLabels = { image: '查看参考图', embed: '加载交互演示', video: '播放录屏' };
+    const externalLabels = { image: '在原站查看参考图 ↗', embed: '打开原站演示 ↗', video: '在原站播放录屏 ↗' };
     let index = 0;
-    let open = false;
 
-    function reset() {
-      open = false;
-      preview.textContent = '加载预览';
-      preview.setAttribute('aria-expanded', 'false');
+    function close() {
+      const view = viewport.firstElementChild;
       viewport.replaceChildren();
+      if (view instanceof HTMLVideoElement) {
+        view.pause();
+        view.removeAttribute('src');
+        view.load();
+      }
+      viewport.hidden = true;
+      preview.textContent = buttonLabels[media[index].kind];
+      preview.setAttribute('aria-expanded', 'false');
       external.href = media[index].url;
-      status.textContent = media[index].attribution || '来源为 Stringers。';
+      external.textContent = externalLabels[media[index].kind];
+      status.textContent = media[index].attribution || '画面来自 Stringers。';
+      if (closeMedia === close) closeMedia = undefined;
     }
 
-    const preview = action('加载预览', () => {
-      if (open) {
-        reset();
+    function openPreview() {
+      if (!viewport.hidden) {
+        close();
         return;
       }
-      open = true;
-      preview.textContent = '关闭预览';
-      preview.setAttribute('aria-expanded', 'true');
       const item = media[index];
       const label = item.label || title;
       let view;
       if (item.kind === 'image') {
-        view = element('img', 'stringers-detail-art');
+        view = element('img');
         view.alt = label;
+        view.decoding = 'async';
+        view.loading = 'lazy';
         view.referrerPolicy = 'no-referrer';
       } else if (item.kind === 'video') {
         view = element('video');
@@ -550,8 +576,6 @@
         view.playsInline = true;
         view.preload = 'metadata';
         view.setAttribute('aria-label', label);
-        const poster = sourceUrl(item.poster);
-        if (poster) view.poster = poster;
       } else {
         view = element('iframe');
         view.title = label;
@@ -559,14 +583,30 @@
         view.referrerPolicy = 'no-referrer';
       }
       view.addEventListener('error', () => {
-        if (view.isConnected) status.textContent = '预览加载失败，可打开原站查看。';
-      });
-      view.src = item.url;
+        if (view.isConnected) {
+          close();
+          status.textContent = '预览加载失败，可以打开原站查看。';
+        }
+      }, { once: true });
+      viewport.hidden = false;
+      viewport.dataset.kind = item.kind;
+      const aspect = Number(item.aspect);
+      const aspectRatio = Number.isFinite(aspect) && aspect > 0 ? String(aspect) : '';
+      viewport.style.setProperty('--media-aspect', aspectRatio);
       viewport.replaceChildren(view);
+      view.src = item.url;
+      preview.textContent = '关闭预览';
+      preview.setAttribute('aria-expanded', 'true');
+      closeMedia = close;
       window.revealLibraryView?.(viewport);
-    });
+      if (item.kind === 'video') {
+        view.play().catch(() => {
+          if (view.isConnected && !view.error) status.textContent = '点播放器的播放键开始播放。';
+        });
+      }
+    }
+    const preview = action('', openPreview);
     viewport.id = 'stringers-media-viewport';
-    preview.setAttribute('aria-expanded', 'false');
     preview.setAttribute('aria-controls', viewport.id);
     preview.classList.add('stringers-action-primary');
     if (media.length > 1) {
@@ -575,20 +615,25 @@
       for (const [key, item] of media.entries()) select.add(new Option(item.label || `预览 ${key + 1}`, key));
       select.addEventListener('change', () => {
         index = Number(select.value);
-        reset();
+        close();
       });
-      label.append(element('span', '', '预览项'), select);
+      label.append(element('span', 'sr-only', '预览方式'), select);
       controls.append(label);
     }
-    controls.append(external, preview);
+    controls.append(preview, external);
     heading.append(controls);
-    section.append(status, viewport);
+    section.append(viewport, status);
+    close();
+    if (media[0].kind === 'image') queueMicrotask(() => {
+      if (section.isConnected) openPreview();
+    });
     return section;
   }
 
   function drawDetail(route) {
     if (activeReader) activeReader.abort();
     if (activeUpstream) activeUpstream.abort();
+    closeMedia?.();
     const entry = entriesById.get(route.asset);
     const group = groupsById.get(entry?.group || route.group);
     const listRoute = { ...route, asset: null };
@@ -613,8 +658,10 @@
     const info = [accessLabel(entry), entry.format, entry.license].filter(Boolean);
     detail.append(element('p', 'stringers-detail-meta', info.join(' · ')), title);
     if (entry.description) detail.append(element('p', 'stringers-detail-description', entry.description));
+    const media = (entry.media || []).filter(canShowMedia);
+    const mediaUrls = new Set(media.map(item => sourceUrl(item.url)));
     const actions = element('div', 'stringers-detail-actions');
-    if (entry.previewUrl) {
+    if (entry.previewUrl && !mediaUrls.has(sourceUrl(entry.previewUrl))) {
       const external = /^(https?:)?\/\//.test(entry.previewUrl);
       const label = external ? '打开原站演示 ↗' : '预览风格';
       actions.append(link(label, previewHref(entry.previewUrl, route), 'stringers-action stringers-action-primary', external));
@@ -630,17 +677,15 @@
     }
     if (actions.childElementCount) detail.append(actions);
     const upstream = (entry.upstreamFiles || []).filter(file => sourceUrl(file.url));
-    const media = (entry.media || []).filter(item => (localArchive || item.scope === 'public')
-      && ['image', 'video', 'embed'].includes(item.kind) && sourceUrl(item.url));
     if (!isLocal && !upstream.length && !media.length && !entry.facts?.length) {
       detail.append(element('p', 'stringers-detail-note', '示例画面和文件可在原站查看。'));
     }
 
+    if (media.length) detail.append(mediaSection(media, entry.title));
     const colors = palette(entry);
     if (colors.length) detail.append(paletteSection(colors));
     if (entry.facts?.length) detail.append(factsSection(entry.facts));
     if (upstream.length) detail.append(upstreamSection(entry, upstream));
-    if (media.length) detail.append(mediaSection(media, entry.title));
     if (entry.imageUrl) {
       const [section] = createSection('素材预览');
       const image = element('img', 'stringers-detail-art');
@@ -653,7 +698,10 @@
       detail.append(documentSection(entry));
     }
     const upstreamUrls = new Set(upstream.map(file => sourceUrl(file.url)));
-    const related = (entry.files || []).filter(file => !upstreamUrls.has(sourceUrl(file.url)));
+    const related = (entry.files || []).filter(file => {
+      const url = sourceUrl(file.url);
+      return !upstreamUrls.has(url) && !mediaUrls.has(url);
+    });
     if (related.length) {
       const [section] = createSection('源码和相关入口');
       const files = element('div', 'stringers-detail-actions');

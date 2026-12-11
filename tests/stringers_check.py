@@ -1,3 +1,4 @@
+from base64 import b64decode
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -84,13 +85,9 @@ def check_offline(browser, width, screenshots):
     if ARCHIVE_MANIFEST.is_file():
         page.get_by_role("button", name="阅读本地原版").click()
         expect(page.locator(".stringers-upstream-code")).to_contain_text("name: Ivory Tide")
-        expect(page.locator(".stringers-media-viewport img")).to_have_count(0)
-        page.get_by_role("button", name="加载预览").click()
-        expect(page.get_by_alt_text("Stringers 原站参考图")).to_have_attribute(
-            "src", "https://stringers.io/styles/refs/ivory-tide.jpg"
-        )
-        page.get_by_role("button", name="关闭预览").click()
-        expect(page.locator(".stringers-media-viewport img")).to_have_count(0)
+    expect(page.get_by_role("link", name="在原站查看参考图")).to_have_attribute(
+        "href", "https://stringers.io/styles/refs/ivory-tide.jpg"
+    )
     if screenshots and width in (1440, 390):
         page.screenshot(path=screenshots / f"stringers-detail-{width}.png")
     expect(page.get_by_role("link", name="下载文件")).to_have_attribute("href", "data/styles/ivory-tide.md")
@@ -165,13 +162,22 @@ def check_public(browser, width, screenshots):
             route.fulfill(status=404)
 
     page.route("https://public-preview.test/**", serve_mirror)
+    image_url = "https://stringers.io/styles/refs/ivory-tide.jpg"
+    pixel = b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/fioAAAAASUVORK5CYII=")
+    page.route(image_url, lambda route: route.fulfill(content_type="image/png", body=pixel))
+    demo_url = "https://stringers.io/motion/play/3d-drum-balance-pop-in.html"
+    page.route(demo_url, lambda route: route.fulfill(content_type="text/html", body="<h1>Interactive preview</h1>"))
     page.goto("https://public-preview.test/stringers/#group=styles&asset=styles-ivory-tide")
     expect(page.get_by_role("heading", name="原版风格规范")).to_be_visible()
     expect(page.get_by_role("link", name="原站 DESIGN.md")).to_have_attribute(
         "href", "https://stringers.io/styles/cards/ivory-tide.md"
     )
     expect(page.get_by_role("button", name="阅读本地原版")).to_be_hidden()
-    expect(page.get_by_role("heading", name="原站媒体预览")).to_have_count(0)
+    ref = page.get_by_role("region", name="风格参考图")
+    image = ref.get_by_role("img", name="Ivory Tide 风格参考图")
+    image.scroll_into_view_if_needed()
+    expect(image).to_have_attribute("src", image_url)
+    assert image.evaluate("image => image.decode().then(() => image.naturalWidth)") == 1
     facts = page.get_by_role("region", name="素材信息")
     expect(facts).to_contain_text("New York")
     expect(facts).to_contain_text("26px")
@@ -188,6 +194,16 @@ def check_public(browser, width, screenshots):
     page.goto(base + "#group=motion&asset=motion-3d-drum-balance-pop-in")
     expect(facts).to_contain_text("875 行")
     expect(facts).to_contain_text("Reanimated")
+    demo = page.get_by_role("region", name="动效预览")
+    expect(demo.locator("iframe, video")).to_have_count(0)
+    demo.get_by_role("button", name="加载交互演示").click()
+    expect(demo.locator("iframe")).to_have_attribute("sandbox", "allow-scripts")
+    expect(demo.frame_locator("iframe").get_by_role("heading", name="Interactive preview")).to_be_visible()
+    demo.get_by_role("combobox", name="预览方式").select_option(label="SwiftUI 录屏")
+    expect(demo.locator("iframe, video")).to_have_count(0)
+    expect(demo.get_by_role("link", name="在原站播放录屏")).to_have_attribute(
+        "href", "https://stringers.io/motion/videos/swiftui/3d-drum-balance-pop-in.mp4?v=3"
+    )
     if screenshots:
         facts.screenshot(path=screenshots / f"stringers-public-motion-{width}.png", animations="disabled")
     for route, field in (
@@ -197,6 +213,7 @@ def check_public(browser, width, screenshots):
     ):
         page.goto(base + route)
         expect(facts).to_contain_text(field)
+        expect(page.locator(".stringers-media")).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert all("local-source" not in path for path in paths), paths
     page.close()
