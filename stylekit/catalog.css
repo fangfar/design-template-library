@@ -1,4 +1,6 @@
 .catalog-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 18px; padding: clamp(30px, 5.5vw, 68px) 0 30px; border-bottom: 1px solid var(--line); }
+.catalog-section-nav { padding-top: 12px; }
+.catalog-section-nav + .catalog-heading { padding-top: clamp(21px, 3vw, 42px); }
 .catalog-heading h1, .public-detail h1 { font: 400 clamp(2rem, 4vw, 3rem)/1.23 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; letter-spacing: -.035em; }
 .catalog-heading p, .catalog-detail-description { color: var(--muted); max-width: 46rem; margin-top: 10px; }
 .catalog-totals { display: flex; border: 1px solid var(--line); margin: 0; font-size: .78rem; text-align: center; }
@@ -6,8 +8,6 @@
 .catalog-totals div + div { border-left: 1px solid var(--line); }
 .catalog-totals dt { color: var(--muted); white-space: nowrap; }
 .catalog-totals dd { font-variant-numeric: tabular-nums; color: var(--ink); margin: 0; font-size: 1.16rem; line-height: 1.4; }
-.catalog-shortcuts { display: flex; flex-wrap: wrap; gap: 2px 18px; padding-top: 6px; color: var(--muted); font-size: .82rem; }
-.catalog-shortcuts a { display: inline-flex; align-items: center; min-height: 37px; }
 .catalog-filters { padding-top: 10px; }
 .catalog-search { position: relative; width: min(100%, 440px); margin-bottom: 14px; }
 .catalog-search input { width: 100%; height: 44px; border: 1px solid var(--line); background: var(--panel); padding: 6px 42px 6px 12px; font-size: .87rem; }
@@ -65,7 +65,6 @@
   .catalog-filters { padding-top: 14px; }
   .catalog-filter-row { align-items: flex-start; gap: 7px; }
   .catalog-filter-label { padding-top: 7px; }
-  .catalog-shortcuts { gap: 0 11px; }
   .catalog-filter-row:first-child .catalog-chips { min-width: 0; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
   .catalog-filter-row:first-child .catalog-chips button { flex: 0 0 auto; }
   .public-card-body { padding: 8px; }

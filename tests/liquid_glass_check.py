@@ -32,7 +32,7 @@ def check(context, url, mobile):
     nav = page.get_by_role('navigation', name='全站')
     nav.get_by_role('link', name='Liquid Glass', exact=True).click()
     expect(nav.get_by_role('link', name='Liquid Glass', exact=True)).to_have_attribute('aria-current', 'page')
-    expect(nav.get_by_role('link')).to_have_text(['风格库', '模板', '动效', 'Liquid Glass', '资源库'])
+    expect(nav.get_by_role('link')).to_have_text(['首页', 'StyleKit', 'Stringers', '设计资源', 'Liquid Glass'])
     expect(page.get_by_role('heading', name='Liquid Glass', exact=True)).to_be_visible()
     frame = page.frame_locator('iframe')
     expect(frame.get_by_text('Istanbul', exact=True)).to_be_visible()

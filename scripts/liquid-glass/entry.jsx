@@ -180,11 +180,11 @@ function Reference() {
     <header className="top library-top"><div className="wrap top-inner">
       <a className="brand" href="../index.html"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
       <nav aria-label="全站">
-        <a href="../index.html#library/style">风格库</a>
-        <a href="../index.html#library/template">模板</a>
-        <a href="../index.html#library/animation">动效</a>
+        <a href="../index.html">首页</a>
+        <a href="../index.html#library/style">StyleKit</a>
+        <a href="../stringers/index.html">Stringers</a>
+        <a href="../resources/index.html">设计资源</a>
         <a href="index.html" aria-current="page">Liquid Glass</a>
-        <a href="../resources/index.html">资源库</a>
       </nav>
       <button className="theme-switch" type="button" aria-pressed={tone === 'dark'} onClick={() => setTone(tone === 'dark' ? 'light' : 'dark')}>深色</button>
     </div></header>

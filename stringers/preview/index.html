@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在统一的原创示例界面中试用 Stringers 配色，并导出 CSS 色彩令牌。">
+  <title>配色预览 · Stringers · UI 风格模板库</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="../../motion.js"></script>
+  <script defer src="../data/catalog.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header class="top library-top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../index.html"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
+      <nav aria-label="全站">
+        <a href="../../index.html">首页</a>
+        <a href="../../index.html#library/style">StyleKit</a>
+        <a href="../index.html" aria-current="page">Stringers</a>
+        <a href="../../resources/index.html">设计资源</a>
+        <a href="../../liquid-glass/index.html">Liquid Glass</a>
+      </nav>
+      <button class="theme-switch" id="appearance" type="button" aria-pressed="false">深色</button>
+    </div>
+  </header>
+  <main class="wrap palette-page">
+    <header class="palette-heading">
+      <a class="palette-back" id="back" href="../index.html">← 返回 Stringers 素材库</a>
+      <h1 id="title">配色预览</h1>
+      <p id="intro" hidden>色值来自 Stringers。示例是本站自制的阅读清单，便于用同一组组件比较各套配色。</p>
+    </header>
+    <div class="palette-error" id="palette-error" role="status">这条素材暂无可用的配色预览。</div>
+    <div class="palette-workbench" id="workspace" hidden>
+      <section class="folio-stage" id="stage" aria-label="配色应用示例">
+        <div class="folio">
+          <header class="folio-heading">
+            <h2>阅读清单</h2>
+            <span>3 篇笔记</span>
+          </header>
+          <article class="folio-feature">
+            <div class="folio-cover" aria-hidden="true"><span>Aa</span></div>
+            <div>
+              <p class="folio-meta">阅读中</p>
+              <h3>字里行间</h3>
+              <p>关于字距、行高与阅读的节奏。</p>
+              <button type="button" class="folio-primary" id="sample-save" aria-pressed="false">收藏笔记</button>
+            </div>
+          </article>
+          <div class="folio-filters" role="group" aria-label="笔记筛选">
+            <button type="button" id="sample-all" aria-pressed="true">全部</button>
+            <button type="button" id="sample-favorites" aria-pressed="false">已收藏</button>
+          </div>
+          <ul class="folio-list" id="sample-list">
+            <li id="sample-featured" hidden><strong>字里行间</strong><span>排版</span></li>
+            <li id="sample-layout"><strong>留白的尺度</strong><span>布局</span></li>
+            <li><strong>看见层次</strong><span>已收藏</span></li>
+          </ul>
+        </div>
+      </section>
+      <aside class="palette-inspector" aria-labelledby="palette-title">
+        <h2 id="palette-title">色板</h2>
+        <p>选择色块，试用不同的强调色。</p>
+        <div class="palette-swatches" id="swatches" role="group" aria-label="选择强调色"></div>
+        <div class="palette-actions">
+          <button type="button" id="copy">复制 CSS</button>
+          <button type="button" id="download">下载 CSS</button>
+        </div>
+        <details class="palette-code" id="css-details">
+          <summary>查看 CSS 色彩令牌</summary>
+          <textarea id="css" aria-label="CSS 色彩令牌" readonly rows="8" spellcheck="false"></textarea>
+        </details>
+        <div class="palette-feedback" id="feedback" role="status"></div>
+        <a class="palette-source" id="source" href="https://stringers.io/styles/" target="_blank" rel="noopener noreferrer">查看 Stringers 原始条目 ↗</a>
+      </aside>
+    </div>
+    <noscript><p>启用 JavaScript 后可试用配色并导出 CSS。</p></noscript>
+  </main>
+</body>
+</html>

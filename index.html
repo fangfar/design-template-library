@@ -3,39 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="浏览网页与软件风格模板、Liquid Glass 交互和可复用的设计资源。">
+  <meta name="description" content="搜索 StyleKit 和 Stringers 的风格、页面模板、交互动效与设计素材。">
   <title>UI 风格模板库</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="stylekit/catalog.css">
+  <link rel="stylesheet" href="library-home.css">
   <script defer src="motion.js"></script>
   <script defer src="stylekit/assets/public-catalog.js"></script>
   <script defer src="stylekit/assets/offline-showcases.js"></script>
   <script defer src="stylekit/catalog.js"></script>
+  <script defer src="library-home.js"></script>
 </head>
 <body>
   <header class="top library-top">
     <div class="wrap top-inner">
       <a class="brand" href="#"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
       <nav aria-label="全站">
-        <a href="#library/style">风格库</a>
-        <a href="#library/template">模板</a>
-        <a href="#library/animation">动效</a>
+        <a href="index.html" data-library-nav="home" aria-current="page">首页</a>
+        <a href="#library/style" data-library-nav="stylekit">StyleKit</a>
+        <a href="stringers/index.html">Stringers</a>
+        <a href="resources/index.html">设计资源</a>
         <a href="liquid-glass/index.html">Liquid Glass</a>
-        <a href="resources/index.html">资源库</a>
       </nav>
       <button class="theme-switch" type="button" id="appearance" aria-pressed="false">深色</button>
     </div>
   </header>
   <main class="wrap">
+    <section id="library-overview" aria-labelledby="overview-title">
+      <header class="overview-head">
+        <h1 id="overview-title">设计素材库</h1>
+        <form class="overview-search" role="search">
+          <label for="library-search" class="visually-hidden">搜索素材库</label>
+          <input id="library-search" name="q" type="search" placeholder="搜索名称、风格或交互动效" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </header>
+      <section id="library-search-results" class="overview-results" aria-label="搜索结果" hidden>
+        <div class="section-head"><p id="library-search-count" role="status"></p><button type="button" id="library-search-clear">清除搜索</button></div>
+        <div id="library-search-groups"></div>
+      </section>
+      <div id="library-shelves" class="overview-shelves">
+        <article class="overview-shelf">
+          <a class="shelf-title" href="stringers/index.html"><h2>Stringers</h2><span aria-hidden="true">↗</span></a>
+          <p>浏览移动端 UI 风格、品牌设计、交互动效、付费墙和应用商店案例。</p>
+          <ul class="shelf-links" id="stringers-shelf-links">
+            <li><a href="stringers/index.html">浏览 Stringers 素材</a></li>
+          </ul>
+        </article>
+        <article class="overview-shelf">
+          <a class="shelf-title" href="#library/style"><h2>StyleKit</h2><span aria-hidden="true">↗</span></a>
+          <p>比较网页风格和布局，试用动效，下载页面模板与设计规则。</p>
+          <ul class="shelf-links">
+            <li><a href="#library/style">UI 风格</a></li><li><a href="#library/template">页面模板</a></li><li><a href="#library/animation">动效</a></li>
+          </ul>
+        </article>
+        <article class="overview-shelf overview-shelf-compact">
+          <a class="shelf-title" href="resources/index.html"><h2>设计资源</h2><span aria-hidden="true">↗</span></a>
+          <p>预览和复制字体配对、渐变、阴影、纹理与着色器。</p>
+        </article>
+        <article class="overview-shelf overview-shelf-compact">
+          <a class="shelf-title" href="liquid-glass/index.html"><h2>Liquid Glass</h2><span aria-hidden="true">↗</span></a>
+          <p>试用玻璃组件的折射和回弹，查看示例源码。</p>
+        </article>
+      </div>
+    </section>
     <div id="home">
-      <section id="public-library" aria-labelledby="public-title">
+      <section id="public-library" aria-labelledby="public-title" hidden>
+        <nav class="catalog-section-nav choices" aria-label="StyleKit 分类">
+          <a href="#library/style">UI 风格</a><a href="#library/template">页面模板</a><a href="#library/animation">动效</a><a href="#library/collections">主题合集</a><a href="#library/all">全部 StyleKit 素材</a>
+        </nav>
         <header class="catalog-heading">
           <div><h1 id="public-title">网页与 UI 设计风格</h1><p id="public-summary"></p></div>
           <dl id="public-totals" class="catalog-totals"></dl>
         </header>
-        <nav class="catalog-shortcuts" aria-label="延伸目录">
-          <a href="#library/all">全部公开素材</a><a href="#library/collections">主题合集</a><a href="#library/prompt">提示词</a>
-        </nav>
         <div class="catalog-filters">
           <div class="catalog-search"><input type="search" id="public-search" aria-label="搜索公开素材" placeholder="按名称、关键词或场景搜索"><kbd aria-hidden="true">/</kbd></div>
           <div id="public-options"></div>

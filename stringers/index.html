@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在风格模板库中浏览 Stringers 的 UI 设计、动效和应用设计参考，预览配色、查阅设计规范与下载开源素材。">
+  <title>Stringers 素材 · UI 风格模板库</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="../motion.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <header class="top library-top"><div class="wrap top-inner">
+    <a class="brand" href="../index.html"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
+    <nav aria-label="全站">
+      <a href="../index.html">首页</a>
+      <a href="../index.html#library/style">StyleKit</a>
+      <a href="index.html" aria-current="page">Stringers</a>
+      <a href="../resources/index.html">设计资源</a>
+      <a href="../liquid-glass/index.html">Liquid Glass</a>
+    </nav>
+    <button class="theme-switch" id="appearance" type="button" aria-pressed="false">深色</button>
+  </div></header>
+
+  <main class="wrap stringers-library">
+    <div id="stringers-catalog">
+      <header class="stringers-intro">
+        <div>
+          <h1>Stringers 素材库</h1>
+          <p>从 UI 风格、动效和应用案例查找灵感，打开或下载可复用的设计文件。</p>
+        </div>
+        <dl id="stringers-totals" class="stringers-totals"></dl>
+      </header>
+
+      <div class="stringers-layout" id="stringers-layout" hidden>
+        <div class="stringers-controls">
+          <label class="stringers-search">
+            <span class="sr-only">搜索素材</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16.2 16.2 4 4"/></svg>
+            <input type="search" id="stringers-search" placeholder="搜索名称、标签或类型" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <label class="stringers-availability">
+            <span class="sr-only">素材获取方式</span>
+            <select id="stringers-availability">
+              <option value="all">全部来源</option>
+                <option value="local">可公开下载</option>
+                <option value="reference">仅原站入口</option>
+                <option value="archived" hidden>本机有原版</option>
+            </select>
+          </label>
+        </div>
+        <aside class="stringers-sidebar">
+          <nav id="stringers-groups" aria-label="素材分类"><h2>素材分类</h2></nav>
+          <a class="stringers-action stringers-bundle" id="stringers-bundle" download hidden>下载站内素材包</a>
+        </aside>
+        <section class="stringers-results" aria-labelledby="stringers-group-title">
+          <div class="stringers-results-head">
+            <div>
+              <h2 id="stringers-group-title">全部素材</h2>
+              <p id="stringers-group-description" hidden></p>
+            </div>
+            <p id="stringers-result-count" role="status"></p>
+          </div>
+          <div class="stringers-grid" id="stringers-grid"></div>
+          <button id="stringers-clear" class="stringers-action" type="button" hidden>清除筛选</button>
+          <button id="stringers-more" class="stringers-action" type="button" hidden>加载更多</button>
+        </section>
+      </div>
+      <p id="stringers-missing" class="stringers-empty">正在读取素材目录…</p>
+    </div>
+
+    <article id="stringers-detail" class="stringers-detail" hidden></article>
+
+    <footer class="stringers-credit" aria-label="来源与授权">
+      <span id="stringers-revision">素材来源</span>
+      <a href="https://stringers.io/" target="_blank" rel="noopener noreferrer">Stringers 原站 <span aria-hidden="true">↗</span></a>
+      <a id="stringers-source" href="https://github.com/komako-workshop/stringers" target="_blank" rel="noopener noreferrer">开源仓库 <span aria-hidden="true">↗</span></a>
+      <a id="stringers-license" href="https://github.com/komako-workshop/stringers/blob/main/LICENSE">素材许可</a>
+    </footer>
+    <noscript>启用 JavaScript 后即可筛选素材和打开详情。<a href="https://stringers.io/">打开 Stringers</a></noscript>
+  </main>
+  <div class="sr-only" id="stringers-feedback" role="status"></div>
+</body>
+</html>

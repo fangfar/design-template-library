@@ -1,10 +1,20 @@
 # UI 风格模板库
 
-一个可以实际操作的网页与 UI 风格库，汇集 StyleKit 的开源风格、模板和动效，以及 Liquid Glass 的交互组件。你可以按场景或布局筛选，查看组件代码、下载模板或前往上游仓库。
+一个可以实际操作的网页与 UI 风格库，汇集 Stringers、StyleKit 和 Liquid Glass 的设计素材。首页可同时搜索 Stringers 与 StyleKit，详情页可以直接分享，返回列表时保留搜索与筛选条件。
 
-[在线体验](https://design.xvyan.cn/) · [Liquid Glass](https://design.xvyan.cn/liquid-glass/) · [设计资源库](https://design.xvyan.cn/resources/)
+[在线体验](https://design.xvyan.cn/) · [Stringers 素材](stringers/index.html) · [Liquid Glass](https://design.xvyan.cn/liquid-glass/) · [设计资源库](https://design.xvyan.cn/resources/)
 
 本地预览可直接打开 [index.html](index.html)。第三方素材的来源、署名与许可见对应栏目。
+
+## Stringers 素材
+
+[打开 Stringers 素材库](stringers/index.html)浏览 2,748 条公开设计条目，包含 UI 风格、品牌设计、交互动效、引导与付费墙、商店页、推广视频和设计工具七类。301 套 UI 风格附站内浏览器样例与应用说明，300 份品牌规范提供开源 Markdown 原文件。可编辑的配色与 CSS 令牌可以在站内试用、复制或下载。
+
+详情页可直接查看风格的排版和组件参数、动效的技术栈和源文件信息，以及引导、商店页和推广视频的基础信息。每项素材保留原站入口。附来源与许可的[素材包](stringers/data/stringers-materials.zip)包含 613 份可公开下载的资料。素材来自 [Stringers 公开目录](https://stringers.io/styles/)及其[开源仓库](https://github.com/komako-workshop/stringers/tree/d0281cf308850d370acc0201feba179ba5cb7953)，详见[来源说明](stringers/data/%E6%9D%A5%E6%BA%90%E8%AF%B4%E6%98%8E.md)。
+
+本机素材库额外提供 301 份 Stringers 原始 `DESIGN.md` 和 197 份动效源码（100 份 SwiftUI、97 份 Expo）。本机可在详情中切换、阅读、复制和下载这些文件，也可以按需加载选中风格的原站参考图。源码缓存在 Git 忽略的 `stringers/data/local-source/`，供本机查阅。媒体播放仍通过原站，详见 [Stringers 服务条款](https://stringers.io/terms.html)与[风格使用文档](https://github.com/komako-workshop/stringers/blob/main/skills/stringers/references/design.md)。
+
+更新目录时，将 Stringers 仓库检出到上述提交，运行 `python -B scripts/build_stringers_library.py <Stringers 仓库路径> --date YYYY-MM-DD`。用 `--local-sources` 同步本机原文件，也可用 `--snapshot` 重新导入已保存的上游索引。
 
 ## StyleKit 公开素材
 
@@ -24,4 +34,4 @@
 
 ## 本地检查
 
-运行 `python -B tests/stylekit_public_check.py` 检查公开素材、整页预览、动效和模板下载。`tests/liquid_glass_check.py` 和 `tests/resources_check.py` 分别检查 Liquid Glass 和设计资源库。这些检查需要 Chrome 和 Playwright。
+运行 `python -B tests/library_navigation_check.py` 检查全站导航、跨库搜索和详情返回。运行 `python -B tests/stringers_check.py` 检查 Stringers 的筛选、预览与下载。`tests/stylekit_public_check.py`、`tests/liquid_glass_check.py` 和 `tests/resources_check.py` 分别检查 StyleKit、Liquid Glass 和设计资源库。这些检查需要 Chrome 和 Playwright。

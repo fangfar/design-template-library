@@ -194,15 +194,20 @@
 
   function renderGallery(section) {
     const [items, categories, preview] = sections[section];
+    const filterParams = new URLSearchParams(location.search);
     const search = make('input');
     search.type = 'search';
     search.placeholder = '按名称、类别或关键词搜索';
-    search.value = new URLSearchParams(location.search).get('asset') || '';
+    search.value = filterParams.get('asset') || '';
     const category = select([['all', '全部'], ...categories().map(item => [item.category, (item.labelZh || item.nameZh) + ` (${item.count})`])]);
     const type = select([['all', '全部类型'], ['linear', '线性'], ['radial', '径向'], ['conic', '圆锥'], ['mesh', '网格']]);
     const fontSize = select([['1.3rem', '小'], ['1.6rem', '中'], ['2rem', '大']]);
-    fontSize.value = '1.6rem';
+    for (const [control, key, fallback] of [[category, 'category', 'all'], [type, 'type', 'all'], [fontSize, 'size', '1.6rem']]) {
+      const value = filterParams.get(key);
+      control.value = [...control.options].some(option => option.value === value) ? value : fallback;
+    }
     const grid = make('div', 'resource-grid');
+    if (section === 'typography') grid.style.setProperty('--font-preview-size', fontSize.value);
     controls.append(field('搜索资源', search), field('分类', category));
     if (section === 'gradients') controls.append(field('渐变类型', type));
     if (section === 'typography') controls.append(field('预览字号', fontSize));
@@ -221,12 +226,28 @@
       count.textContent = filtered.length ? `${filtered.length} / ${items.length} 项` : '没有符合条件的资源。';
     }
 
-    search.oninput = filter;
+    function saveFilters() {
+      const query = new URLSearchParams({ tab: section });
+      if (search.value.trim()) query.set('asset', search.value.trim());
+      if (category.value !== 'all') query.set('category', category.value);
+      if (section === 'gradients' && type.value !== 'all') query.set('type', type.value);
+      if (section === 'typography' && fontSize.value !== '1.6rem') query.set('size', fontSize.value);
+      history.replaceState(history.state, '', `?${query}`);
+    }
+
+    search.oninput = () => {
+      filter();
+      saveFilters();
+    };
     category.onchange = type.onchange = () => {
       filter();
+      saveFilters();
       window.revealLibraryView(grid);
     };
-    fontSize.onchange = () => grid.style.setProperty('--font-preview-size', fontSize.value);
+    fontSize.onchange = () => {
+      grid.style.setProperty('--font-preview-size', fontSize.value);
+      saveFilters();
+    };
     filter();
   }
 

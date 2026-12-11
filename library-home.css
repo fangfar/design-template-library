@@ -1,0 +1,37 @@
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.overview-head { display: grid; grid-template-columns: 1fr minmax(320px, 460px); align-items: end; gap: 24px; padding-block: clamp(30px, 7vw, 94px) 30px; }
+.overview-head h1 { font: 400 clamp(2.55rem, 7vw, 5.3rem)/1.12 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; letter-spacing: -.045em; }
+.overview-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.overview-search input { min-width: 0; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.overview-search button { background: var(--ink); color: var(--paper); border-color: var(--ink); padding-inline: 18px; }
+.overview-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.overview-shelf { padding: clamp(17px, 3vw, 30px); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.overview-shelf:first-child { background: color-mix(in srgb, var(--accent) 6%, var(--panel)); }
+.shelf-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; text-decoration: none; }
+.shelf-title:hover { color: var(--accent); }
+.shelf-title h2 { font: 400 clamp(1.95rem, 4vw, 3.15rem)/1.15 Georgia, "Noto Serif SC", "Songti SC", SimSun, serif; letter-spacing: -.045em; }
+.shelf-title span { display: grid; place-items: center; width: 36px; height: 36px; background: var(--selected); border-radius: 50%; color: var(--accent); }
+.overview-shelf p { color: var(--muted); margin-top: 8px; }
+.overview-shelf-compact .shelf-title h2 { font: inherit; font-size: 1.18rem; font-weight: 650; letter-spacing: normal; }
+.overview-shelf-compact .shelf-title { min-height: 36px; }
+.shelf-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 17px 0 0; padding: 0; list-style: none; }
+.shelf-links a, .overview-result-more { display: inline-flex; align-items: center; min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); text-decoration: none; font-size: .86rem; }
+.shelf-links a:hover, .overview-result-more:hover { background: var(--selected); border-color: var(--accent); }
+.overview-results { padding-block: 10px; }
+#library-search-count { color: var(--muted); }
+#library-search-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.overview-result-group { border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: var(--panel); }
+.overview-result-group h2 { font-size: 1.22rem; }
+.overview-result-group ul { list-style: none; margin: 10px 0 14px; padding: 0; }
+.overview-result-group li + li { border-top: 1px solid var(--line); }
+.overview-result-group li a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: center; padding: 8px 5px; min-height: 44px; border-radius: 4px; overflow-wrap: anywhere; text-decoration: none; }
+.overview-result-group li a:hover { background: var(--selected); }
+.overview-result-group li span { color: var(--muted); font-size: .82rem; }
+@media (max-width: 720px) {
+  .overview-head { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 21px; }
+  .overview-shelves, #library-search-groups { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shelf-title span, .shelf-links a, .overview-result-group li a, .overview-result-more { transition: background-color 150ms ease, border-color 150ms ease, transform 160ms var(--ui-ease-out); }
+  .shelf-title:hover span { transform: translate(2px, -2px); }
+}

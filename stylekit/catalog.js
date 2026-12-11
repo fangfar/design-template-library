@@ -19,6 +19,7 @@
     collections: '按视觉主题浏览 StyleKit 整理的风格。',
   };
   const get = id => document.getElementById(id);
+  const overview = get('library-overview');
   const library = get('public-library');
   const detail = get('public-detail');
   const search = get('public-search');
@@ -39,6 +40,27 @@
   try { if (localStorage.getItem(themeKey) === 'dark') tone = 'dark'; } catch {}
   let state;
   let routeVersion = 0;
+  const listPositions = new Map();
+
+  function listParameters() {
+    const query = new URLSearchParams();
+    for (const key of ['scenario', 'type', 'tag', 'filterKind']) {
+      if (state[key]) query.set(key, state[key]);
+    }
+    if (search.value.trim()) query.set('q', search.value.trim());
+    if (sort.value === 'name') query.set('sort', 'name');
+    if (state.onlySaved) query.set('saved', '1');
+    if (state.visible > 24) query.set('limit', state.visible);
+    return query;
+  }
+
+  function listHash(kind, query) {
+    return `#library/${kind}${query.size ? `?${query}` : ''}`;
+  }
+
+  function updateListUrl() {
+    history.replaceState(history.state, '', listHash(state.kind, listParameters()));
+  }
 
   function make(tag, className, value) {
     const node = document.createElement(tag);
@@ -115,7 +137,12 @@
 
   function card(asset) {
     const item = make('article', 'public-card');
-    const open = link('', `#library/${asset.kind}/${asset.id}`, 'public-card-link');
+    const open = link('', '', 'public-card-link');
+    const key = `${asset.kind}/${asset.id}`;
+    open.dataset.asset = key;
+    open.addEventListener('click', () => {
+      listPositions.set(location.hash, { top: scrollY, asset: key });
+    });
     const image = cover(asset);
     if (image) open.append(image);
     const body = make('div', 'public-card-body');
@@ -138,6 +165,7 @@
         state[key] = id;
         for (const sibling of chips.children) sibling.setAttribute('aria-pressed', sibling === chip);
         renderCards(true);
+        updateListUrl();
         window.revealLibraryView(grid);
       }, state[key] === id);
       chips.append(chip);
@@ -169,6 +197,7 @@
       select.onchange = () => {
         state.tag = select.value;
         renderCards(true);
+        updateListUrl();
         window.revealLibraryView(grid);
       };
       row.append(filter);
@@ -177,6 +206,7 @@
       state.onlySaved = !state.onlySaved;
       event.currentTarget.setAttribute('aria-pressed', state.onlySaved);
       renderCards(true);
+      updateListUrl();
       window.revealLibraryView(grid);
     }, state.onlySaved));
     options.append(row);
@@ -196,6 +226,16 @@
     const visible = filtered.slice(0, state.visible);
     if (append) grid.append(...visible.slice(grid.childElementCount).map(card));
     else grid.replaceChildren(...visible.map(card));
+    const detailQuery = listParameters();
+    detailQuery.set('from', state.kind);
+    for (const anchor of grid.querySelectorAll('[data-asset]')) {
+      anchor.href = `#library/${anchor.dataset.asset}?${detailQuery}`;
+    }
+    if (!visible.length) grid.append(button('重置搜索和筛选', () => {
+      history.replaceState(history.state, '', `#library/${state.kind}`);
+      route();
+      search.focus();
+    }));
     get('public-count').textContent = filtered.length ? `已显示 ${visible.length} / ${filtered.length} 项` : '没有符合条件的素材。';
     more.hidden = visible.length >= filtered.length;
   }
@@ -208,7 +248,7 @@
     }));
   }
 
-  function showList(kind) {
+  function showList(kind, query) {
     library.hidden = false;
     detail.hidden = true;
     get('public-title').textContent = kind === 'style' ? '网页与 UI 设计风格' : names[kind];
@@ -233,14 +273,14 @@
       totals([['全部', styles.length], ['视觉风格', styles.filter(asset => asset.type === 'visual').length], ['布局模式', styles.filter(asset => asset.type === 'layout').length]]);
     }
     else totals([['公开条目', counts[kind] || count]]);
-    if (state?.kind !== kind) {
-      state = { kind, scenario: '', type: '', tag: '', filterKind: '', onlySaved: false, visible: 24 };
-      search.value = '';
-      sort.value = 'recommended';
-    }
-    const routeTag = params().get('tag');
-    if (routeTag || state.routeTag) state.tag = routeTag || '';
-    state.routeTag = routeTag;
+    state = {
+      kind, scenario: query.get('scenario') || '', type: query.get('type') || '',
+      tag: query.get('tag') || '', filterKind: query.get('filterKind') || '',
+      onlySaved: query.get('saved') === '1',
+      visible: Math.max(24, Math.min(count, parseInt(query.get('limit'), 10) || 24)),
+    };
+    search.value = query.get('q') || '';
+    sort.value = query.get('sort') === 'name' ? 'name' : 'recommended';
     renderOptions();
     renderCards();
   }
@@ -308,11 +348,16 @@
     if (!target.childElementCount) target.append(make('p', '', '公开项目资料与许可见上方来源。'));
   }
 
-  async function showDetail(asset, version) {
+  async function showDetail(asset, version, query) {
     library.hidden = true;
     detail.hidden = false;
     detail.replaceChildren();
-    const back = link(`← ${names[asset.kind]}`, `#library/${asset.kind}`, 'back');
+    const from = query.get('from');
+    query.delete('from');
+    const listKind = Object.hasOwn(names, from) ? from : asset.kind;
+    const returnToSearch = from === 'search';
+    const returnHref = returnToSearch ? `#search?${query}` : listHash(listKind, query);
+    const back = link(returnToSearch ? '← 返回搜索结果' : `← 返回${names[listKind]}`, returnHref, 'back');
     const heading = make('h1', '', asset.nameZh);
     heading.tabIndex = -1;
     const actions = make('div', 'catalog-actions');
@@ -372,20 +417,39 @@
     }
   }
 
-  const params = () => new URLSearchParams(location.hash.split('?')[1]);
   function route() {
     const version = ++routeVersion;
-    const [section, requested, id] = location.hash.slice(1).split('?')[0].split('/');
+    const [path, queryString] = location.hash.slice(1).split('?');
+    const [section, requested, id] = path.split('/');
+    const isOverview = !path || section === 'overview' || section === 'search';
+    overview.hidden = !isOverview;
+    get('home').hidden = isOverview;
+    for (const item of document.querySelectorAll('[data-library-nav]')) {
+      if (item.dataset.libraryNav === (isOverview ? 'home' : 'stylekit')) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    }
+    if (isOverview) {
+      document.title = 'UI 风格模板库';
+      window.scrollTo(0, 0);
+      window.revealLibraryView(overview);
+      return;
+    }
     const kind = section === 'library' && Object.hasOwn(names, requested) ? requested : 'style';
-    const active = `#library/${['template', 'animation'].includes(kind) ? kind : 'style'}`;
-    for (const item of document.querySelectorAll('.library-top nav a')) {
-      if (item.getAttribute('href') === active) item.setAttribute('aria-current', 'page');
+    const query = new URLSearchParams(queryString);
+    for (const item of library.querySelectorAll('.catalog-section-nav a')) {
+      if (item.hash === `#library/${kind}`) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     }
     const asset = section === 'library' ? lookup.get(`${kind}/${id}`) : undefined;
-    if (asset) showDetail(asset, version);
-    else showList(kind);
-    window.scrollTo(0, 0);
+    document.title = `${asset?.nameZh || names[kind]} · StyleKit`;
+    if (asset) showDetail(asset, version, query);
+    else showList(kind, query);
+    const position = !asset && listPositions.get(location.hash);
+    if (position) {
+      window.scrollTo(0, position.top);
+      [...grid.querySelectorAll('[data-asset]')].find(item => item.dataset.asset === position.asset)?.focus({ preventScroll: true });
+      listPositions.delete(location.hash);
+    } else window.scrollTo(0, 0);
     window.revealLibraryView(asset ? detail : library);
   }
 
@@ -399,21 +463,28 @@
     try { localStorage.setItem(themeKey, tone); } catch {}
     applyTone();
   };
-  search.oninput = () => renderCards(true);
+  search.oninput = () => {
+    renderCards(true);
+    updateListUrl();
+  };
   sort.onchange = () => {
     renderCards(true);
+    updateListUrl();
     window.revealLibraryView(grid);
   };
   more.onclick = () => {
     const previous = state.visible;
     state.visible += 24;
     renderCards(false, true);
+    updateListUrl();
     grid.children[previous]?.querySelector('a').focus();
   };
   document.addEventListener('keydown', event => {
+    if (!overview.hidden) return;
     if (!library.hidden && document.activeElement === search && event.key === 'Escape') {
       search.value = '';
       renderCards(true);
+      updateListUrl();
     }
     if (!library.hidden && event.key === '/' && !event.ctrlKey && !event.metaKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
       event.preventDefault();

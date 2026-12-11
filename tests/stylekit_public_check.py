@@ -29,10 +29,10 @@ def check(browser, url, width):
     page.goto(f'{url}#catalog')
     expect(page.get_by_role('heading', name='网页与 UI 设计风格')).to_be_visible()
     nav = page.get_by_role('navigation', name='全站')
-    expect(nav.get_by_role('link')).to_have_text(['风格库', '模板', '动效', 'Liquid Glass', '资源库'])
+    expect(nav.get_by_role('link')).to_have_text(['首页', 'StyleKit', 'Stringers', '设计资源', 'Liquid Glass'])
     page.evaluate("location.hash = '#style/glass/demo'")
     expect(page.locator('#public-library')).to_be_visible()
-    expect(nav.get_by_role('link', name='风格库')).to_have_attribute('aria-current', 'page')
+    expect(nav.get_by_role('link', name='StyleKit')).to_have_attribute('aria-current', 'page')
     theme = page.get_by_role('button', name='深色', exact=True)
     theme.click()
     expect(page.locator('html')).to_have_attribute('data-tone', 'dark')
@@ -90,7 +90,9 @@ def check(browser, url, width):
     expect(full_page.locator('h1').first).to_be_visible()
     assert full_page.locator('h1').first.evaluate('heading => parseFloat(getComputedStyle(heading).fontSize) > 32')
 
-    nav.get_by_role('link', name='模板', exact=True).click()
+    detail.get_by_role('link', name='返回风格库').click()
+    expect(search).to_have_value('neo-brutalist')
+    page.get_by_role('navigation', name='StyleKit 分类').get_by_role('link', name='页面模板', exact=True).click()
     expect(page.locator('#public-count')).to_have_text('已显示 24 / 42 项')
     page.goto(f'{url}#library/template/brutal-landing')
     with page.expect_download() as download:
