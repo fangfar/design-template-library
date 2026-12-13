@@ -1,10 +1,10 @@
 # UI 风格模板库
 
-一个可以实际操作的网页与 UI 风格库，汇集 Stringers、StyleKit 和 Liquid Glass 的设计素材。首页可同时搜索 Stringers 与 StyleKit，详情页可以直接分享，返回列表时保留搜索与筛选条件。
+一个可以实际操作的网页与 UI 风格库，汇集 Stringers、StyleKit 和 Liquid Glass 的设计素材。首页按网页设计、应用设计、设计资源和玻璃组件组织入口。按 `/` 可以搜索四个栏目的素材，提交搜索或进入栏目时才加载完整目录。详情页可直接分享，返回列表时保留搜索与筛选条件。
 
 [在线体验](https://design.xvyan.cn/) · [Stringers 素材](stringers/index.html) · [Liquid Glass](https://design.xvyan.cn/liquid-glass/) · [设计资源库](https://design.xvyan.cn/resources/)
 
-本地预览可直接打开 [index.html](index.html)。第三方素材的来源、署名与许可见对应栏目。
+本地预览可直接打开 [index.html](index.html)。第三方素材的来源、署名与许可见对应栏目。从主站带来的主题仅保留在当前标签页。直接点击主题按钮时，选择会保存在本地浏览器。
 
 ## Stringers 素材
 
@@ -33,6 +33,8 @@
 ## 设计资源库
 
 [打开设计资源库](resources/index.html)，可浏览 StyleKit 的字体配对、渐变、阴影、背景纹理、WebGL2 着色器和开源设计项目。预览支持筛选和代码复制，开源项目提供各自的演示、GitHub 和许可证。该目录固定到 [StyleKit 源码版本](https://github.com/AnxForever/stylekit/tree/d5c1139f3ed72115594ccc2bc8f78993e08b6512)，可用 Node.js、npm 和 Git 运行 `python scripts/build_stylekit_resources.py` 重建。
+
+首页的搜索索引 `library-extras.js` 只保存 20 个玻璃组件、30 个着色器和 6 个开源设计项目的检索信息。更新组件或资源目录时核对这些名称和标识。首页将同属 StyleKit 的字体、渐变、阴影和纹理集中在设计资源下，每条搜索结果只列一次。
 
 ## 本地检查
 

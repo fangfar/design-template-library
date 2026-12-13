@@ -1,18 +1,44 @@
 (() => {
-  const overview = document.getElementById('library-overview');
+  const get = id => document.getElementById(id);
+  const overview = get('library-overview');
   const form = overview.querySelector('form');
-  const input = document.getElementById('library-search');
-  const shelves = document.getElementById('library-shelves');
-  const results = document.getElementById('library-search-results');
-  const count = document.getElementById('library-search-count');
-  const groups = document.getElementById('library-search-groups');
-  const stringersLinks = document.getElementById('stringers-shelf-links');
-  const stylekitLabels = {
-    style: 'UI 风格', template: '页面模板', animation: '动效', palette: '配色',
-    prompt: '提示词', 'component-pattern': '组件模式', archetype: '页面结构',
+  const input = get('library-search');
+  const shelves = get('library-shelves');
+  const results = get('library-search-results');
+  const count = get('library-search-count');
+  const groups = get('library-search-groups');
+  const status = get('catalog-status');
+  const scripts = new Map();
+  const labels = {
+    style: 'UI 风格', template: '页面模板', animation: '网页动效', palette: '配色方案',
+    prompt: '设计提示词', 'component-pattern': '组件模式', archetype: '页面结构',
+    recipe: '设计配方', typography: '字体配对', gradient: '渐变', shadow: '阴影', background: '背景纹理',
+    spacing: '间距', 'layout-grid': '布局网格', 'design-principle': '设计原则',
+    'visual-hierarchy': '视觉层次', 'type-scale': '字号比例', 'experience-pack': '体验包',
   };
-  let stringersCatalog;
+  const resourceTabs = { typography: 'typography', gradient: 'gradients', shadow: 'shadows', background: 'backgrounds' };
   let revision = 0;
+  const returnKey = 'design-library-return';
+  let previousResult;
+  try { previousResult = JSON.parse(sessionStorage.getItem(returnKey)); } catch {}
+  const expanded = new Set();
+
+  function load(src) {
+    if (!scripts.has(src)) {
+      scripts.set(src, new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => {
+          scripts.delete(src);
+          script.remove();
+          reject(new Error(src));
+        };
+        document.head.append(script);
+      }));
+    }
+    return scripts.get(src);
+  }
 
   function element(tag, value) {
     const node = document.createElement(tag);
@@ -20,114 +46,210 @@
     return node;
   }
 
-  function anchor(label, href) {
-    const item = element('a', label);
-    item.href = href;
-    return item;
-  }
-
-  function stringersRoute(params) {
-    return `stringers/index.html#${new URLSearchParams(params)}`;
-  }
-
-  function loadStringers() {
-    return stringersCatalog ??= new Promise(resolve => {
-      const script = element('script');
-      script.src = 'stringers/data/catalog.js';
-      script.onload = () => resolve(window.STRINGERS_CATALOG);
-      script.onerror = () => {
-        stringersCatalog = undefined;
-        resolve(null);
-      };
-      document.head.append(script);
-    });
-  }
-
-  function showShortcuts(catalog) {
-    if (!catalog?.groups?.length) return;
-    stringersLinks.replaceChildren(...catalog.groups.map(group => {
-      const item = element('li');
-      item.append(anchor(group.label, stringersRoute({ group: group.id })));
-      return item;
-    }));
-  }
-
-  function matches(words, values) {
-    const searchable = values.flat().filter(Boolean).join(' ').toLowerCase();
-    return words.every(word => searchable.includes(word));
-  }
-
-  function showGroup(name, rows, allUrl) {
+  function showGroup(group, name, rows, target) {
     if (!rows.length) return;
-    const group = element('section');
+    group.hidden = false;
     group.className = 'overview-result-group';
     const list = element('ul');
-    for (const row of rows.slice(0, 6)) {
+    const append = row => {
       const item = element('li');
-      const link = anchor(row.title, row.url);
+      const link = element('a', row.title);
+      link.href = row.url;
       link.append(element('span', row.label));
       item.append(link);
       list.append(item);
+    };
+    const open = !target && expanded.has(name);
+    (open ? rows : rows.slice(0, 6)).forEach(append);
+    group.append(element('h2', name), list);
+    if (!open && rows.length > 6) {
+      const more = element(target ? 'a' : 'button', `查看全部 ${rows.length} 项`);
+      more.className = 'overview-result-more';
+      if (target) more.href = target;
+      else more.onclick = () => {
+        expanded.add(name);
+        rows.slice(6).forEach(append);
+        more.remove();
+        list.children[6].firstChild.focus();
+      };
+      group.append(more);
     }
-    const more = anchor(`查看全部 ${rows.length} 项`, allUrl);
-    more.className = 'overview-result-more';
-    group.append(element('h2', name), list, more);
-    groups.append(group);
+  }
+
+  function previews(matches, query) {
+    const { glass, shaders, projects } = window.libraryPreviews;
+    const from = new URLSearchParams({ from: 'search', q: query });
+    const components = glass.filter(row => matches(['玻璃组件', 'Liquid Glass', ...row]))
+      .map(([id, title]) => ({ title, label: '交互预览', url: `liquid-glass/index.html?${from}#${id}` }));
+    const tools = shaders.filter(row => matches(['着色器 WebGL', ...row]))
+      .map(([id, , title]) => ({ title, label: '着色器', url: `resources/index.html?tab=shaders&asset=${id}&${from}` }));
+    for (const title of projects) {
+      if (matches(['开源设计', title])) {
+        tools.push({ title, label: '开源设计', url: `resources/index.html?tab=open-source-designs&asset=${encodeURIComponent(title)}&${from}` });
+      }
+    }
+    return { components, tools };
+  }
+
+  function search(query, version) {
+    const words = query.toLowerCase().split(/\s+/);
+    function matches(values) {
+      const text = values.flat().filter(Boolean).join(' ').toLowerCase();
+      return words.every(word => text.includes(word));
+    }
+    const { components, tools } = previews(matches, query);
+    const styles = [], resources = [], applications = [], failed = [];
+    const from = new URLSearchParams({ q: query, from: 'search' });
+    const origin = previousResult?.hash === location.hash ? previousResult : null;
+    previousResult = null;
+    try { sessionStorage.removeItem(returnKey); } catch {}
+    expanded.clear();
+    if (Array.isArray(origin?.expanded)) origin.expanded.forEach(name => expanded.add(name));
+    // Each catalogue owns its section. A late response must not replace a focused result.
+    const slots = Array.from({ length: 4 }, () => {
+      const slot = element('section');
+      slot.hidden = true;
+      return slot;
+    });
+    groups.replaceChildren(...slots);
+    count.textContent = '正在搜索素材…';
+    showGroup(slots[3], '玻璃组件', components);
+    let waiting = 2;
+    function finish() {
+      if (--waiting || version !== revision) return;
+      const total = styles.length + resources.length + tools.length + applications.length + components.length;
+      const message = total ? `找到 ${total.toLocaleString('zh-CN')} 项素材` : '没有符合条件的素材，试试更短的关键词。';
+      count.textContent = failed.length && !total ? '' : message;
+      if (failed.length) {
+        const retry = element('button', '重试');
+        retry.type = 'button';
+        retry.onclick = route;
+        count.append(` ${failed.join('、')} 目录未能加载。`, retry);
+      }
+      if (origin) {
+        const link = [...groups.querySelectorAll('a')].find(row => row.href === origin.href);
+        link?.focus({ preventScroll: true });
+        if (link) window.scrollTo({ top: origin.scroll, behavior: 'instant' });
+      }
+    }
+    load('stylekit/assets/public-catalog.js').then(() => {
+      if (version !== revision) return;
+      const { assets, scenarios } = window.STYLEKIT_PUBLIC_CATALOG;
+      const names = new Map(scenarios);
+      for (const item of assets) {
+        const tab = resourceTabs[item.kind];
+        const label = labels[item.kind] || '网页素材';
+        if (!matches([item.id, item.name, item.nameZh, item.description, label, item.tags,
+                      (item.scenarios || []).map(id => names.get(id)), tab ? '设计资源' : '网页设计'])) continue;
+        if (tab) {
+          resources.push({ title: item.nameZh, label, url: `resources/index.html?tab=${tab}&asset=${encodeURIComponent(item.id)}&${from}` });
+        } else {
+          styles.push({ title: item.nameZh, label, url: `#library/${item.kind}/${item.id}?${from}` });
+        }
+      }
+    }).catch(() => failed.push('StyleKit')).finally(() => {
+      if (version !== revision) return;
+      showGroup(slots[0], '网页设计', styles);
+      showGroup(slots[2], '设计资源', [...resources, ...tools]);
+      finish();
+    });
+
+    load('stringers/data/catalog.js').then(() => {
+      if (version !== revision) return;
+      const catalog = window.STRINGERS_CATALOG;
+      const labels = new Map(catalog.groups.map(group => [group.id, group.label]));
+      for (const entry of catalog.entries) {
+        const label = labels.get(entry.group);
+        const facts = (entry.facts || []).flatMap(group => [group.title, ...group.rows.flatMap(row => [row.label, row.value])]);
+        if (!matches(['应用设计', entry.id, entry.title, entry.description, entry.format, label, entry.tags, facts])) continue;
+        const params = new URLSearchParams({ group: entry.group, q: query, asset: entry.id, from: 'search' });
+        applications.push({ title: entry.title, label, url: `stringers/index.html#${params}` });
+      }
+    }).catch(() => failed.push('Stringers')).finally(() => {
+      if (version !== revision) return;
+      showGroup(slots[1], '应用设计', applications, `stringers/index.html#${from}`);
+      finish();
+    });
+    window.revealLibraryView(results);
   }
 
   async function route() {
     const version = ++revision;
-    if (overview.hidden) return;
-    const query = (location.hash.startsWith('#search?')
-      ? new URLSearchParams(location.hash.slice(8)).get('q') || '' : '').trim();
-    input.value = query;
-    results.hidden = !query;
-    shelves.hidden = Boolean(query);
-    if (query) {
-      count.textContent = '正在搜索 StyleKit 和 Stringers…';
-      groups.replaceChildren();
+    const home = !location.hash || location.hash === '#overview' || location.hash.startsWith('#search?');
+    const next = home ? 'home' : 'stylekit';
+    for (const item of document.querySelectorAll('[data-library-nav]')) {
+      if (item.dataset.libraryNav === next) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
     }
-    const stringers = await loadStringers();
+    status.hidden = true;
+    overview.hidden = !home;
+    get('home').hidden = home;
+    if (home) {
+      window.cancelStyleKitDetail?.();
+      const query = location.hash.startsWith('#search?')
+        ? (new URLSearchParams(location.hash.slice(8)).get('q') || '').trim().slice(0, 160) : '';
+      document.title = query ? `${query} · 搜索设计素材` : 'UI 风格模板库';
+      input.value = query;
+      results.hidden = !query;
+      shelves.hidden = Boolean(query);
+      window.scrollTo(0, 0);
+      if (query) search(query, version);
+      else if (version > 1) window.revealLibraryView(shelves);
+      return;
+    }
+
+    if (!window.renderStyleKit) {
+      status.hidden = false;
+      status.textContent = '正在读取网页设计目录…';
+      get('home').hidden = true;
+      try {
+        await Promise.all([load('stylekit/assets/public-catalog.js'), load('stylekit/assets/offline-showcases.js')]);
+        await load('stylekit/catalog.js');
+      } catch {
+        if (version === revision) {
+          status.textContent = '网页设计目录暂时无法加载。';
+          const retry = element('button', '重新加载');
+          retry.onclick = route;
+          status.append(retry);
+        }
+        return;
+      }
+    }
     if (version !== revision) return;
-    showShortcuts(stringers);
-    if (!query) return;
-    const words = query.toLowerCase().split(/\s+/);
-    const styles = window.STYLEKIT_PUBLIC_CATALOG.assets
-      .filter(asset => matches(words, [asset.id, asset.name, asset.nameZh, asset.description, stylekitLabels[asset.kind], asset.tags]))
-      .map(asset => ({
-        title: asset.nameZh,
-        label: stylekitLabels[asset.kind] || 'StyleKit 素材',
-        url: `#library/${asset.kind}/${asset.id}?${new URLSearchParams({ q: query, from: 'search' })}`,
-      }));
-    const labels = new Map(stringers?.groups.map(group => [group.id, group.label]));
-    const imported = (stringers?.entries || [])
-      .filter(entry => {
-        const facts = (entry.facts || []).flatMap(group => [
-          group.title,
-          ...group.rows.map(row => `${row.label} ${row.value}`),
-        ]);
-        return matches(words, [entry.id, entry.title, entry.description, labels.get(entry.group), entry.tags, facts]);
-      })
-      .map(entry => ({
-        title: entry.title, label: labels.get(entry.group),
-        url: stringersRoute({ group: entry.group, q: query, asset: entry.id }),
-      }));
-    const total = styles.length + imported.length;
-    const message = total ? `找到 ${total} 项素材` : '没有符合条件的素材。试试更短的关键词。';
-    count.textContent = stringers ? message : `${message} Stringers 目录暂时无法加载。`;
-    showGroup('Stringers', imported, stringersRoute({ q: query }));
-    showGroup('StyleKit', styles, `#library/all?${new URLSearchParams({ q: query })}`);
-    window.revealLibraryView(results);
+    status.hidden = true;
+    get('home').hidden = false;
+    window.renderStyleKit();
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
     const query = input.value.trim();
-    location.hash = query ? `search?${new URLSearchParams({ q: query })}` : 'overview';
+    const hash = query ? `#search?${new URLSearchParams({ q: query })}` : '#overview';
+    if (location.hash === hash) route();
+    else location.hash = hash;
   });
-  document.getElementById('library-search-clear').addEventListener('click', () => {
+  function clear() {
+    input.value = '';
     location.hash = 'overview';
     input.focus();
+  }
+  get('library-search-clear').addEventListener('click', clear);
+  input.addEventListener('search', () => { if (!input.value) clear(); });
+  groups.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    previousResult = { href: link.href, hash: location.hash, scroll: scrollY, expanded: [...expanded] };
+    try { sessionStorage.setItem(returnKey, JSON.stringify(previousResult)); } catch {}
+  });
+  document.addEventListener('keydown', event => {
+    if (overview.hidden || event.isComposing) return;
+    if (event.key === 'Escape' && document.activeElement === input) clear();
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        !event.target.closest('input,textarea,select,[contenteditable]')) {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    }
   });
   addEventListener('hashchange', route);
   route();

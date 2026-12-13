@@ -22,7 +22,7 @@ def check(browser, home, width):
     page.get_by_role('navigation', name='全站').get_by_role('link', name='设计资源', exact=True).click()
     expect(page.get_by_role('heading', name='设计资源库')).to_be_visible()
     expect(page.get_by_role('navigation', name='全站').get_by_role('link')).to_have_text(
-        ['首页', 'StyleKit', 'Stringers', '设计资源', 'Liquid Glass']
+        ['首页', '网页设计', '应用设计', '设计资源', '玻璃组件']
     )
     expect(page.get_by_role('link', name='StyleKit 开源仓库')).to_have_attribute('href', 'https://github.com/AnxForever/stylekit')
     tabs = page.locator('.resource-tabs')

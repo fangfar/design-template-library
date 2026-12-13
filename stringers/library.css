@@ -1,16 +1,10 @@
 .stringers-library {
-  --catalog-soft: #f2f0eb;
-  --catalog-accent: #64563f;
-  --catalog-inset: #ece8df;
-  --catalog-preview: #e8e4dc;
-  --catalog-display: Georgia, "Songti SC", "Noto Serif CJK SC", SimSun, serif;
-  padding-block: clamp(30px, 5vw, 70px) 32px;
-}
-:root[data-tone="dark"] .stringers-library {
-  --catalog-soft: #242321;
-  --catalog-accent: #dbccab;
-  --catalog-inset: #37342e;
-  --catalog-preview: #35332f;
+  --catalog-soft: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  --catalog-accent: var(--accent);
+  --catalog-inset: var(--selected);
+  --catalog-preview: var(--paper);
+  --catalog-display: var(--serif);
+  padding-block: 32px;
 }
 .sr-only {
   position: absolute;
@@ -29,11 +23,11 @@
   justify-content: space-between;
   align-items: end;
   gap: 18px 36px;
-  margin-bottom: clamp(22px, 4vw, 48px);
+  margin-bottom: 22px;
 }
 .stringers-intro h1, .stringers-detail h1 {
-  font: 600 clamp(2.25rem, 5vw, 4.5rem)/1.08 var(--catalog-display);
-  letter-spacing: -.055em;
+  font: 500 clamp(1.85rem, 3.4vw, 2.75rem)/1.25 var(--catalog-display);
+  letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
 .stringers-intro p, .stringers-detail-description {
@@ -51,9 +45,8 @@
 .stringers-totals div { display: grid; gap: 2px; }
 .stringers-totals dt { font-size: .82rem; }
 .stringers-totals dd {
-  grid-row: 1;
   margin: 0;
-  font: 600 1.7rem/1.1 var(--catalog-display);
+  font: 500 1.5rem/1.25 var(--catalog-display);
   color: var(--ink);
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -62,11 +55,11 @@
   grid-template-columns: clamp(132px, 17vw, 220px) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   align-items: start;
-  column-gap: clamp(20px, 4vw, 55px);
-  padding-top: clamp(16px, 3vw, 30px);
+  column-gap: clamp(20px, 3vw, 40px);
+  padding-top: 20px;
   border-top: 1px solid var(--line);
 }
-.stringers-sidebar { grid-column: 1; grid-row: 1 / -1; }
+.stringers-sidebar { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 92px; }
 .stringers-results, .stringers-controls { grid-column: 2; }
 .stringers-sidebar h2 { font-size: .82rem; color: var(--muted); margin: 0 10px 8px; }
 #stringers-groups { display: grid; gap: 4px; }
@@ -91,8 +84,8 @@
   white-space: nowrap;
 }
 .stringers-group:hover { background: var(--catalog-soft); }
-.stringers-group[aria-current] { color: var(--ink); background: var(--catalog-inset); font-weight: 700; }
-.stringers-controls { display: flex; gap: 8px; }
+.stringers-group[aria-current] { color: var(--accent); background: var(--catalog-inset); font-weight: 600; }
+.stringers-controls { display: flex; gap: 8px; flex-wrap: wrap; }
 .stringers-search, .stringers-availability {
   display: flex;
   align-items: center;
@@ -138,13 +131,13 @@
   padding: 12px;
   min-width: 0;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 13px;
   background: var(--panel);
   color: var(--ink);
   text-decoration: none;
 }
 .stringers-card:hover { border-color: var(--catalog-accent); }
-.stringers-card-title { font: 600 1.25rem/1.18 var(--catalog-display); overflow-wrap: anywhere; }
+.stringers-card-title { font: 500 1.25rem/1.32 var(--catalog-display); overflow-wrap: anywhere; }
 .stringers-card p, .stringers-card-meta { font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
 .stringers-card p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .stringers-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-top: auto; }
@@ -174,8 +167,9 @@
 }
 .stringers-action:hover { border-color: var(--catalog-accent); background: var(--catalog-soft); }
 .stringers-action-primary { background: var(--catalog-inset); border-color: var(--catalog-inset); color: var(--ink); font-weight: 650; }
-#stringers-clear, #stringers-more { margin-top: 14px; }
-.stringers-bundle { margin-top: 14px; }
+.stringers-controls #stringers-clear { color: var(--accent); }
+#stringers-more { display: block; margin: 20px auto 0; }
+.stringers-bundle { color: var(--accent) }
 .stringers-credit {
   display: flex;
   flex-wrap: wrap;
@@ -302,7 +296,17 @@
 .stringers-media-viewport iframe {
   block-size: clamp(280px, 55dvh, 520px);
 }
+@media (max-width: 780px), (max-height: 550px) {
+  .stringers-sidebar { position: static }
+}
 @media (max-width: 740px) {
+  .stringers-library { padding-top: 22px }
+  .stringers-intro { margin-bottom: 14px; gap: 8px }
+  .stringers-intro p { margin-top: 5px }
+  .stringers-totals { display: none }
+  .stringers-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto }
+  .stringers-controls #stringers-clear { grid-column: 1 / -1; justify-self: start; min-height: 36px; padding-block: 3px }
+  .stringers-layout { padding-top: 14px }
   .stringers-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 12px; }
   .stringers-sidebar, .stringers-results, .stringers-controls { grid-column: 1; grid-row: auto; }
   .stringers-results-head { margin-top: 6px; }
@@ -311,7 +315,7 @@
   .stringers-group { display: grid; align-content: center; justify-content: start; gap: 2px; border: 1px solid var(--line); padding: 6px 9px; font-size: .84rem; }
   .stringers-group-count { font-size: .74rem; line-height: 1; }
   .stringers-group[aria-current] { border-color: var(--catalog-inset); }
-  .stringers-bundle { margin-top: 7px; min-height: 44px; }
+  .stringers-sidebar h2 { display: none }
 }
 @media (max-width: 560px) {
   .stringers-intro p { font-size: .91rem; }
@@ -327,7 +331,7 @@
   .stringers-search kbd { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .stringers-group, .stringers-action, .stringers-card { transition: background-color 150ms ease, border-color 150ms ease, translate 170ms var(--ui-ease-out); }
+  .stringers-group, .stringers-action, .stringers-card { transition: background-color 240ms ease, border-color 180ms ease, color 240ms ease, translate 170ms var(--ui-ease-out); }
   .stringers-card:active, .stringers-action:active { translate: 0 1px; }
   [data-feedback] { animation: stringers-feedback 220ms var(--ui-ease-out); }
   @keyframes stringers-feedback { from { opacity: .55; translate: 0 2px; } to { opacity: 1; translate: 0 0; } }

@@ -1,7 +1,5 @@
 (() => {
   const assets = window.StyleKitAssets;
-  const root = document.documentElement;
-  const themeKey = 'ui-style-tone';
   const get = id => document.getElementById(id);
   const repo = 'https://github.com/AnxForever/stylekit';
   const tree = `${repo}/blob/d5c1139f3ed72115594ccc2bc8f78993e08b6512/`;
@@ -62,8 +60,9 @@
       try {
         await navigator.clipboard.writeText(code);
         button.textContent = '已复制';
+        button.dataset.feedback = '';
         clearTimeout(timer);
-        timer = setTimeout(() => { button.textContent = label; }, 1200);
+        timer = setTimeout(() => { delete button.dataset.feedback; button.textContent = label; }, 1200);
       } catch {
         copyFallback(code);
       }
@@ -206,15 +205,19 @@
       const value = filterParams.get(key);
       control.value = [...control.options].some(option => option.value === value) ? value : fallback;
     }
+    const reset = make('button', 'reset-filters', '清除筛选');
+    reset.type = 'button';
     const grid = make('div', 'resource-grid');
     if (section === 'typography') grid.style.setProperty('--font-preview-size', fontSize.value);
     controls.append(field('搜索资源', search), field('分类', category));
     if (section === 'gradients') controls.append(field('渐变类型', type));
     if (section === 'typography') controls.append(field('预览字号', fontSize));
+    controls.append(reset);
     results.append(grid);
 
     function filter() {
       const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      reset.hidden = !words.length && category.value === 'all' && type.value === 'all';
       const filtered = items.filter(item => {
         const terms = [item.id, item.name, item.nameZh, item.category, item.heading?.family, item.body?.family, ...(item.tags || []), ...(item.mood || [])].join(' ').toLowerCase();
         return (category.value === 'all' || item.category === category.value) &&
@@ -232,13 +235,28 @@
       if (category.value !== 'all') query.set('category', category.value);
       if (section === 'gradients' && type.value !== 'all') query.set('type', type.value);
       if (section === 'typography' && fontSize.value !== '1.6rem') query.set('size', fontSize.value);
+      if (filterParams.get('from') === 'search') {
+        query.set('from', 'search');
+        query.set('q', filterParams.get('q') || '');
+      }
       history.replaceState(history.state, '', `?${query}`);
     }
 
-    search.oninput = () => {
+    reset.onclick = () => {
+      search.value = '';
+      category.value = type.value = 'all';
       filter();
       saveFilters();
+      search.focus();
+      window.revealLibraryView(grid);
     };
+    function updateSearch(event) {
+      if (event.isComposing) return;
+      filter();
+      saveFilters();
+    }
+    search.addEventListener('input', updateSearch);
+    search.addEventListener('compositionend', updateSearch);
     category.onchange = type.onchange = () => {
       filter();
       saveFilters();
@@ -251,45 +269,107 @@
     filter();
   }
 
-  const theme = get('appearance');
-  try { if (localStorage.getItem(themeKey) === 'dark') root.dataset.tone = 'dark'; } catch {}
-  theme.setAttribute('aria-pressed', root.dataset.tone === 'dark');
-  theme.onclick = () => {
-    const tone = root.dataset.tone === 'dark' ? 'light' : 'dark';
-    root.dataset.tone = tone;
-    theme.setAttribute('aria-pressed', tone === 'dark');
-    try { localStorage.setItem(themeKey, tone); } catch {}
-  };
-
   const tabs = [...document.querySelectorAll('[data-section]')];
-  const requested = new URLSearchParams(location.search).get('tab') || location.hash.slice(1);
-  const active = tabs.find(tab => tab.dataset.section === requested) || tabs[0];
-  const section = active.dataset.section;
-  active.setAttribute('aria-current', 'page');
-  get('section-title').textContent = active.textContent;
+
+  const session = new Map();
   const source = get('section-source');
-  if (section === 'shaders') {
-    source.href = 'https://github.com/paper-design/shaders';
-    source.textContent = 'Paper Shaders 开源仓库';
-    const shader = make('script');
-    results.textContent = '载入着色器…';
-    shader.src = 'assets/shaders.js';
-    shader.onload = () => {
-      results.replaceChildren();
-      window.renderStyleKitShaders(results, copyButton);
-    };
-    shader.onerror = () => { results.textContent = '无法加载预览。可从上方仓库打开着色器和文档。'; };
-    document.head.append(shader);
-  } else if (section === 'open-source-designs') {
-    source.href = `${tree}lib/resources/open-source-designs.ts`;
-    const grid = make('div', 'resource-grid projects');
-    grid.append(...assets.openSourceDesignSites.map(projectCard));
-    results.append(grid);
-    count.textContent = `${assets.openSourceDesignSites.length} 个项目`;
-  } else {
-    source.href = `${tree}lib/${section}/index.ts`;
-    renderGallery(section);
+  let active, releaseShader, shaderReady;
+  let version = 0;
+
+  function loadShaders() {
+    if (!shaderReady) {
+      shaderReady = new Promise((resolve, reject) => {
+        const script = make('script');
+        script.src = 'assets/shaders.js';
+        script.onload = resolve;
+        script.onerror = () => {
+          shaderReady = null;
+          reject(new Error('Shader preview unavailable'));
+        };
+        document.head.append(script);
+      });
+    }
+    return shaderReady;
   }
-  source.hidden = false;
-  window.revealLibraryView(document.querySelector('.resource-section'));
+
+  async function route() {
+    const revision = ++version;
+    releaseShader?.();
+    releaseShader = null;
+    visibleFonts.disconnect();
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('tab') || location.hash.slice(1);
+    active = tabs.find(tab => tab.dataset.section === requested) || tabs[0];
+    const section = active.dataset.section;
+    for (const tab of tabs) {
+      if (tab === active) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    document.title = `${active.textContent} · 设计资源库`;
+    get('section-title').textContent = active.textContent;
+    source.hidden = false;
+    source.textContent = '在 GitHub 查看数据';
+    controls.replaceChildren();
+    count.textContent = '';
+    results.replaceChildren();
+    if (section === 'shaders') {
+      source.href = 'https://github.com/paper-design/shaders';
+      source.textContent = 'Paper Shaders 开源仓库';
+      results.textContent = '载入着色器…';
+      try {
+        await loadShaders();
+        if (revision !== version) return;
+        results.replaceChildren();
+        releaseShader = window.renderStyleKitShaders(results, copyButton, params.get('asset'));
+      } catch {
+        if (revision !== version) return;
+        results.textContent = '无法加载预览。';
+        const retry = make('button', '', '重试');
+        retry.onclick = route;
+        results.append(retry);
+      }
+    } else if (section === 'open-source-designs') {
+      source.href = `${tree}lib/resources/open-source-designs.ts`;
+      const grid = make('div', 'resource-grid projects');
+      const sites = [...assets.openSourceDesignSites];
+      const target = params.get('asset');
+      if (target) sites.sort((a, b) => Number(b.name === target) - Number(a.name === target));
+      grid.append(...sites.map(projectCard));
+      results.append(grid);
+      count.textContent = `${sites.length} 个项目`;
+    } else {
+      source.href = `${tree}lib/${section}/index.ts`;
+      renderGallery(section);
+    }
+    if (revision > 1) window.revealLibraryView(results);
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (tab === active) return;
+      session.set(active.dataset.section, location.search || active.search);
+      const next = new URLSearchParams(session.get(tab.dataset.section) || tab.search);
+      const current = new URLSearchParams(location.search);
+      if (current.get('from') === 'search') {
+        next.set('from', 'search');
+        next.set('q', current.get('q') || '');
+      }
+      history.pushState(null, '', `?${next}`);
+      route();
+    });
+  }
+  addEventListener('popstate', route);
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+        event.target.closest('input,select,textarea,[contenteditable]')) return;
+    const input = controls.querySelector('input[type=search]');
+    if (input) {
+      event.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
+  route();
 })();

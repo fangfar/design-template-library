@@ -30,13 +30,6 @@ const BLOCKS = {
 }
 
 const GUIDES = ['项目简介', '安装', '整页搭建', 'AI 与技能']
-const THEME_KEY = 'ui-style-tone'
-
-function rememberedTone() {
-  try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light' }
-  catch { return 'light' }
-}
-
 function Inline({ text }) {
   return text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g).map((part, index) => {
     if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>
@@ -90,6 +83,11 @@ function Samples({ page, size, setSize, tone }) {
   const [demo, setDemo] = useState(page.hero)
   const [quick, setQuick] = useState(false)
   const frame = useRef(null)
+  function resize(next, event) {
+    if (next === size) return
+    setSize(next)
+    if (event.detail && frame.current) window.revealLibraryView(frame.current)
+  }
   const variants = page.blocks.filter(block => block.type === 'demo')
 
   function syncFrame() {
@@ -107,8 +105,8 @@ function Samples({ page, size, setSize, tone }) {
         </select>
       </label>
       <div className="choices" role="group" aria-label="预览宽度">
-        <button type="button" aria-pressed={size === 'desktop'} onClick={() => setSize('desktop')}>桌面</button>
-        <button type="button" aria-pressed={size === 'mobile'} onClick={() => setSize('mobile')}>手机</button>
+        <button type="button" aria-pressed={size === 'desktop'} onClick={event => resize('desktop', event)}>桌面</button>
+        <button type="button" aria-pressed={size === 'mobile'} onClick={event => resize('mobile', event)}>手机</button>
         {page.tempo && <button type="button" aria-pressed={quick} onClick={() => setQuick(!quick)}>快速动效</button>}
       </div>
     </div>
@@ -159,37 +157,37 @@ function Resources() {
 function Reference() {
   const pageFromHash = () => CATALOG.find(page => `#${page.slug}` === location.hash) || CATALOG.find(page => page.slug === 'card')
   const [page, setPage] = useState(pageFromHash)
-  const [tone, setTone] = useState(rememberedTone)
+  const [tone, setTone] = useState(document.documentElement.dataset.tone)
   const [size, setSize] = useState(() => matchMedia('(max-width: 740px)').matches ? 'mobile' : 'desktop')
 
   useEffect(() => {
     function route() {
       if (location.hash !== '#glass-guides') setPage(pageFromHash())
+      else document.getElementById('glass-guides')?.scrollIntoView()
     }
+    if (location.hash === '#glass-guides') route()
     window.addEventListener('hashchange', route)
     return () => window.removeEventListener('hashchange', route)
   }, [])
   useEffect(() => {
-    document.documentElement.dataset.tone = tone
-    try { localStorage.setItem(THEME_KEY, tone) } catch {}
-  }, [tone])
+    const sync = () => setTone(document.documentElement.dataset.tone)
+    window.addEventListener('librarytone', sync)
+    sync()
+    return () => window.removeEventListener('librarytone', sync)
+  }, [])
+  useEffect(() => {
+    const title = document.getElementById('component-title')
+    window.revealLibraryView(title.parentElement)
+    if (title.getBoundingClientRect().top < document.querySelector('.library-top').offsetHeight) {
+      title.scrollIntoView({ block: 'start' })
+    }
+  }, [page])
 
   const [label, description] = BLOCKS[page.slug]
   const activeLink = item => item.slug === page.slug ? 'true' : undefined
   return <>
-    <header className="top library-top"><div className="wrap top-inner">
-      <a className="brand" href="../index.html"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
-      <nav aria-label="全站">
-        <a href="../index.html">首页</a>
-        <a href="../index.html#library/style">StyleKit</a>
-        <a href="../stringers/index.html">Stringers</a>
-        <a href="../resources/index.html">设计资源</a>
-        <a href="index.html" aria-current="page">Liquid Glass</a>
-      </nav>
-      <button className="theme-switch" type="button" aria-pressed={tone === 'dark'} onClick={() => setTone(tone === 'dark' ? 'light' : 'dark')}>深色</button>
-    </div></header>
-    <main className="wrap glass-page">
-      <div className="glass-hero"><h1>Liquid Glass</h1><p>试用 {CATALOG.length} 项玻璃组件与动效。观察折射、回弹和状态变化，展开示例源码即可复用。</p><a className="back" href="#glass-guides">复用指南与资料 ↓</a></div>
+    <main id="main" className="wrap glass-page">
+      <div className="glass-hero"><h1>Liquid Glass</h1><p>试用 {CATALOG.length} 项玻璃组件与动效，切换设备宽度，查看示例源码。</p><a className="back" href="#glass-guides">复用指南与资料 ↓</a></div>
       <div className="glass-picker-mobile">
         <label htmlFor="glass-component"><span>选择组件</span><select id="glass-component" value={page.slug} onChange={event => { location.hash = event.target.value }}>
           {CATALOG.map(item => <option key={item.slug} value={item.slug}>{BLOCKS[item.slug][0]} · {item.name}</option>)}

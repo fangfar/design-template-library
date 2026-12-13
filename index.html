@@ -3,38 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="搜索 StyleKit 和 Stringers 的风格、页面模板、交互动效与设计素材。">
+  <meta name="description" content="搜索网页模板、应用案例、交互动效、配色与玻璃组件，查看预览和源代码。">
   <title>UI 风格模板库</title>
+  <meta name="theme-color" content="#FAF6EF">
+  <script src="motion.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="stylekit/catalog.css">
   <link rel="stylesheet" href="library-home.css">
-  <script defer src="motion.js"></script>
-  <script defer src="stylekit/assets/public-catalog.js"></script>
-  <script defer src="stylekit/assets/offline-showcases.js"></script>
-  <script defer src="stylekit/catalog.js"></script>
+  <script defer src="library-extras.js"></script>
   <script defer src="library-home.js"></script>
 </head>
 <body>
   <header class="top library-top">
     <div class="wrap top-inner">
-      <a class="brand" href="#"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 13.5 30 3 20 29l-7-10-5 5 .5-6Z" fill="currentColor"/><path d="M8.5 18 30 3 13 19" fill="var(--paper)"/></svg>风格模板库</a>
       <nav aria-label="全站">
-        <a href="index.html" data-library-nav="home" aria-current="page">首页</a>
-        <a href="#library/style" data-library-nav="stylekit">StyleKit</a>
-        <a href="stringers/index.html">Stringers</a>
-        <a href="resources/index.html">设计资源</a>
-        <a href="liquid-glass/index.html">Liquid Glass</a>
+        <a href="#overview" title="素材库首页" data-library-nav="home" aria-current="page">首页</a>
+        <a href="#library/style" title="StyleKit · 网站风格与模板" data-library-nav="stylekit">网页设计</a>
+        <a href="stringers/index.html" title="Stringers · 应用与品牌案例" data-library-nav="stringers">应用设计</a>
+        <a href="resources/index.html" title="字体、渐变、纹理与着色器" data-library-nav="resources">设计资源</a>
+        <a href="liquid-glass/index.html" title="Liquid Glass 组件与示例" data-library-nav="glass">玻璃组件</a>
       </nav>
-      <button class="theme-switch" type="button" id="appearance" aria-pressed="false">深色</button>
+      <button class="theme-switch" id="appearance" type="button" aria-pressed="false" aria-label="深色模式">
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap">
     <section id="library-overview" aria-labelledby="overview-title">
       <header class="overview-head">
-        <h1 id="overview-title">设计素材库</h1>
+        <div>
+          <h1 id="overview-title">设计素材库</h1>
+          <p>找网页和应用参考，试配色、组件与动效。</p>
+        </div>
         <form class="overview-search" role="search">
           <label for="library-search" class="visually-hidden">搜索素材库</label>
-          <input id="library-search" name="q" type="search" placeholder="搜索名称、风格或交互动效" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="library-search" name="q" type="search" placeholder="搜风格、模板、资源或组件" maxlength="160" autocomplete="off" enterkeyhint="search">
+          <kbd>/</kbd>
           <button type="submit">搜索</button>
         </form>
       </header>
@@ -42,44 +49,159 @@
         <div class="section-head"><p id="library-search-count" role="status"></p><button type="button" id="library-search-clear">清除搜索</button></div>
         <div id="library-search-groups"></div>
       </section>
-      <div id="library-shelves" class="overview-shelves">
-        <article class="overview-shelf">
-          <a class="shelf-title" href="stringers/index.html"><h2>Stringers</h2><span aria-hidden="true">↗</span></a>
-          <p>浏览移动端 UI 风格、品牌设计、交互动效、付费墙和应用商店案例。</p>
-          <ul class="shelf-links" id="stringers-shelf-links">
-            <li><a href="stringers/index.html">浏览 Stringers 素材</a></li>
-          </ul>
-        </article>
-        <article class="overview-shelf">
-          <a class="shelf-title" href="#library/style"><h2>StyleKit</h2><span aria-hidden="true">↗</span></a>
-          <p>比较网页风格和布局，试用动效，下载页面模板与设计规则。</p>
-          <ul class="shelf-links">
-            <li><a href="#library/style">UI 风格</a></li><li><a href="#library/template">页面模板</a></li><li><a href="#library/animation">动效</a></li>
-          </ul>
-        </article>
-        <article class="overview-shelf overview-shelf-compact">
-          <a class="shelf-title" href="resources/index.html"><h2>设计资源</h2><span aria-hidden="true">↗</span></a>
-          <p>预览和复制字体配对、渐变、阴影、纹理与着色器。</p>
-        </article>
-        <article class="overview-shelf overview-shelf-compact">
-          <a class="shelf-title" href="liquid-glass/index.html"><h2>Liquid Glass</h2><span aria-hidden="true">↗</span></a>
-          <p>试用玻璃组件的折射和回弹，查看示例源码。</p>
-        </article>
+      <div id="library-shelves">
+        <div class="overview-shelves">
+          <article class="overview-shelf">
+            <a class="shelf-title" href="#library/style">
+              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
+                <rect width="280" height="146" fill="#ebd5bf"/>
+                <g class="sample" transform="translate(32 19)">
+                  <rect width="216" height="146" rx="5" fill="#fffaf0"/>
+                  <path d="M0 17h216M15 88h94M15 93h81M15 98h54" stroke="#a68770" stroke-width=".7"/>
+                  <path d="M14 9h17m121 0h10m6 0h10m7 0h16" stroke="#433932" stroke-width="2"/>
+                  <text x="13" y="49" font-family="Georgia,serif" font-size="26" fill="#392a23">Field</text>
+                  <text x="13" y="75" font-family="Georgia,serif" font-size="31" font-style="italic" fill="#392a23">notes.</text>
+                  <rect x="14" y="109" width="38" height="9" rx="4.5" fill="#a2482e"/>
+                  <rect x="121" y="30" width="81" height="99" fill="#efe1c8"/>
+                  <circle cx="172" cy="55" r="17" fill="#dc754f"/>
+                  <path d="m121 93 35-28 22 21 24-10v53h-81" fill="#ab7050"/>
+                  <path d="m121 107 45-19 24 3 12-6v44h-81" fill="#554638"/>
+                </g>
+              </svg>
+              <h2>网页设计</h2><span>StyleKit</span>
+            </a>
+            <ul class="shelf-links">
+              <li><a href="#library/style">UI 风格 <span>151</span></a></li>
+              <li><a href="#library/template">页面模板 <span>42</span></a></li>
+              <li><a href="#library/animation">网页动效 <span>60</span></a></li>
+              <li><a href="#library/palette">配色方案 <span>151</span></a></li>
+              <li><a href="#library/component-pattern">组件模式 <span>35</span></a></li>
+              <li><a href="#library/prompt">设计提示词 <span>15</span></a></li>
+              <li><a href="#library/all">全部网页素材 <span>700</span></a></li>
+            </ul>
+          </article>
+          <article class="overview-shelf">
+            <a class="shelf-title" href="stringers/index.html">
+              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
+                <rect width="280" height="146" fill="#d6dfd1"/>
+                <g class="sample">
+                  <g transform="translate(54 36) rotate(-9 42 62)">
+                    <rect width="86" height="153" rx="15" fill="#34483d"/>
+                    <rect x="32" y="6" width="22" height="3" rx="2" fill="#1c2923"/>
+                    <text x="10" y="31" fill="#f8f5e9" font-family="Georgia,serif" font-size="15">Today</text>
+                    <circle cx="43" cy="73" r="25" fill="none" stroke="#657869" stroke-width="6"/>
+                    <circle cx="43" cy="73" r="25" fill="none" stroke="#dfed96" stroke-width="6" stroke-dasharray="112 50" transform="rotate(-90 43 73)" stroke-linecap="round"/>
+                    <text x="29" y="78" fill="#fffce9" font-family="Georgia,serif" font-size="13">72%</text>
+                  </g>
+                  <g transform="translate(134 15) rotate(8 44 72)">
+                    <rect width="88" height="151" rx="15" fill="#fffdf4" stroke="#627969"/>
+                    <rect x="32" y="6" width="24" height="3" rx="2" fill="#283a29"/>
+                    <text x="10" y="30" fill="#374939" font-family="Georgia,serif" font-size="14">Activity</text>
+                    <rect x="10" y="39" width="68" height="49" rx="7" fill="#edf0de"/>
+                    <path d="M19 79V65m8 14V59m8 20V50m8 29V63m8 16V54m8 25V48m8 31V56" stroke="#638567" stroke-width="5"/>
+                    <path d="M59 79V48" stroke="#c77c52" stroke-width="5"/>
+                    <path d="M12 100h33m-33 6h54" stroke="#698170" stroke-width="2"/>
+                    <rect x="10" y="117" width="68" height="13" rx="6.5" fill="#335240"/>
+                  </g>
+                </g>
+              </svg>
+              <h2>应用设计</h2><span>Stringers</span>
+            </a>
+            <ul class="shelf-links" id="stringers-shelf-links">
+              <li><a href="stringers/index.html#group=styles">UI 风格 <span>301</span></a></li>
+              <li><a href="stringers/index.html#group=brands">品牌设计 <span>300</span></a></li>
+              <li><a href="stringers/index.html#group=motion">交互动效 <span>100</span></a></li>
+              <li><a href="stringers/index.html#group=flows">引导与付费墙 <span>166</span></a></li>
+              <li><a href="stringers/index.html#group=aso">商店页 <span>1,022</span></a></li>
+              <li><a href="stringers/index.html#group=ads">推广视频 <span>840</span></a></li>
+              <li><a href="stringers/index.html#group=tools">设计工具 <span>19</span></a></li>
+            </ul>
+          </article>
+          <article class="overview-shelf">
+            <a class="shelf-title" href="resources/index.html">
+              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
+                <rect width="280" height="146" fill="#e7dbd9"/>
+                <g class="sample">
+                  <g transform="translate(49 24) rotate(-8 48 47)">
+                    <rect width="108" height="99" rx="4" fill="#fff8ed"/>
+                    <text x="11" y="66" font-family="Georgia,serif" font-size="72" fill="#493434">Aa</text>
+                    <path d="M12 78h83m-83 6h62" stroke="#bfa49b" stroke-width="1.5"/>
+                  </g>
+                  <g transform="translate(164 24) rotate(24 0 98)">
+                    <rect width="46" height="98" rx="4" fill="#fff9ed"/>
+                    <path d="M4 4h38v22H4" fill="#a75b45"/><path d="M4 26h38v22H4" fill="#d8846b"/>
+                    <path d="M4 48h38v22H4" fill="#f4bc95"/><circle cx="22" cy="84" r="3" fill="#7e594d"/>
+                  </g>
+                  <g transform="translate(162 32) rotate(-5 0 98)">
+                    <rect width="41" height="98" rx="4" fill="#fffaf4"/>
+                    <path d="M4 4h33v22H4" fill="#383850"/><path d="M4 26h33v22H4" fill="#6e6882"/>
+                    <path d="M4 48h33v22H4" fill="#b2a7bf"/><circle cx="21" cy="84" r="3" fill="#756572"/>
+                  </g>
+                </g>
+              </svg>
+              <h2>设计资源</h2><span>CSS 与代码</span>
+            </a>
+            <ul class="shelf-links">
+              <li><a href="resources/index.html?tab=typography">字体配对 <span>41</span></a></li>
+              <li><a href="resources/index.html?tab=gradients">渐变 <span>65</span></a></li>
+              <li><a href="resources/index.html?tab=shadows">阴影 <span>42</span></a></li>
+              <li><a href="resources/index.html?tab=backgrounds">背景纹理 <span>32</span></a></li>
+              <li><a href="resources/index.html?tab=shaders">着色器 <span>30</span></a></li>
+              <li><a href="resources/index.html?tab=open-source-designs">开源设计 <span>6</span></a></li>
+            </ul>
+          </article>
+          <article class="overview-shelf">
+            <a class="shelf-title" href="liquid-glass/index.html">
+              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
+                <defs>
+                  <linearGradient id="blue" x2=".6" y2="1"><stop stop-color="#879eb8"/><stop offset="1" stop-color="#e9ece7"/></linearGradient>
+                  <linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".68"/><stop offset=".7" stop-color="#ebf0fc" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/></linearGradient>
+                </defs>
+                <rect width="280" height="146" fill="url(#blue)"/>
+                <circle cx="177" cy="55" r="32" fill="#fff3d9"/>
+                <path d="m0 109 62-47 49 30 38-15 46 15 85-40v94H0" fill="#889eb1"/>
+                <path d="m0 122 58-19 58 15 79-41 85 33v36H0" fill="#5d7892"/>
+                <path d="m0 133 94-19 52 8 134-24v48H0" fill="#354f69"/>
+                <g class="sample" stroke="#fff" stroke-opacity=".85">
+                  <rect x="73" y="41" width="134" height="67" rx="34" fill="url(#shine)"/>
+                  <circle cx="172" cy="74" r="28" fill="url(#shine)" stroke-width="2"/>
+                  <path d="M152 67q7-19 27-14" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </g>
+              </svg>
+              <h2>玻璃组件</h2><span>Liquid Glass</span>
+            </a>
+            <ul class="shelf-links">
+              <li><a href="liquid-glass/index.html#button">按钮</a></li>
+              <li><a href="liquid-glass/index.html#tabs">分段选项</a></li>
+              <li><a href="liquid-glass/index.html#switch">开关</a></li>
+              <li><a href="liquid-glass/index.html#slider">滑杆</a></li>
+              <li><a href="liquid-glass/index.html#dialog">对话框</a></li>
+              <li><a href="liquid-glass/index.html#card">全部组件 <span>20</span></a></li>
+              <li><a href="liquid-glass/index.html#glass-guides">安装与复用指南</a></li>
+            </ul>
+          </article>
+        </div>
+        <footer class="overview-footer">
+          <a href="#library/all?saved=1">我的网页收藏</a>
+          <a href="#library/collections">风格合集</a>
+          <a data-theme-link href="https://xvyan.cn/">返回 Xv Yan 官网 ↗</a>
+        </footer>
       </div>
     </section>
-    <div id="home">
+    <p id="catalog-status" role="status" hidden></p>
+    <div id="home" hidden>
       <section id="public-library" aria-labelledby="public-title" hidden>
-        <nav class="catalog-section-nav choices" aria-label="StyleKit 分类">
-          <a href="#library/style">UI 风格</a><a href="#library/template">页面模板</a><a href="#library/animation">动效</a><a href="#library/collections">主题合集</a><a href="#library/all">全部 StyleKit 素材</a>
-        </nav>
         <header class="catalog-heading">
           <div><h1 id="public-title">网页与 UI 设计风格</h1><p id="public-summary"></p></div>
           <dl id="public-totals" class="catalog-totals"></dl>
         </header>
+        <nav class="catalog-section-nav choices" aria-label="StyleKit 分类">
+          <a href="#library/style">UI 风格</a><a href="#library/template">页面模板</a><a href="#library/animation">动效</a><a href="#library/palette">配色</a><a href="#library/collections">合集</a><a href="#library/all">全部素材</a>
+        </nav>
         <div class="catalog-filters">
-          <div class="catalog-search"><input type="search" id="public-search" aria-label="搜索公开素材" placeholder="按名称、关键词或场景搜索"><kbd aria-hidden="true">/</kbd></div>
+          <div class="catalog-search"><input type="search" id="public-search" aria-label="搜索公开素材" placeholder="搜名称、关键词或场景"><kbd aria-hidden="true">/</kbd></div>
           <div id="public-options"></div>
-          <div class="catalog-results-line"><p id="public-count" role="status"></p><label>排序 <select id="public-sort"><option value="recommended">原站顺序</option><option value="name">名称</option></select></label></div>
+          <div class="catalog-results-line"><p id="public-count" role="status"></p><button type="button" id="public-reset" hidden>清除筛选</button><label>排序 <select id="public-sort"><option value="recommended">原站顺序</option><option value="name">名称</option></select></label></div>
         </div>
         <div class="public-grid" id="public-cards"></div>
         <button type="button" id="public-more" hidden>加载更多</button>

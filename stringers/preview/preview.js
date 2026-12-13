@@ -1,22 +1,5 @@
 (() => {
   const get = id => document.getElementById(id);
-  const theme = get('appearance');
-  const themeKey = 'ui-style-tone';
-  let tone = 'light';
-  try { if (localStorage.getItem(themeKey) === 'dark') tone = 'dark'; } catch {}
-
-  function applyTone() {
-    document.documentElement.dataset.tone = tone;
-    theme.setAttribute('aria-pressed', tone === 'dark');
-  }
-
-  applyTone();
-  theme.onclick = () => {
-    tone = tone === 'light' ? 'dark' : 'light';
-    applyTone();
-    try { localStorage.setItem(themeKey, tone); } catch {}
-  };
-
   const query = new URLSearchParams(location.search);
   const entry = window.STRINGERS_CATALOG?.entries.find(item => item.id === query.get('id'));
   const colors = [...new Set((entry?.palette ?? [])

@@ -1,20 +1,6 @@
 (() => {
   const get = id => document.getElementById(id);
 
-  const theme = get('appearance');
-  function setTone(tone) {
-    document.documentElement.dataset.tone = tone;
-    theme.textContent = tone === 'dark' ? '浅色' : '深色';
-    theme.setAttribute('aria-pressed', String(tone === 'dark'));
-  }
-  try { setTone(localStorage.getItem('ui-style-tone') === 'dark' ? 'dark' : 'light'); }
-  catch { setTone('light'); }
-  theme.addEventListener('click', () => {
-    const tone = document.documentElement.dataset.tone === 'dark' ? 'light' : 'dark';
-    setTone(tone);
-    try { localStorage.setItem('ui-style-tone', tone); } catch { /* Theme stays applied on this page. */ }
-  });
-
   const data = window.STRINGERS_CATALOG;
   if (!data?.groups?.length || !Array.isArray(data.entries)) {
     get('stringers-missing').textContent = '素材目录加载失败，可以刷新页面或打开 Stringers 原站。';
@@ -40,7 +26,7 @@
     const facts = (entry.facts || []).flatMap(group => [
       group.title, ...group.rows.flatMap(row => [row.label, row.value]),
     ]);
-    const terms = [entry.id, entry.title, entry.description, entry.format, ...(entry.tags || []),
+    const terms = ['应用设计', entry.id, entry.title, entry.description, entry.format, ...(entry.tags || []),
       groupsById.get(entry.group)?.label, ...facts];
     return [entry.id, terms.join(' ').toLocaleLowerCase('zh-CN')];
   }));
@@ -188,6 +174,7 @@
     const asset = params.get('asset');
     return {
       group: groupsById.has(group) ? group : 'all',
+      origin: params.get('from') === 'search' ? (params.get('origin') || params.get('q'))?.slice(0, 160) : null,
       q: params.get('q')?.slice(0, 160) || '',
       availability: ['local', 'reference'].includes(kind) || (kind === 'archived' && archivedFiles.size) ? kind : 'all',
       shown: Math.min(Math.max(Number.isInteger(shown) ? shown : pageSize, pageSize), entries.length || pageSize),
@@ -195,12 +182,16 @@
     };
   }
 
-  function routeUrl({ group, q, availability: kind, shown, asset }) {
+  function routeUrl({ group, q, availability: kind, shown, asset, origin }) {
     const params = new URLSearchParams({ group });
     if (q) params.set('q', q);
     if (kind !== 'all') params.set('availability', kind);
     if (shown > pageSize) params.set('shown', shown);
     if (asset) params.set('asset', asset);
+    if (origin) {
+      params.set('from', 'search');
+      if (origin !== q) params.set('origin', origin);
+    }
     return `#${params}`;
   }
 
@@ -279,7 +270,7 @@
       && words.every(word => searchIndex.get(entry.id).includes(word)));
   }
 
-  function drawList(route, animate = true) {
+  function drawList(route, animate = true, append = false) {
     if (activeReader) activeReader.abort();
     if (activeUpstream) activeUpstream.abort();
     closeMedia?.();
@@ -312,11 +303,17 @@
       ? `显示 ${counts.format(route.shown)} / ${count} 项`
       : `${count} 项素材`;
     more.hidden = match.length <= route.shown;
-    clear.hidden = Boolean(match.length) || (!route.q && route.availability === 'all');
+    clear.hidden = !route.q && route.availability === 'all';
     if (!match.length) {
       grid.replaceChildren(element('p', 'stringers-empty', route.q || route.availability !== 'all'
         ? '当前分类没有符合条件的素材。试试更短的关键词，或切换到全部素材。'
         : '这一分类提供原站目录入口。'));
+    } else if (append) {
+      const start = grid.childElementCount;
+      for (const card of grid.children) {
+        card.href = routeUrl({ ...route, asset: card.dataset.asset });
+      }
+      grid.append(...match.slice(start, route.shown).map(entry => makeCard(entry, route)));
     } else {
       grid.replaceChildren(...match.slice(0, route.shown).map(entry => makeCard(entry, route)));
     }
@@ -770,11 +767,14 @@
     const url = routeUrl({ ...readRoute(), ...change, shown: pageSize, asset: null });
     if (push) history.pushState(null, '', url);
     else history.replaceState(null, '', url);
-    drawList(readRoute());
+    drawList(readRoute(), !Object.hasOwn(change, 'q'));
   }
 
   input.maxLength = 160;
-  input.addEventListener('input', () => updateFilters({ q: input.value }));
+  input.addEventListener('input', event => {
+    if (!event.isComposing) updateFilters({ q: input.value });
+  });
+  input.addEventListener('compositionend', () => updateFilters({ q: input.value }));
   availability.addEventListener('change', () => updateFilters({ availability: availability.value }, true));
   clear.addEventListener('click', () => {
     updateFilters({ q: '', availability: 'all' });
@@ -783,11 +783,11 @@
   more.addEventListener('click', () => {
     const route = readRoute();
     history.replaceState(null, '', routeUrl({ ...route, shown: route.shown + pageSize }));
-    drawList(readRoute());
+    drawList(readRoute(), false, true);
     grid.children[route.shown]?.focus({ preventScroll: true });
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || catalog.hidden
+    if (event.key !== '/' || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || catalog.hidden
       || event.target.matches?.('input, textarea, [contenteditable]')) return;
     event.preventDefault();
     input.focus();
@@ -804,6 +804,10 @@
     if (asset) history.replaceState({ stringersOrigin: { asset, scrollY } }, '', location.href);
     history.pushState(asset ? { stringersDetail: true } : null, '', anchor.hash);
     render({ scroll: Boolean(asset) || anchor.hasAttribute('data-back') });
+    if (anchor.hasAttribute('data-group') &&
+        document.querySelector('.stringers-controls').getBoundingClientRect().top < document.querySelector('.library-top').offsetHeight) {
+      document.querySelector('.stringers-layout').scrollIntoView({ block: 'start' });
+    }
     if (anchor.hasAttribute('data-back')) input.focus({ preventScroll: true });
   });
   addEventListener('popstate', () => render({ scroll: Boolean(readRoute().asset), restore: true }));

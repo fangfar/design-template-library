@@ -26,9 +26,8 @@
   const options = get('public-options');
   const grid = get('public-cards');
   const sort = get('public-sort');
+  const reset = get('public-reset');
   const more = get('public-more');
-  const appearance = get('appearance');
-  const themeKey = 'ui-style-tone';
   const lookup = new Map(assets.map(asset => [`${asset.kind}/${asset.id}`, asset]));
   const offlineShowcases = new Set(window.STYLEKIT_OFFLINE_SHOWCASES || []);
   const detailFiles = new Map();
@@ -36,11 +35,9 @@
   const storageKey = 'stylekit-public-favorites';
   let saved = new Set();
   try { saved = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')); } catch {}
-  let tone = 'light';
-  try { if (localStorage.getItem(themeKey) === 'dark') tone = 'dark'; } catch {}
   let state;
   let routeVersion = 0;
-  const listPositions = new Map();
+  let listPosition;
 
   function listParameters() {
     const query = new URLSearchParams();
@@ -141,7 +138,7 @@
     const key = `${asset.kind}/${asset.id}`;
     open.dataset.asset = key;
     open.addEventListener('click', () => {
-      listPositions.set(location.hash, { top: scrollY, asset: key });
+      listPosition = { hash: location.hash, top: scrollY, asset: key };
     });
     const image = cover(asset);
     if (image) open.append(image);
@@ -212,8 +209,8 @@
     options.append(row);
   }
 
-  function renderCards(reset = false, append = false) {
-    if (reset) state.visible = 24;
+  function renderCards(restart = false, append = false) {
+    if (restart) state.visible = 24;
     const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const filtered = listAssets().filter(asset =>
       (!state.scenario || asset.scenarios?.includes(state.scenario)) && (!state.type || asset.type === state.type) &&
@@ -224,6 +221,8 @@
     );
     if (sort.value === 'name') filtered.sort((a, b) => a.nameZh.localeCompare(b.nameZh, 'zh-CN'));
     const visible = filtered.slice(0, state.visible);
+    reset.hidden = !(words.length || state.scenario || state.type || state.filterKind || state.tag ||
+                     state.onlySaved || sort.value !== 'recommended');
     if (append) grid.append(...visible.slice(grid.childElementCount).map(card));
     else grid.replaceChildren(...visible.map(card));
     const detailQuery = listParameters();
@@ -231,11 +230,6 @@
     for (const anchor of grid.querySelectorAll('[data-asset]')) {
       anchor.href = `#library/${anchor.dataset.asset}?${detailQuery}`;
     }
-    if (!visible.length) grid.append(button('重置搜索和筛选', () => {
-      history.replaceState(history.state, '', `#library/${state.kind}`);
-      route();
-      search.focus();
-    }));
     get('public-count').textContent = filtered.length ? `已显示 ${visible.length} / ${filtered.length} 项` : '没有符合条件的素材。';
     more.hidden = visible.length >= filtered.length;
   }
@@ -251,6 +245,7 @@
   function showList(kind, query) {
     library.hidden = false;
     detail.hidden = true;
+    detail.replaceChildren();
     get('public-title').textContent = kind === 'style' ? '网页与 UI 设计风格' : names[kind];
     get('public-summary').textContent = descriptions[kind] || '查看原始资料、代码和来源。';
     library.querySelector('.catalog-filters').hidden = kind === 'collections';
@@ -289,6 +284,7 @@
     const wrapper = make('details', 'catalog-snippet');
     const code = make('pre', '', content);
     code.tabIndex = 0;
+    let resetCopy;
     const copy = button('复制', async () => {
       try { await navigator.clipboard.writeText(content); copy.textContent = '已复制'; }
       catch {
@@ -298,6 +294,12 @@
         getSelection().addRange(range);
         copy.textContent = '已选中文本';
       }
+      copy.dataset.feedback = '';
+      clearTimeout(resetCopy);
+      resetCopy = setTimeout(() => {
+        delete copy.dataset.feedback;
+        copy.textContent = '复制';
+      }, 1400);
     });
     wrapper.append(make('summary', '', title), copy, code);
     return wrapper;
@@ -399,6 +401,7 @@
     if (asset.kind === 'style' && asset.swatches?.length) detail.append(swatches(asset.swatches));
     if (asset.kind === 'animation') {
       const frame = make('iframe', 'catalog-animation');
+      frame.onload = syncPreview;
       frame.title = `${asset.nameZh}动效预览`;
       frame.src = `stylekit/animation.html?id=${asset.id}&theme=${document.documentElement.dataset.tone}`;
       detail.append(frame);
@@ -411,62 +414,56 @@
       if (version !== routeVersion) return;
       if (!payload) throw new Error('未找到资料');
       renderData(asset, payload, target);
-      window.revealLibraryView(target);
     } catch {
       if (version === routeVersion) target.textContent = '本地资料读取失败。可通过上方入口查看原始来源。';
     }
   }
 
+  function syncPreview() {
+    const frame = detail.querySelector('.catalog-animation');
+    frame?.contentWindow?.postMessage({
+      type: 'stylekit-display', tone: document.documentElement.dataset.tone,
+    }, location.protocol === 'file:' ? '*' : location.origin);
+  }
+  addEventListener('librarytone', syncPreview);
+
   function route() {
     const version = ++routeVersion;
     const [path, queryString] = location.hash.slice(1).split('?');
     const [section, requested, id] = path.split('/');
-    const isOverview = !path || section === 'overview' || section === 'search';
-    overview.hidden = !isOverview;
-    get('home').hidden = isOverview;
-    for (const item of document.querySelectorAll('[data-library-nav]')) {
-      if (item.dataset.libraryNav === (isOverview ? 'home' : 'stylekit')) item.setAttribute('aria-current', 'page');
-      else item.removeAttribute('aria-current');
-    }
-    if (isOverview) {
-      document.title = 'UI 风格模板库';
-      window.scrollTo(0, 0);
-      window.revealLibraryView(overview);
-      return;
-    }
     const kind = section === 'library' && Object.hasOwn(names, requested) ? requested : 'style';
     const query = new URLSearchParams(queryString);
-    for (const item of library.querySelectorAll('.catalog-section-nav a')) {
-      if (item.hash === `#library/${kind}`) item.setAttribute('aria-current', 'page');
+    const tabs = [...library.querySelectorAll('.catalog-section-nav a')];
+    const current = tabs.find(tab => tab.hash === `#library/${kind}`) || tabs.find(tab => tab.hash === '#library/all');
+    for (const item of tabs) {
+      if (item === current) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     }
     const asset = section === 'library' ? lookup.get(`${kind}/${id}`) : undefined;
     document.title = `${asset?.nameZh || names[kind]} · StyleKit`;
     if (asset) showDetail(asset, version, query);
     else showList(kind, query);
-    const position = !asset && listPositions.get(location.hash);
-    if (position) {
-      window.scrollTo(0, position.top);
+    if (!asset && listPosition?.hash === location.hash) {
+      const position = listPosition;
+      window.scrollTo({ top: position.top, behavior: 'instant' });
       [...grid.querySelectorAll('[data-asset]')].find(item => item.dataset.asset === position.asset)?.focus({ preventScroll: true });
-      listPositions.delete(location.hash);
+      listPosition = null;
     } else window.scrollTo(0, 0);
     window.revealLibraryView(asset ? detail : library);
   }
 
-  function applyTone() {
-    document.documentElement.dataset.tone = tone;
-    appearance.setAttribute('aria-pressed', tone === 'dark');
-  }
-  applyTone();
-  appearance.onclick = () => {
-    tone = tone === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem(themeKey, tone); } catch {}
-    applyTone();
+  reset.onclick = () => {
+    history.replaceState(history.state, '', `#library/${state.kind}`);
+    route();
+    search.focus();
   };
-  search.oninput = () => {
+  function updateSearch(event) {
+    if (event.isComposing) return;
     renderCards(true);
     updateListUrl();
-  };
+  }
+  search.addEventListener('input', updateSearch);
+  search.addEventListener('compositionend', updateSearch);
   sort.onchange = () => {
     renderCards(true);
     updateListUrl();
@@ -480,17 +477,21 @@
     grid.children[previous]?.querySelector('a').focus();
   };
   document.addEventListener('keydown', event => {
-    if (!overview.hidden) return;
+    if (!overview.hidden || event.isComposing) return;
     if (!library.hidden && document.activeElement === search && event.key === 'Escape') {
       search.value = '';
       renderCards(true);
       updateListUrl();
     }
-    if (!library.hidden && event.key === '/' && !event.ctrlKey && !event.metaKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
+    if (!library.hidden && !search.closest('.catalog-filters').hidden && event.key === '/' && !event.ctrlKey && !event.metaKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
       event.preventDefault();
       search.focus();
     }
   });
-  addEventListener('hashchange', route);
-  route();
+  window.renderStyleKit = route;
+  window.cancelStyleKitDetail = () => {
+    routeVersion++;
+    detail.replaceChildren();
+    detail.hidden = library.hidden = true;
+  };
 })();

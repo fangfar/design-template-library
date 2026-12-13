@@ -5,12 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="试用 Liquid Glass 的折射组件，查看原始示例、参数和安装指南。">
   <title>Liquid Glass · UI 风格模板库</title>
+  <meta name="theme-color" content="#FAF6EF">
+  <script src="../motion.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="reference.css">
-  <script defer src="../motion.js"></script>
   <script defer src="assets/reference.js"></script>
 </head>
 <body>
+  <header class="top library-top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 13.5 30 3 20 29l-7-10-5 5 .5-6Z" fill="currentColor"/><path d="M8.5 18 30 3 13 19" fill="var(--paper)"/></svg>风格模板库</a>
+      <nav aria-label="全站">
+        <a href="../index.html" title="素材库首页" data-library-nav="home">首页</a>
+        <a href="../index.html#library/style" title="StyleKit · 网站风格与模板" data-library-nav="stylekit">网页设计</a>
+        <a href="../stringers/index.html" title="Stringers · 应用与品牌案例" data-library-nav="stringers">应用设计</a>
+        <a href="../resources/index.html" title="字体、渐变、纹理与着色器" data-library-nav="resources">设计资源</a>
+        <a href="../liquid-glass/index.html" title="Liquid Glass 组件与示例" data-library-nav="glass" aria-current="page">玻璃组件</a>
+      </nav>
+      <button class="theme-switch" id="appearance" type="button" aria-pressed="false" aria-label="深色模式">
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
   <div id="reference"></div>
   <noscript>启用 JavaScript 后即可浏览组件与试用交互。<a href="upstream.zip">下载原项目资料</a></noscript>
 </body>

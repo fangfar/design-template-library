@@ -5,31 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在风格模板库中浏览 Stringers 的 UI 设计、动效和应用设计参考，预览配色、查阅设计规范与下载开源素材。">
   <title>Stringers 素材 · UI 风格模板库</title>
+  <meta name="theme-color" content="#FAF6EF">
+  <script src="../motion.js"></script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="library.css">
   <script defer src="data/catalog.js"></script>
-  <script defer src="../motion.js"></script>
   <script defer src="library.js"></script>
 </head>
 <body>
-  <header class="top library-top"><div class="wrap top-inner">
-    <a class="brand" href="../index.html"><span aria-hidden="true">Aa</span> UI 风格模板库</a>
-    <nav aria-label="全站">
-      <a href="../index.html">首页</a>
-      <a href="../index.html#library/style">StyleKit</a>
-      <a href="index.html" aria-current="page">Stringers</a>
-      <a href="../resources/index.html">设计资源</a>
-      <a href="../liquid-glass/index.html">Liquid Glass</a>
-    </nav>
-    <button class="theme-switch" id="appearance" type="button" aria-pressed="false">深色</button>
-  </div></header>
+  <header class="top library-top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 13.5 30 3 20 29l-7-10-5 5 .5-6Z" fill="currentColor"/><path d="M8.5 18 30 3 13 19" fill="var(--paper)"/></svg>风格模板库</a>
+      <nav aria-label="全站">
+        <a href="../index.html" title="素材库首页" data-library-nav="home">首页</a>
+        <a href="../index.html#library/style" title="StyleKit · 网站风格与模板" data-library-nav="stylekit">网页设计</a>
+        <a href="../stringers/index.html" title="Stringers · 应用与品牌案例" data-library-nav="stringers" aria-current="page">应用设计</a>
+        <a href="../resources/index.html" title="字体、渐变、纹理与着色器" data-library-nav="resources">设计资源</a>
+        <a href="../liquid-glass/index.html" title="Liquid Glass 组件与示例" data-library-nav="glass">玻璃组件</a>
+      </nav>
+      <button class="theme-switch" id="appearance" type="button" aria-pressed="false" aria-label="深色模式">
+        <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+    </div>
+  </header>
 
-  <main class="wrap stringers-library">
+  <main id="main" class="wrap stringers-library">
     <div id="stringers-catalog">
       <header class="stringers-intro">
         <div>
           <h1>Stringers 素材库</h1>
-          <p>从 UI 风格、动效和应用案例查找灵感，打开或下载可复用的设计文件。</p>
+          <p>按品牌、动效和使用场景查找移动端设计案例。</p>
         </div>
         <dl id="stringers-totals" class="stringers-totals"></dl>
       </header>
@@ -51,10 +57,10 @@
                 <option value="archived" hidden>本机有原版</option>
             </select>
           </label>
+          <button id="stringers-clear" class="stringers-action" type="button" hidden>清除筛选</button>
         </div>
         <aside class="stringers-sidebar">
           <nav id="stringers-groups" aria-label="素材分类"><h2>素材分类</h2></nav>
-          <a class="stringers-action stringers-bundle" id="stringers-bundle" download hidden>下载站内素材包</a>
         </aside>
         <section class="stringers-results" aria-labelledby="stringers-group-title">
           <div class="stringers-results-head">
@@ -65,7 +71,6 @@
             <p id="stringers-result-count" role="status"></p>
           </div>
           <div class="stringers-grid" id="stringers-grid"></div>
-          <button id="stringers-clear" class="stringers-action" type="button" hidden>清除筛选</button>
           <button id="stringers-more" class="stringers-action" type="button" hidden>加载更多</button>
         </section>
       </div>
@@ -75,6 +80,7 @@
     <article id="stringers-detail" class="stringers-detail" hidden></article>
 
     <footer class="stringers-credit" aria-label="来源与授权">
+      <a class="stringers-action stringers-bundle" id="stringers-bundle" download hidden>下载站内素材包</a>
       <span id="stringers-revision">素材来源</span>
       <a href="https://stringers.io/" target="_blank" rel="noopener noreferrer">Stringers 原站 <span aria-hidden="true">↗</span></a>
       <a id="stringers-source" href="https://github.com/komako-workshop/stringers" target="_blank" rel="noopener noreferrer">开源仓库 <span aria-hidden="true">↗</span></a>

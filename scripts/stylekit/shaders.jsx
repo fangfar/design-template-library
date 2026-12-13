@@ -45,9 +45,9 @@ function Parameter({ name, value, options, change }) {
   return typeof value === 'string' ? <label>{name}<ColorInput value={value} label={name} change={change} /></label> : null
 }
 
-function ShaderLab({ copyButton }) {
+function ShaderLab({ copyButton, initialId }) {
   const [category, setCategory] = useState('all')
-  const [entry, setEntry] = useState(SHADER_CATALOG[0])
+  const [entry, setEntry] = useState(() => SHADER_CATALOG.find(item => item.id === initialId) || SHADER_CATALOG[0])
   const [preset, setPreset] = useState(0)
   const [params, setParams] = useState(() => getInitialParams(entry))
   const [nearby, setNearby] = useState(false)
@@ -130,4 +130,8 @@ function ShaderLab({ copyButton }) {
   </>
 }
 
-window.renderStyleKitShaders = (target, copyButton) => createRoot(target).render(<ShaderLab copyButton={copyButton} />)
+window.renderStyleKitShaders = (target, copyButton, initialId) => {
+  const root = createRoot(target)
+  root.render(<ShaderLab copyButton={copyButton} initialId={initialId} />)
+  return () => root.unmount()
+}

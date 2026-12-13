@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>动效预览</title>
   <link rel="stylesheet" href="assets/animation-preview.css">
+  <script>
+    addEventListener('message', event => {
+      if (event.source !== parent || event.data?.type !== 'stylekit-display') return;
+      document.documentElement.dataset.theme = event.data.tone === 'dark' ? 'dark' : 'light';
+    });
+  </script>
   <script defer src="assets/animation-preview.js"></script>
 </head>
 <body><div id="animation"></div></body>
