@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#FFFFFF">
   <script src="motion.js"></script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="stylekit/catalog.css">
   <link rel="stylesheet" href="library-home.css">
   <script defer src="library-extras.js"></script>
-  <script defer src="library-home.js"></script>
+  <script defer src="library-home.js?v=lazy-css"></script>
+  <link rel="preconnect" href="https://xvyan.cn">
 </head>
 <body>
   <header class="top library-top">
@@ -37,7 +37,9 @@
   <main id="main" class="wrap">
     <section id="library-overview" aria-labelledby="overview-title">
       <header class="overview-head">
-        <div class="sculpture" aria-hidden="true"><img src="knot.webp" alt="" fetchpriority="high"></div>
+        <div class="sculpture" aria-hidden="true"><img src="knot.webp" alt="" fetchpriority="high"
+          srcset="knot-360.webp 360w, knot-540.webp 540w, knot-900.webp 900w, knot.webp 1360w"
+          sizes="(max-width: 720px) min(39vw, 165px), min(37vw, 440px)" width="1360" height="1025"></div>
         <div>
           <h1 id="overview-title">设计素材库</h1>
           <p>探索网页风格、<span>应用界面与交互动效</span></p>

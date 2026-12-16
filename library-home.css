@@ -52,7 +52,7 @@
   background: radial-gradient(ellipse at 90% 100%, #572d61,transparent 48%),linear-gradient(110deg,#25243b,#34315a);
 }
 .sculpture { position:absolute; inset: 0 0 0 53%; z-index:-1; display:grid; place-items:center }
-.sculpture img { position:absolute; width:74%; transform:translateY(-4%) rotate(-13deg); filter:drop-shadow(0 22px 16px #6341cd35) }
+.sculpture img { height:auto; position:absolute; width:74%; transform:translateY(-4%) rotate(-13deg); filter:drop-shadow(0 22px 16px #6341cd35) }
 .sculpture::before,.sculpture::after {
   content:""; position:absolute; width:12%; aspect-ratio:1; border-radius:50%; left:4%; bottom:15%;
   background:radial-gradient(circle at 30% 20%,white, #d2edff 14%, #9494ff 50%,#8661de 73%,#ffc3fa 90%);

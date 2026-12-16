@@ -331,6 +331,21 @@ def write_local_sources(entries, data):
     print(f"{len(paths)} original files in the local-only archive")
 
 
+def write_first_page(groups, entries):
+    """Match the interleaved order of the unfiltered grid without detail payloads."""
+    from itertools import islice, zip_longest
+
+    columns = {group["id"]: [] for group in groups}
+    for entry in entries:
+        columns[entry["group"]].append(entry)
+    ordered = (item for row in zip_longest(*columns.values()) for item in row if item)
+    fields = ("id", "group", "title", "kind", "description", "palette", "imageUrl")
+    cards = [{k: item[k] for k in fields if k in item} for item in islice(ordered, 24)]
+    preview = {"groups": groups, "entries": cards, "localCount": sum(e["kind"] == "local" for e in entries)}
+    script = "window.STRINGERS_FIRST_PAGE = " + json.dumps(preview, ensure_ascii=False, separators=(",", ":"))
+    (OUTPUT / "first-page.js").write_text(script + ";\n", encoding="utf-8", newline="\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", type=Path, help="Local checkout of the official Stringers Git repository")
@@ -368,6 +383,7 @@ def main():
     with ZipFile(OUTPUT / "stringers-materials.zip", "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for name, content in sorted(payloads.items()):
             archive.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED, compresslevel=9)
+    write_first_page(groups, entries)
     entries_lines = ",\n".join(json.dumps(entry, ensure_ascii=False, separators=(",", ":")) for entry in entries)
     header = json.dumps({"source": source, "groups": groups}, ensure_ascii=False, separators=(",", ":"))
     output = f"window.STRINGERS_CATALOG = {header[:-1]},\n\"entries\":[\n{entries_lines}\n]}};\n"

@@ -1,8 +1,16 @@
-(() => {
+(function initialize(complete = false) {
   const get = id => document.getElementById(id);
 
-  const data = window.STRINGERS_CATALOG;
+  // Deferred scripts run in document order. Deep links need the complete catalogue.
+  const preview = !complete && !window.STRINGERS_CATALOG;
+  if (preview) {
+    document.addEventListener('DOMContentLoaded', () => initialize(true), { once: true });
+    if (location.hash || location.search || !window.STRINGERS_FIRST_PAGE) return;
+  }
+  const data = preview ? window.STRINGERS_FIRST_PAGE : window.STRINGERS_CATALOG;
   if (!data?.groups?.length || !Array.isArray(data.entries)) {
+    get('stringers-layout').hidden = true;
+    get('stringers-missing').hidden = false;
     get('stringers-missing').textContent = '素材目录加载失败，可以刷新页面或打开 Stringers 原站。';
     return;
   }
@@ -22,14 +30,18 @@
     for (const items of columns) if (items[index]) orderedEntries.push(items[index]);
   }
 
-  const searchIndex = new Map(entries.map(entry => {
+  const searchIndex = new Map();
+  function searchText(entry) {
+    if (searchIndex.has(entry.id)) return searchIndex.get(entry.id);
     const facts = (entry.facts || []).flatMap(group => [
       group.title, ...group.rows.flatMap(row => [row.label, row.value]),
     ]);
     const terms = ['应用设计', entry.id, entry.title, entry.description, entry.format, ...(entry.tags || []),
       groupsById.get(entry.group)?.label, ...facts];
-    return [entry.id, terms.join(' ').toLocaleLowerCase('zh-CN')];
-  }));
+    const text = terms.join(' ').toLocaleLowerCase('zh-CN');
+    searchIndex.set(entry.id, text);
+    return text;
+  }
   const catalog = get('stringers-catalog');
   const detail = get('stringers-detail');
   const nav = get('stringers-groups');
@@ -267,7 +279,7 @@
       archived: hasArchivedSource,
     };
     return pool.filter(entry => matchesSource[route.availability](entry)
-      && words.every(word => searchIndex.get(entry.id).includes(word)));
+      && words.every(word => searchText(entry).includes(word)));
   }
 
   function drawList(route, animate = true, append = false) {
@@ -724,21 +736,33 @@
   }
 
   const initialRoute = readRoute();
-  const localCount = entries.filter(entry => entry.kind === 'local').length;
+  const totalCount = preview ? groups.reduce((n, group) => n + group.count, 0) : entries.length;
+  const localCount = preview ? data.localCount : entries.filter(entry => entry.kind === 'local').length;
   const totals = get('stringers-totals');
   function addTotal(label, value) {
     const stat = element('div');
     stat.append(element('dt', '', label), element('dd', '', counts.format(value)));
     totals.append(stat);
   }
-  addTotal('索引素材', entries.length);
+  totals.replaceChildren();
+  nav.querySelectorAll('[data-group]').forEach(link => link.remove());
+  addTotal('索引素材', totalCount);
   addTotal('可公开下载', localCount);
   for (const group of [{ id: 'all', label: '全部素材' }, ...groups]) {
     const anchor = routeLink('', { ...initialRoute, group: group.id, asset: null }, 'stringers-group');
     anchor.dataset.group = group.id;
-    const count = group.id === 'all' ? entries.length : (groupEntries.get(group.id)?.length || 0);
+    const count = group.id === 'all' ? totalCount : group.count;
     anchor.append(element('span', '', group.label), element('span', 'stringers-group-count', counts.format(count)));
     nav.append(anchor);
+  }
+
+  input.disabled = availability.disabled = preview;
+  if (preview) {
+    drawList(initialRoute, false);
+    get('stringers-result-count').textContent = '正在读取完整目录…';
+    get('stringers-missing').hidden = true;
+    get('stringers-layout').hidden = false;
+    return;
   }
 
   const source = data.source || {};

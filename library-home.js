@@ -8,7 +8,7 @@
   const count = get('library-search-count');
   const groups = get('library-search-groups');
   const status = get('catalog-status');
-  const scripts = new Map();
+  const requests = new Map();
   const labels = {
     style: 'UI 风格', template: '页面模板', animation: '网页动效', palette: '配色方案',
     prompt: '设计提示词', 'component-pattern': '组件模式', archetype: '页面结构',
@@ -24,20 +24,27 @@
   const expanded = new Set();
 
   function load(src) {
-    if (!scripts.has(src)) {
-      scripts.set(src, new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = src;
-        script.onload = resolve;
-        script.onerror = () => {
-          scripts.delete(src);
-          script.remove();
+    if (!requests.has(src)) {
+      requests.set(src, new Promise((resolve, reject) => {
+        const css = src.endsWith('.css');
+        const resource = document.createElement(css ? 'link' : 'script');
+        if (css) {
+          resource.rel = 'stylesheet';
+          resource.href = src;
+        } else {
+          resource.src = src;
+        }
+        resource.onload = resolve;
+        resource.onerror = () => {
+          requests.delete(src);
+          resource.remove();
           reject(new Error(src));
         };
-        document.head.append(script);
+        if (css) document.querySelector('link[href="library-home.css"]').before(resource);
+        else document.head.append(resource);
       }));
     }
-    return scripts.get(src);
+    return requests.get(src);
   }
 
   function element(tag, value) {
@@ -203,7 +210,7 @@
       status.textContent = '正在读取网页设计目录…';
       get('home').hidden = true;
       try {
-        await Promise.all([load('stylekit/assets/public-catalog.js'), load('stylekit/assets/offline-showcases.js')]);
+        await Promise.all([load('stylekit/catalog.css'), load('stylekit/assets/public-catalog.js'), load('stylekit/assets/offline-showcases.js')]);
         await load('stylekit/catalog.js');
       } catch {
         if (version === revision) {
