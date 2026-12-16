@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="搜索网页模板、应用案例、交互动效、配色与玻璃组件，查看预览和源代码。">
   <title>UI 风格模板库</title>
-  <meta name="theme-color" content="#FAF6EF">
+  <meta name="theme-color" content="#FFFFFF">
   <script src="motion.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="stylekit/catalog.css">
@@ -16,14 +16,18 @@
 <body>
   <header class="top library-top">
     <div class="wrap top-inner">
-      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 13.5 30 3 20 29l-7-10-5 5 .5-6Z" fill="currentColor"/><path d="M8.5 18 30 3 13 19" fill="var(--paper)"/></svg>风格模板库</a>
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor"><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(0 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(30 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(60 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(90 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(120 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(150 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(180 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(210 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(240 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(270 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(300 16 16)"/><rect x="13" y="0" width="6" height="19" rx="3" transform="rotate(330 16 16)"/></svg>风格模板库</a>
       <nav aria-label="全站">
-        <a href="#overview" title="素材库首页" data-library-nav="home" aria-current="page">首页</a>
-        <a href="#library/style" title="StyleKit · 网站风格与模板" data-library-nav="stylekit">网页设计</a>
-        <a href="stringers/index.html" title="Stringers · 应用与品牌案例" data-library-nav="stringers">应用设计</a>
-        <a href="resources/index.html" title="字体、渐变、纹理与着色器" data-library-nav="resources">设计资源</a>
-        <a href="liquid-glass/index.html" title="Liquid Glass 组件与示例" data-library-nav="glass">玻璃组件</a>
+        <a href="#overview" title="素材库首页" data-library-nav="home" aria-current="page">发现</a>
+        <a href="#library/style" title="StyleKit · 网站风格与模板" data-library-nav="stylekit">风格</a>
+        <a href="#library/template" data-library-nav="template">模板</a>
+        <a href="stringers/index.html" title="Stringers · 应用与品牌案例" data-library-nav="stringers">应用</a>
+        <a href="resources/index.html" title="字体、渐变、纹理与着色器" data-library-nav="resources">资源</a>
+        <a href="liquid-glass/index.html" title="Liquid Glass 组件与示例" data-library-nav="glass">组件</a>
       </nav>
+      <a class="saved-link" href="#library/all?saved=1" aria-label="我的网页收藏" title="我的网页收藏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.5C-2 6.6 6.2-.6 12 5.9 17.8-.6 26 6.6 20.4 12.5Z"/></svg>
+      </a>
       <button class="theme-switch" id="appearance" type="button" aria-pressed="false" aria-label="深色模式">
         <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
         <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
@@ -33,41 +37,39 @@
   <main id="main" class="wrap">
     <section id="library-overview" aria-labelledby="overview-title">
       <header class="overview-head">
+        <div class="sculpture" aria-hidden="true"><img src="knot.webp" alt="" fetchpriority="high"></div>
         <div>
           <h1 id="overview-title">设计素材库</h1>
-          <p>找网页和应用参考，试配色、组件与动效。</p>
+          <p>探索网页风格、<span>应用界面与交互动效</span></p>
         </div>
         <form class="overview-search" role="search">
           <label for="library-search" class="visually-hidden">搜索素材库</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <input id="library-search" name="q" type="search" placeholder="搜风格、模板、资源或组件" maxlength="160" autocomplete="off" enterkeyhint="search">
+          <input id="library-search" name="q" type="search" placeholder="搜索风格、模板、组件…" maxlength="160" autocomplete="off" enterkeyhint="search">
           <kbd>/</kbd>
           <button type="submit">搜索</button>
         </form>
+        <div class="popular"><span>热门搜索</span><a href="#search?q=玻璃拟态">玻璃拟态</a><a href="#search?q=极简">极简</a><a href="#search?q=渐变">渐变</a></div>
       </header>
       <section id="library-search-results" class="overview-results" aria-label="搜索结果" hidden>
         <div class="section-head"><p id="library-search-count" role="status"></p><button type="button" id="library-search-clear">清除搜索</button></div>
         <div id="library-search-groups"></div>
       </section>
       <div id="library-shelves">
-        <div class="overview-shelves">
+        <div class="browse-bar">
+          <div role="group" aria-label="精选分类" id="filters">
+            <button data-filter="featured" aria-pressed="true">精选</button>
+            <button data-filter="style" aria-pressed="false">网页风格</button>
+            <button data-filter="template" aria-pressed="false">页面模板</button>
+            <button data-filter="palette" aria-pressed="false">配色方案</button>
+          </div>
+          <button id="directory" aria-controls="categories" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>全部分类
+          </button>
+        </div>
+        <div class="overview-shelves" id="categories" hidden>
           <article class="overview-shelf">
             <a class="shelf-title" href="#library/style">
-              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
-                <rect width="280" height="146" fill="#ebd5bf"/>
-                <g class="sample" transform="translate(32 19)">
-                  <rect width="216" height="146" rx="5" fill="#fffaf0"/>
-                  <path d="M0 17h216M15 88h94M15 93h81M15 98h54" stroke="#a68770" stroke-width=".7"/>
-                  <path d="M14 9h17m121 0h10m6 0h10m7 0h16" stroke="#433932" stroke-width="2"/>
-                  <text x="13" y="49" font-family="Georgia,serif" font-size="26" fill="#392a23">Field</text>
-                  <text x="13" y="75" font-family="Georgia,serif" font-size="31" font-style="italic" fill="#392a23">notes.</text>
-                  <rect x="14" y="109" width="38" height="9" rx="4.5" fill="#a2482e"/>
-                  <rect x="121" y="30" width="81" height="99" fill="#efe1c8"/>
-                  <circle cx="172" cy="55" r="17" fill="#dc754f"/>
-                  <path d="m121 93 35-28 22 21 24-10v53h-81" fill="#ab7050"/>
-                  <path d="m121 107 45-19 24 3 12-6v44h-81" fill="#554638"/>
-                </g>
-              </svg>
               <h2>网页设计</h2><span>StyleKit</span>
             </a>
             <ul class="shelf-links">
@@ -82,29 +84,6 @@
           </article>
           <article class="overview-shelf">
             <a class="shelf-title" href="stringers/index.html">
-              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
-                <rect width="280" height="146" fill="#d6dfd1"/>
-                <g class="sample">
-                  <g transform="translate(54 36) rotate(-9 42 62)">
-                    <rect width="86" height="153" rx="15" fill="#34483d"/>
-                    <rect x="32" y="6" width="22" height="3" rx="2" fill="#1c2923"/>
-                    <text x="10" y="31" fill="#f8f5e9" font-family="Georgia,serif" font-size="15">Today</text>
-                    <circle cx="43" cy="73" r="25" fill="none" stroke="#657869" stroke-width="6"/>
-                    <circle cx="43" cy="73" r="25" fill="none" stroke="#dfed96" stroke-width="6" stroke-dasharray="112 50" transform="rotate(-90 43 73)" stroke-linecap="round"/>
-                    <text x="29" y="78" fill="#fffce9" font-family="Georgia,serif" font-size="13">72%</text>
-                  </g>
-                  <g transform="translate(134 15) rotate(8 44 72)">
-                    <rect width="88" height="151" rx="15" fill="#fffdf4" stroke="#627969"/>
-                    <rect x="32" y="6" width="24" height="3" rx="2" fill="#283a29"/>
-                    <text x="10" y="30" fill="#374939" font-family="Georgia,serif" font-size="14">Activity</text>
-                    <rect x="10" y="39" width="68" height="49" rx="7" fill="#edf0de"/>
-                    <path d="M19 79V65m8 14V59m8 20V50m8 29V63m8 16V54m8 25V48m8 31V56" stroke="#638567" stroke-width="5"/>
-                    <path d="M59 79V48" stroke="#c77c52" stroke-width="5"/>
-                    <path d="M12 100h33m-33 6h54" stroke="#698170" stroke-width="2"/>
-                    <rect x="10" y="117" width="68" height="13" rx="6.5" fill="#335240"/>
-                  </g>
-                </g>
-              </svg>
               <h2>应用设计</h2><span>Stringers</span>
             </a>
             <ul class="shelf-links" id="stringers-shelf-links">
@@ -119,26 +98,6 @@
           </article>
           <article class="overview-shelf">
             <a class="shelf-title" href="resources/index.html">
-              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
-                <rect width="280" height="146" fill="#e7dbd9"/>
-                <g class="sample">
-                  <g transform="translate(49 24) rotate(-8 48 47)">
-                    <rect width="108" height="99" rx="4" fill="#fff8ed"/>
-                    <text x="11" y="66" font-family="Georgia,serif" font-size="72" fill="#493434">Aa</text>
-                    <path d="M12 78h83m-83 6h62" stroke="#bfa49b" stroke-width="1.5"/>
-                  </g>
-                  <g transform="translate(164 24) rotate(24 0 98)">
-                    <rect width="46" height="98" rx="4" fill="#fff9ed"/>
-                    <path d="M4 4h38v22H4" fill="#a75b45"/><path d="M4 26h38v22H4" fill="#d8846b"/>
-                    <path d="M4 48h38v22H4" fill="#f4bc95"/><circle cx="22" cy="84" r="3" fill="#7e594d"/>
-                  </g>
-                  <g transform="translate(162 32) rotate(-5 0 98)">
-                    <rect width="41" height="98" rx="4" fill="#fffaf4"/>
-                    <path d="M4 4h33v22H4" fill="#383850"/><path d="M4 26h33v22H4" fill="#6e6882"/>
-                    <path d="M4 48h33v22H4" fill="#b2a7bf"/><circle cx="21" cy="84" r="3" fill="#756572"/>
-                  </g>
-                </g>
-              </svg>
               <h2>设计资源</h2><span>CSS 与代码</span>
             </a>
             <ul class="shelf-links">
@@ -152,22 +111,6 @@
           </article>
           <article class="overview-shelf">
             <a class="shelf-title" href="liquid-glass/index.html">
-              <svg viewBox="0 0 280 146" class="shelf-art" aria-hidden="true">
-                <defs>
-                  <linearGradient id="blue" x2=".6" y2="1"><stop stop-color="#879eb8"/><stop offset="1" stop-color="#e9ece7"/></linearGradient>
-                  <linearGradient id="shine" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".68"/><stop offset=".7" stop-color="#ebf0fc" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/></linearGradient>
-                </defs>
-                <rect width="280" height="146" fill="url(#blue)"/>
-                <circle cx="177" cy="55" r="32" fill="#fff3d9"/>
-                <path d="m0 109 62-47 49 30 38-15 46 15 85-40v94H0" fill="#889eb1"/>
-                <path d="m0 122 58-19 58 15 79-41 85 33v36H0" fill="#5d7892"/>
-                <path d="m0 133 94-19 52 8 134-24v48H0" fill="#354f69"/>
-                <g class="sample" stroke="#fff" stroke-opacity=".85">
-                  <rect x="73" y="41" width="134" height="67" rx="34" fill="url(#shine)"/>
-                  <circle cx="172" cy="74" r="28" fill="url(#shine)" stroke-width="2"/>
-                  <path d="M152 67q7-19 27-14" stroke-width="3" stroke-linecap="round" fill="none"/>
-                </g>
-              </svg>
               <h2>玻璃组件</h2><span>Liquid Glass</span>
             </a>
             <ul class="shelf-links">
@@ -181,6 +124,81 @@
             </ul>
           </article>
         </div>
+        <div id="gallery">
+          <a data-kind="template" href="#library/template/travel-booking">
+            <img src="stylekit/assets/covers/templates/covers/travel-booking.webp" alt="" loading="lazy">
+            <strong>旅行预订</strong><span>页面模板</span>
+          </a>
+          <a data-kind="template" href="#library/template/glass-landing">
+            <img src="stylekit/assets/covers/templates/covers/glass-landing.webp" alt="" loading="lazy">
+            <strong>玻璃拟态落地页</strong><span>页面模板</span>
+          </a>
+          <a data-kind="style" href="#library/style/bauhaus">
+            <img src="stylekit/assets/covers/styles/bauhaus.svg" alt="" loading="lazy">
+            <strong>包豪斯风格</strong><span>网页风格</span>
+          </a>
+          <a data-kind="style" href="#library/style/vaporwave">
+            <img src="stylekit/assets/covers/styles/vaporwave.svg" alt="" loading="lazy">
+            <strong>霓虹复古</strong><span>网页风格</span>
+          </a>
+          <a data-kind="template" href="#library/template/editorial-blog">
+            <img src="stylekit/assets/covers/templates/covers/editorial-blog.webp" alt="" loading="lazy">
+            <strong>编辑风博客</strong><span>页面模板</span>
+          </a>
+          <a data-kind="style" href="#library/style/natural-organic">
+            <img src="stylekit/assets/covers/styles/natural-organic.svg" alt="" loading="lazy">
+            <strong>自然有机风</strong><span>网页风格</span>
+          </a>
+          <a data-kind="template" href="#library/template/portfolio-gallery">
+            <img src="stylekit/assets/covers/templates/covers/portfolio-gallery.webp" alt="" loading="lazy">
+            <strong>作品集画廊</strong><span>页面模板</span>
+          </a>
+          <a data-kind="style" href="#library/style/swiss-poster">
+            <img src="stylekit/assets/covers/styles/swiss-poster.svg" alt="" loading="lazy">
+            <strong>瑞士海报风</strong><span>网页风格</span>
+          </a>
+          <a data-kind="template" href="#library/template/warm-dashboard">
+            <img src="stylekit/assets/covers/templates/covers/warm-dashboard.webp" alt="" loading="lazy">
+            <strong>暖色仪表盘</strong><span>页面模板</span>
+          </a>
+          <a data-kind="style" href="#library/style/retro-vintage">
+            <img src="stylekit/assets/covers/styles/retro-vintage.svg" alt="" loading="lazy">
+            <strong>复古怀旧风</strong><span>网页风格</span>
+          </a>
+          <a data-kind="template" href="#library/template/brutal-landing">
+            <img src="stylekit/assets/covers/templates/covers/brutal-landing.webp" alt="" loading="lazy">
+            <strong>野兽派落地页</strong><span>页面模板</span>
+          </a>
+          <a data-kind="style" href="#library/style/glassmorphism">
+            <img src="stylekit/assets/covers/styles/glassmorphism.svg" alt="" loading="lazy">
+            <strong>玻璃拟态</strong><span>网页风格</span>
+          </a>
+          <a data-kind="palette" href="#library/palette/african-textile" hidden>
+            <div class="strips"><i style="background:#c4501f"></i><i style="background:#2c1810"></i><i style="background:#f0c75e"></i><i style="background:#1a5632"></i><i style="background:#e8d5b5"></i></div>
+            <strong>非洲纺织</strong><span>配色方案</span>
+          </a>
+          <a data-kind="palette" href="#library/palette/vaporwave" hidden>
+            <div class="strips"><i style="background:#ff71ce"></i><i style="background:#01cdfe"></i><i style="background:#05ffa1"></i><i style="background:#b967ff"></i><i style="background:#fffb96"></i></div>
+            <strong>霓虹复古</strong><span>配色方案</span>
+          </a>
+          <a data-kind="palette" href="#library/palette/natural-organic" hidden>
+            <div class="strips"><i style="background:#5c4033"></i><i style="background:#faf6f1"></i><i style="background:#8b9d77"></i><i style="background:#d4a373"></i><i style="background:#e9e0d4"></i></div>
+            <strong>自然有机风</strong><span>配色方案</span>
+          </a>
+          <a data-kind="palette" href="#library/palette/bauhaus" hidden>
+            <div class="strips"><i style="background:#000000"></i><i style="background:#ffffff"></i><i style="background:#ff0000"></i><i style="background:#ffcc00"></i><i style="background:#0000ff"></i></div>
+            <strong>包豪斯风格</strong><span>配色方案</span>
+          </a>
+          <a data-kind="palette" href="#library/palette/retro-vintage" hidden>
+            <div class="strips"><i style="background:#8b4513"></i><i style="background:#f5e6d3"></i><i style="background:#c94c4c"></i><i style="background:#2e4a3f"></i><i style="background:#d4a373"></i></div>
+            <strong>复古怀旧风</strong><span>配色方案</span>
+          </a>
+          <a data-kind="palette" href="#library/palette/glassmorphism" hidden>
+            <div class="strips"><i style="background:rgba(255, 255, 255, 0.08)"></i><i style="background:rgba(255, 255, 255, 0.05)"></i><i style="background:#0B1322"></i><i style="background:#33517A"></i><i style="background:#7C9CC4"></i><i style="background:#E4B863"></i></div>
+            <strong>玻璃拟态</strong><span>配色方案</span>
+          </a>
+        </div>
+        <a id="browse-more" href="#library/all">浏览全部网页素材</a>
         <footer class="overview-footer">
           <a href="#library/all?saved=1">我的网页收藏</a>
           <a href="#library/collections">风格合集</a>

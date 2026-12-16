@@ -24,7 +24,7 @@
       button.setAttribute('aria-pressed', dark);
     }
     const color = document.querySelector('meta[name="theme-color"]');
-    if (color) color.content = dark ? '#201F1C' : '#FAF6EF';
+    if (color) color.content = dark ? '#15151F' : '#FFFFFF';
     for (const link of document.querySelectorAll('[data-theme-link]')) {
       link.hash = ['dark', 'light'].includes(preference) ? 'xv-theme=' + preference : '';
     }

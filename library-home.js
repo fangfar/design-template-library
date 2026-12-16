@@ -176,7 +176,7 @@
   async function route() {
     const version = ++revision;
     const home = !location.hash || location.hash === '#overview' || location.hash.startsWith('#search?');
-    const next = home ? 'home' : 'stylekit';
+    const next = home ? 'home' : location.hash.startsWith('#library/template') ? 'template' : 'stylekit';
     for (const item of document.querySelectorAll('[data-library-nav]')) {
       if (item.dataset.libraryNav === next) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
@@ -219,6 +219,32 @@
     status.hidden = true;
     get('home').hidden = false;
     window.renderStyleKit();
+  }
+
+  const directory = get('directory');
+  const categories = get('categories');
+  function openDirectory(open) {
+    categories.hidden = !open;
+    directory.setAttribute('aria-expanded', open);
+  }
+  directory.onclick = () => openDirectory(categories.hidden);
+  const more = get('browse-more');
+  const destinations = {
+    featured: ['all', '全部网页素材'], style: ['style', '全部网页风格'],
+    template: ['template', '全部页面模板'], palette: ['palette', '全部配色方案'],
+  };
+  for (const filter of get('filters').children) {
+    filter.onclick = () => {
+      const kind = filter.dataset.filter;
+      openDirectory(false);
+      for (const option of get('filters').children) option.setAttribute('aria-pressed', option === filter);
+      for (const card of get('gallery').children) {
+        card.hidden = kind === 'featured' ? card.dataset.kind === 'palette' : card.dataset.kind !== kind;
+      }
+      const [path, label] = destinations[kind];
+      more.href = '#library/' + path;
+      more.textContent = '浏览' + label;
+    };
   }
 
   form.addEventListener('submit', event => {

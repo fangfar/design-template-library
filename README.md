@@ -1,6 +1,6 @@
 # UI 风格模板库
 
-一个可以实际操作的网页与 UI 风格库，汇集 Stringers、StyleKit 和 Liquid Glass 的设计素材。首页按网页设计、应用设计、设计资源和玻璃组件组织入口。按 `/` 可以搜索四个栏目的素材，提交搜索或进入栏目时才加载完整目录。详情页可直接分享，返回列表时保留搜索与筛选条件。
+一个可以实际操作的网页与 UI 风格库，汇集 Stringers、StyleKit 和 Liquid Glass 的设计素材。发现页可切换精选、网页风格、页面模板与配色方案，点封面进入详情，展开「全部分类」可查看完整目录。按 `/` 可以搜索四个栏目的素材，提交搜索或进入栏目时才加载完整目录。详情页可直接分享，返回列表时保留搜索与筛选条件。
 
 [在线体验](https://design.xvyan.cn/) · [Stringers 素材](stringers/index.html) · [Liquid Glass](https://design.xvyan.cn/liquid-glass/) · [设计资源库](https://design.xvyan.cn/resources/)
 
